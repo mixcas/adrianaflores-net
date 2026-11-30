@@ -44,8 +44,19 @@ GLOSSARY.md                     Canonical terminology
 - Translation pairs use the same filename stem in both language folders. The section slugs are translated (`/conferencias-talleres/` ↔ `/en/talks-workshops/`).
 - `prensa` / `press` holds external articles and interviews *about* Adriana.
 - Both home pages are template-only and list every item in the four collections. Layout, styling, and UX are intentionally still to be designed.
+- Category index pages set `pageHeading: true` so their frontmatter `title` also renders as a visible `<h1 class="page-title">`. About and Contact set `plainPage: true` so their page title stays in body text rather than becoming a display title.
 - Uploaded images are committed to `src/uploads/` and served from `/uploads/`.
 - This README and `GLOSSARY.md` are the source of truth for structure and terminology.
+
+## Typography
+
+Two self-hosted families, no third:
+
+- **Marcellus** (Regular 400) — the name, top-bar and sidebar navigation, category labels, the visible category heading, and entry titles.
+- **Space Mono** (400/700/italic) — everything else: body copy, dates and metadata, sidebar entry links, captions, buttons, forms, draft labels, and the About/Contact page titles.
+
+Font files and their SIL Open Font License texts live in `src/assets/fonts/` and are served from `/assets/fonts/`. Family stacks and the type scale are defined as CSS custom properties in `src/assets/style.css`; synthetic bold and italic are disabled globally.
+
 
 ## Draft entries
 
