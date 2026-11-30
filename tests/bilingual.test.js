@@ -143,7 +143,7 @@ describe("Bilingual Support - Language Switcher", () => {
     
     // Should have link to English version
     assert.ok(sidebar.includes('href="/en/"') || sidebar.includes('href="/en"'), "Should have link to English site");
-    assert.ok(sidebar.includes("English") || sidebar.includes("EN"), "Should have English label");
+    assert.ok(sidebar.includes("(english)"), "Should have lowercase English label in parentheses");
   });
 
   test("English site has language switcher in drawer", () => {
@@ -153,8 +153,8 @@ describe("Bilingual Support - Language Switcher", () => {
     const sidebar = sidebarMatch[1];
     
     // Should have link to Spanish version
-    assert.ok(sidebar.includes('href="/"') || sidebar.includes("Español"), "Should have link to Spanish site");
-    assert.ok(sidebar.includes("Español") || sidebar.includes("ES"), "Should have Spanish label");
+    assert.ok(sidebar.includes('href="/"') || sidebar.includes("(español)"), "Should have link to Spanish site");
+    assert.ok(sidebar.includes("(español)"), "Should have lowercase Spanish label in parentheses");
   });
 
   test("language switcher is in drawer (sidebar), not separate", () => {
@@ -166,7 +166,7 @@ describe("Bilingual Support - Language Switcher", () => {
     
     // Should contain language switcher link
     assert.ok(
-      sidebar.includes("English") || sidebar.includes("/en/"),
+      sidebar.includes("(english)") || sidebar.includes("/en/"),
       "Language switcher should be in sidebar/drawer"
     );
   });

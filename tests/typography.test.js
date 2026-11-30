@@ -164,6 +164,7 @@ describe("Marcellus assignments", () => {
     ".top-link",
     ".sidebar-label",
     ".sidebar-link-category",
+    ".sidebar-lang-switcher a",
     ".page-title",
     ".site-title",
     ".entry-title",

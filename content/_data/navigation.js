@@ -24,8 +24,8 @@ module.exports = {
   ],
   // Language switcher labels
   switchLabels: {
-    es: "English",
-    en: "Español",
+    es: "(english)",
+    en: "(español)",
   },
   // Where the switcher links to
   switchUrls: {

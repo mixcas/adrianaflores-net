@@ -242,6 +242,22 @@ code, pre, kbd, samp {
   padding: var(--space-1) 0;
 }
 
+/* Language switcher: matches the display titles but sits a step below them. */
+.sidebar-lang-switcher a {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-body); /* 16px — a caption below the 23px labels */
+  line-height: 1.25;
+  color: #333;
+  text-decoration: none;
+}
+
+.sidebar-lang-switcher a:hover {
+  color: #000;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 /* Content area */
 .content-area {
   flex: 1;
@@ -502,6 +518,8 @@ code, pre, kbd, samp {
 .sidebar-link-category,
 .sidebar-link-category.active,
 .sidebar-link-category:hover,
+.sidebar-lang-switcher a,
+.sidebar-lang-switcher a:hover,
 .site-title,
 .page-title,
 .entry-title,
