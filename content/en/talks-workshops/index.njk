@@ -1,10 +1,13 @@
 ---
 layout: base
+pageHeading: true
 title: Talks & Workshops
 ---
 
+{% set entryHeadingTag = 'h2' %}
 {% for entry in collections.enTalksWorkshops | reverse %}
   {% set title = entry.data.title %}
+  {% set linkUrl = entry.url %}
   {% set content = entry.templateContent %}
   {% set images = entry.data.images %}
   {% set externalUrl = entry.data.externalUrl %}

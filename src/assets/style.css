@@ -1,3 +1,75 @@
+/* Root sizing: 1rem = 16px at the browser default, and still honours
+   a user's own font-size preference. */
+html {
+  font-size: 100%;
+}
+
+/* Typography tokens — one modular scale: base 16px, ratio 1.414
+   (Augmented Fourth). Every size is base × 1.414^n, rounded to the nearest
+   pixel. The negative step lands near 11px, so the scale starts at body size
+   and metadata shares it, separated by weight and ink instead of shrinking.
+   Only the top of the scale is fluid; body copy stays fixed. */
+:root {
+  --font-display: "Marcellus", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-body: 1rem;        /* 16px — step  0: body, links, nav entries     */
+  --text-meta: var(--text-body); /* 16px — metadata is read too: weight + ink */
+  --text-lead: 1.4375rem;   /* 23px — step +1: wordmark, sidebar labels     */
+  /* The heading steps tighten to a 1.25 ratio on mobile and open up to
+     1.414 on desktop. Body and labels above stay fixed at every width. */
+  --text-title: clamp(1.9375rem, 1.629rem + 1.315vw, 2.8125rem); /* 31 → 45px */
+  --text-display: clamp(2.4375rem, 1.888rem + 2.347vw, 4rem);   /* 39 → 64px */
+
+  /* Spacing system — a 4px base, and every step is at least 25% larger
+     than the one before it, so adjacent values stay distinguishable:
+       4 → 8 (100%) → 12 (50%) → 16 (33%) → 24 (50%) → 32 (33%)
+       → 48 (50%) → 64 (33%) → 96 (50%).
+     Related things sit one or two steps apart; separate sections sit
+     three to five steps apart. Nothing below uses an arbitrary value. */
+  --space-1: 0.25rem;  /*  4px — labels to their controls, icon gaps   */
+  --space-2: 0.5rem;   /*  8px — items inside one group                 */
+  --space-3: 0.75rem;  /* 12px — tight internal padding                 */
+  --space-4: 1rem;     /* 16px — standard gap, card padding             */
+  --space-5: 1.5rem;   /* 24px — larger inner gaps, nav spacing         */
+  --space-6: 2rem;     /* 32px — section padding, between groups        */
+  --space-7: 3rem;     /* 48px — between page sections                  */
+  --space-8: 4rem;     /* 64px — top bar, generous page padding         */
+  --space-9: 6rem;     /* 96px — major page divisions                   */
+
+  /* Body copy sits a step inward from the media edge, so prose and images
+     read as two deliberate alignments instead of one ragged column. */
+  --text-inset: var(--space-6);
+
+  --top-bar-height: var(--space-8);
+}
+
+/* Self-hosted fonts (SIL Open Font License, see assets/fonts/OFL-*.txt) */
+@font-face {
+  font-family: "Marcellus";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/marcellus-regular.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/assets/fonts/nunito-sans-roman.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Nunito Sans";
+  font-style: italic;
+  font-weight: 200 1000;
+  font-display: swap;
+  src: url("/assets/fonts/nunito-sans-italic.woff2") format("woff2");
+}
+
 /* Base styles */
 * {
   box-sizing: border-box;
@@ -6,8 +78,28 @@
 body {
   margin: 0;
   padding: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: #fff;
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-synthesis: none;
   line-height: 1.6;
+}
+
+/* Even out line breaks: balance short headings and short copy, and keep
+   running text from stranding a word on its own line. */
+h1, h2, h3, h4, h5, h6,
+.site-title, .page-title, .entry-title,
+blockquote, figcaption, dt {
+  text-wrap: balance;
+}
+
+p, li, dd {
+  text-wrap: pretty;
+}
+
+/* Monospace is reserved for technical content, never body copy. */
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
 }
 
 /* Top bar */
@@ -19,45 +111,80 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 2rem;
-  background: white;
+  height: var(--top-bar-height);
+  padding: 0 var(--space-6);
+  background: transparent;
   z-index: 100;
-  border-bottom: 1px solid #eee;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  line-height: 1.2;
+  color: #111;
+  text-decoration: none;
+}
+
+.top-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
 }
 
 .top-link {
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  line-height: 1.4;
   text-decoration: none;
   color: #333;
-  font-weight: 500;
 }
 
-.top-link.active {
+.top-link.active,
+.sidebar-label.active,
+.sidebar-link-category.active {
   color: #000;
-  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
 }
 
 /* Site layout */
 .site-layout {
   display: flex;
-  margin-top: 60px; /* Account for fixed top bar */
-  min-height: calc(100vh - 60px);
+  margin-top: var(--top-bar-height); /* Account for fixed top bar */
+  min-height: calc(100vh - var(--top-bar-height));
 }
 
 /* Sidebar */
 .sidebar {
   position: sticky;
-  top: 60px; /* Match top bar height */
-  width: 280px;
-  height: calc(100vh - 60px);
+  top: var(--top-bar-height); /* Match top bar height */
+  width: 340px;
+  height: calc(100vh - var(--top-bar-height));
   overflow-y: auto;
-  padding: 2rem;
-  border-right: 1px solid #eee;
-  background: #fafafa;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  background: transparent;
   flex-shrink: 0;
 }
 
+/* A zero-height flex item absorbs the free space and sits the nav against
+   the bottom of the rail. Unlike a margin on the first section, this does
+   not depend on which item is visible, and when the list outgrows the rail
+   the spacer collapses so the list still scrolls from the top. */
+.sidebar::before {
+  content: "";
+  margin-top: auto;
+}
+
+.sidebar > .sidebar-section:last-child {
+  margin-bottom: 0;
+}
+
 .sidebar-section {
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-5);
+  flex-shrink: 0;
 }
 
 /* Home/About live in the top bar on desktop, so only show them in the mobile drawer */
@@ -67,13 +194,12 @@ body {
 
 .sidebar-label {
   display: block;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  line-height: 1.25;
   text-decoration: none;
   color: #333;
-  margin-bottom: 1rem;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
+  margin-bottom: var(--space-1); /* tight to its list, loose from next section */
 }
 
 .sidebar-entries {
@@ -83,7 +209,7 @@ body {
 }
 
 .sidebar-entries li {
-  margin-bottom: 0.5rem;
+  margin-bottom: 0;
 }
 
 .sidebar-link,
@@ -99,45 +225,109 @@ body {
 }
 
 .sidebar-link {
-  padding: 0.25rem 0;
+  font-size: var(--text-body);
+  line-height: 1.3;
+  padding: var(--space-1) 0;
 }
 
 .sidebar-link.active {
   color: #000;
-  font-weight: 600;
 }
 
 .sidebar-link-category {
-  padding: 0.5rem 0;
-  font-weight: 500;
-}
-
-.sidebar-link-category.active {
-  color: #000;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  line-height: 1.25;
+  padding: var(--space-1) 0;
 }
 
 /* Content area */
 .content-area {
   flex: 1;
-  padding: 2rem 3rem;
+  padding: var(--space-7) var(--space-8);
   overflow-y: auto;
+}
+
+/* Display titles */
+.site-title,
+.page-title,
+.entry-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+/* Home */
+.site-title {
+  font-size: var(--text-display);
+  line-height: 1.1;
+  max-width: 20ch;
+  margin: 0;
+}
+
+/* Category view: the sidebar already names the active category on desktop,
+   so the heading only earns its place in the mobile drawer. */
+.page-title {
+  display: none;
+  font-size: var(--text-display);
+  line-height: 1.15;
+  max-width: 24ch;
+  margin: 0 0 var(--space-6);
 }
 
 /* Entry page */
 .entry-title {
+  font-size: var(--text-title);
+  line-height: 1.15;
+  max-width: 28ch;
   margin-top: 0;
+  margin-bottom: var(--space-4);
+}
+
+/* Listing titles link to the full entry */
+.entry-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.entry-title a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .entry-body {
-  margin-bottom: 2rem;
+  max-width: 50ch; /* ~70 characters in Nunito Sans: inside the 45–75 range */
+  margin-bottom: var(--space-6);
+}
+
+/* On listing pages, entries are separate groups: give them more air than
+   the paragraphs inside an entry. */
+.entry + .entry {
+  margin-top: var(--space-9);
+}
+
+/* Markdown headings inside an entry: each one sits below the entry title.
+   h2 steps down the scale; h3 uses weight, not a smaller size. */
+.entry-body h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-lead);
+  font-weight: 400;
+  line-height: 1.25;
+  margin: var(--space-6) 0 var(--space-3);
+}
+
+.entry-body h3 {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.4;
+  margin: var(--space-5) 0 var(--space-2);
 }
 
 .entry-images {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
 }
 
 .entry-image {
@@ -151,16 +341,24 @@ body {
 }
 
 .entry-external-link {
-  margin-top: 2rem;
+  margin-top: var(--space-6);
 }
 
 .entry-external-link a {
   text-decoration: underline;
 }
 
+/* Body copy aligns one step in from the media edge. Titles and images keep
+   the outer edge, so the two columns are visibly, intentionally offset. */
+.entry-body,
+.entry-external-link {
+  margin-left: var(--text-inset);
+}
+
 /* Draft indicators (only visible in dev mode) */
 .draft-label {
-  font-size: 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
   font-weight: 400;
   color: #c44;
   vertical-align: baseline;
@@ -168,12 +366,14 @@ body {
 }
 
 .draft-banner {
+  font-family: var(--font-body);
   background: #fff3cd;
   border: 1px solid #ffc107;
   color: #856404;
-  padding: 0.75rem 1rem;
-  margin-bottom: 1.5rem;
-  font-size: 0.9rem;
+  padding: var(--space-3) var(--space-4);
+  margin-bottom: var(--space-5);
+  font-size: var(--text-meta);
+  line-height: 1.5;
   border-radius: 4px;
 }
 
@@ -189,6 +389,11 @@ body {
 
 /* Mobile styles */
 @media (max-width: 768px) {
+  /* A smaller inset on narrow screens, where the outer padding is already tight. */
+  :root {
+    --text-inset: var(--space-4);
+  }
+
   .top-bar {
     display: none;
   }
@@ -201,14 +406,17 @@ body {
     position: fixed;
     top: 0;
     left: 0;
-    width: 80%;
-    max-width: 300px;
+    width: 100%;
     height: 100vh;
     z-index: 999;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
-    border-right: 1px solid #ddd;
     background: white;
+  }
+
+  /* The drawer is opened on demand, so the menu starts at the top. */
+  .sidebar::before {
+    margin-top: 0;
   }
 
   .sidebar.open {
@@ -241,8 +449,8 @@ body {
   .hamburger {
     display: block;
     position: fixed;
-    bottom: 2rem;
-    right: 2rem;
+    bottom: var(--space-6);
+    right: var(--space-6);
     width: 50px;
     height: 50px;
     background: #333;
@@ -263,6 +471,11 @@ body {
   }
 
   .content-area {
-    padding: 1.5rem;
+    padding: var(--space-5);
+  }
+
+  /* The sidebar is off-canvas here, so restore the category heading. */
+  .page-title {
+    display: block;
   }
 }

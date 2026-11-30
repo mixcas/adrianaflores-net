@@ -14,10 +14,10 @@ describe("Bilingual Support - Spanish Site (/)", () => {
     assert.ok(html.includes("Contacto"), "Should have Spanish label 'Contacto'");
   });
 
-  test("Spanish home page shows 'ADRIANA FLORES' in content area", () => {
+  test("Spanish home page shows 'Adriana Flores' in content area", () => {
     const html = readHtml("index.html");
     const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
-    assert.ok(contentArea.includes("ADRIANA FLORES"), "Content area should show ADRIANA FLORES");
+    assert.ok(contentArea.includes("Adriana Flores"), "Content area should show Adriana Flores");
   });
 
   test("Spanish site has Spanish top bar labels", () => {
@@ -44,10 +44,10 @@ describe("Bilingual Support - English Site (/en/)", () => {
     assert.ok(html.includes("Contact"), "Should have English label 'Contact'");
   });
 
-  test("English home page shows 'ADRIANA FLORES' in content area", () => {
+  test("English home page shows 'Adriana Flores' in content area", () => {
     const html = readHtml("en/index.html");
     const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
-    assert.ok(contentArea.includes("ADRIANA FLORES"), "Content area should show ADRIANA FLORES");
+    assert.ok(contentArea.includes("Adriana Flores"), "Content area should show Adriana Flores");
   });
 
   test("English site has English top bar labels", () => {

@@ -1,10 +1,13 @@
 ---
 layout: base
+pageHeading: true
 title: Prensa
 ---
 
+{% set entryHeadingTag = 'h2' %}
 {% for entry in collections.prensa | reverse %}
   {% set title = entry.data.title %}
+  {% set linkUrl = entry.url %}
   {% set content = entry.templateContent %}
   {% set images = entry.data.images %}
   {% set externalUrl = entry.data.externalUrl %}

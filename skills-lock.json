@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "skills": {
+    "modular-scale-typography": {
+      "source": "dembrandt/dembrandt-skills",
+      "commit": "3266342a8c588023d719e27abb4960aa5dcd232a",
+      "sourceType": "github",
+      "skillPath": "skills/modular-scale-typography/SKILL.md",
+      "computedHash": "5b9b83ef36c1e3a9566ff8c716b4369628c39dc3c2a6914f9972d6378dfd60e2"
+    },
+    "spacing-system": {
+      "source": "Owl-Listener/designer-skills",
+      "commit": "9a6930cf84a822eb458624bd11c61aac5bbdf224",
+      "sourceType": "github",
+      "skillPath": "ui-design/skills/spacing-system/SKILL.md",
+      "computedHash": "b2b0e0c85bae270f40829ca43b27be5e5518c649abdc47482bb162a1105d12d3"
+    }
+  }
+}

@@ -5,18 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} — {% endif %}Adriana Flores</title>
   {% if not isProd and draft %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="preload" href="/assets/fonts/marcellus-regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/nunito-sans-roman.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
 
-  {# Top bar: Home | About/Sobre mí #}
+  {# Top bar: wordmark | Home | About/Sobre mí #}
   <header class="top-bar">
     {% if lang == 'en' %}
-    <a href="{{ '/en/' | url }}" class="top-link{% if page.url == '/en/' %} active{% endif %}">Home</a>
-    <a href="{{ '/en/about/' | url }}" class="top-link{% if page.url == '/en/about/' %} active{% endif %}">About</a>
+    <a href="{{ '/en/' | url }}" class="wordmark">Adriana Flores</a>
+    <nav class="top-nav">
+      <a href="{{ '/en/' | url }}" class="top-link{% if page.url == '/en/' %} active{% endif %}">Home</a>
+      <a href="{{ '/en/about/' | url }}" class="top-link{% if page.url == '/en/about/' %} active{% endif %}">About</a>
+    </nav>
     {% else %}
-    <a href="{{ '/' | url }}" class="top-link{% if page.url == '/' %} active{% endif %}">Home</a>
-    <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
+    <a href="{{ '/' | url }}" class="wordmark">Adriana Flores</a>
+    <nav class="top-nav">
+      <a href="{{ '/' | url }}" class="top-link{% if page.url == '/' %} active{% endif %}">Home</a>
+      <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
+    </nav>
     {% endif %}
   </header>
 
@@ -34,7 +42,7 @@
       {% for item in navItems %}
       <div class="sidebar-section{% if item.mobileOnly %} sidebar-mobile-only{% endif %}">
         {% if item.entries %}
-        <a href="{{ item.url | url }}" class="sidebar-label">{{ item.label | safe }}</a>
+        <a href="{{ item.url | url }}" class="sidebar-label{% if page.url == item.url %} active{% endif %}">{{ item.label | safe }}</a>
         <ul class="sidebar-entries">
           {% for entry in collections[item.entries] | reverse %}
           <li><a href="{{ entry.url }}" class="sidebar-link{% if page.url == entry.url %} active{% endif %}">{{ entry.data.title }}{% if not isProd and entry.data.draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</a></li>
@@ -53,6 +61,7 @@
 
     {# Right content area #}
     <main class="content-area">
+      {% if pageHeading and title %}<h1 class="page-title">{{ title }}</h1>{% endif %}
       {{ content | safe }}
     </main>
 

@@ -42,12 +42,20 @@ describe("Textos category page", () => {
     assert.ok(html.includes("Atravesar el horizonte"), "Should have 2027 text title");
   });
 
+  test("entry titles link to the full entry", () => {
+    const html = readHtml("textos/index.html");
+    assert.ok(
+      html.includes('<h2 class="entry-title"><a href="/textos/azul-quantum/">Azul Quantum.</a></h2>'),
+      "Category listing titles should link to their entry page"
+    );
+  });
+
   test("entries are ordered reverse chronologically (newest first)", () => {
     const html = readHtml("textos/index.html");
     const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
     
     // Extract all entry titles in order
-    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">([^<]+)<\/h1>/g)];
+    const titleMatches = [...contentArea.matchAll(/<h2 class="entry-title">(?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/h2>/g)];
     const titles = titleMatches.map(m => m[1]);
     
     // Find indices of specific entries
@@ -108,7 +116,7 @@ describe("Conferencias y talleres category page", () => {
     const html = readHtml("conferencias-talleres/index.html");
     const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
     
-    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">([^<]+)<\/h1>/g)];
+    const titleMatches = [...contentArea.matchAll(/<h2 class="entry-title">(?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/h2>/g)];
     const titles = titleMatches.map(m => m[1]);
     
     const idx2026 = titles.findIndex(t => t.includes("Artist Portfolio Review"));
@@ -154,6 +162,33 @@ describe("Prensa category page", () => {
       "Sidebar should have Prensa link with active class"
     );
   });
+});
+
+describe("Category heading hierarchy", () => {
+  const pages = [
+    "proyectos/index.html",
+    "textos/index.html",
+    "conferencias-talleres/index.html",
+    "prensa/index.html",
+    "en/projects/index.html",
+    "en/writings/index.html",
+    "en/talks-workshops/index.html",
+    "en/press/index.html",
+  ];
+
+  for (const page of pages) {
+    test(`${page} has one page h1 and h2 entry titles`, () => {
+      const contentArea = extractBetween(readHtml(page), '<main class="content-area">', "</main>");
+      const h1s = contentArea.match(/<h1\b/g) || [];
+      assert.strictEqual(h1s.length, 1, `${page} should have exactly one h1 in the content area`);
+      assert.ok(contentArea.includes('<h1 class="page-title">'), `${page} should use the page title as its h1`);
+
+      if (contentArea.includes("entry-title")) {
+        assert.ok(contentArea.includes('<h2 class="entry-title">'), `${page} should render entry titles as h2`);
+        assert.ok(!contentArea.includes('<h1 class="entry-title">'), `${page} should not render entry titles as h1`);
+      }
+    });
+  }
 });
 
 describe("Category pages build", () => {
