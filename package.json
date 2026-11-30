@@ -1,0 +1,16 @@
+{
+  "name": "adrianaflores-net",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual portfolio for Adriana Flores",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8"
+  }
+}

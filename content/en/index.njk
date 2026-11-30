@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adriana Flores</title>
+</head>
+<body>
+  <h1>Adriana Flores</h1>
+  <nav>
+    <a href="/en/about/">About</a>
+    <a href="/en/contact/">Contact</a>
+    <a href="/">Español</a>
+  </nav>
+  <main>
+    {% for section in [
+      { title: "Curatorial projects", name: "enProjects" },
+      { title: "Writings", name: "enWritings" },
+      { title: "Talks and workshops", name: "enTalksWorkshops" },
+      { title: "Press", name: "enPress" }
+    ] %}
+    <section>
+      <h2>{{ section.title }}</h2>
+      <ul>
+        {% for item in collections[section.name] %}
+        <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+  </main>
+</body>
+</html>

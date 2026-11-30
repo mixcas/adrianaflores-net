@@ -1,0 +1,264 @@
+media:
+  input: src/uploads
+  output: /uploads
+
+content:
+  - name: proyectos
+    label: Proyectos curatoriales
+    type: collection
+    path: content/proyectos
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: textos
+    label: Textos
+    type: collection
+    path: content/textos
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: conferencias-talleres
+    label: Conferencias y talleres
+    type: collection
+    path: content/conferencias-talleres
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: prensa
+    label: Prensa
+    type: collection
+    path: content/prensa
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: en-projects
+    label: Curatorial projects (EN)
+    type: collection
+    path: content/en/projects
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: en-writings
+    label: Writings (EN)
+    type: collection
+    path: content/en/writings
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: en-talks-workshops
+    label: Talks and workshops (EN)
+    type: collection
+    path: content/en/talks-workshops
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: en-press
+    label: Press (EN)
+    type: collection
+    path: content/en/press
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: date
+        type: date
+      - name: externalUrl
+        type: string
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: sobre-mi
+    label: Sobre mí
+    type: file
+    path: content/sobre-mi.md
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: contacto
+    label: Contacto
+    type: file
+    path: content/contacto.md
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: en-about
+    label: About (EN)
+    type: file
+    path: content/en/about.md
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
+
+  - name: en-contact
+    label: Contact (EN)
+    type: file
+    path: content/en/contact.md
+    fields:
+      - name: title
+        type: string
+        required: true
+      - name: images
+        type: object
+        list: true
+        fields:
+          - name: src
+            type: image
+          - name: alt
+            type: string
+      - name: body
+        type: rich-text
