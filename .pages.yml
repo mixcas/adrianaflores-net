@@ -13,6 +13,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -23,8 +25,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: textos
     label: Textos
@@ -36,6 +36,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -46,8 +48,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: conferencias-talleres
     label: Conferencias y talleres
@@ -59,6 +59,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -69,8 +71,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: prensa
     label: Prensa
@@ -82,6 +82,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -92,8 +94,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: en-projects
     label: Curatorial projects (EN)
@@ -105,6 +105,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -115,8 +117,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: en-writings
     label: Writings (EN)
@@ -128,6 +128,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -138,8 +140,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: en-talks-workshops
     label: Talks and workshops (EN)
@@ -151,6 +151,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -161,8 +163,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: en-press
     label: Press (EN)
@@ -174,6 +174,8 @@ content:
         required: true
       - name: date
         type: date
+      - name: body
+        type: rich-text
       - name: externalUrl
         type: string
       - name: images
@@ -184,8 +186,6 @@ content:
             type: image
           - name: alt
             type: string
-      - name: body
-        type: rich-text
 
   - name: sobre-mi
     label: Sobre mí
