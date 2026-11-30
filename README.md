@@ -40,12 +40,40 @@ GLOSSARY.md                     Canonical terminology
 ## Editorial model
 
 - Spanish is the default language at `/`; English lives under `/en/`.
-- Posts have `title`, `date`, optional `externalUrl`, `images` (each with `src` and `alt`), and `body` (rich text stored below the front matter). About and Contact have `title`, `images`, and `body`.
+- Posts have `title`, `date`, optional `draft`, optional `externalUrl`, `images` (each with `src` and `alt`), and `body` (rich text stored below the front matter). About and Contact have `title`, `images`, and `body`.
 - Translation pairs use the same filename stem in both language folders. The section slugs are translated (`/conferencias-talleres/` ↔ `/en/talks-workshops/`).
 - `prensa` / `press` holds external articles and interviews *about* Adriana.
 - Both home pages are template-only and list every item in the four collections. Layout, styling, and UX are intentionally still to be designed.
 - Uploaded images are committed to `src/uploads/` and served from `/uploads/`.
 - This README and `GLOSSARY.md` are the source of truth for structure and terminology.
+
+## Draft entries
+
+Any content entry (across all 8 collections) can be marked as a draft by adding `draft: true` to its frontmatter. Drafts are **completely absent from production builds** — no URL is generated, no listing, no sidebar link.
+
+### How it works
+
+- **Production builds** (`npm run build`, or `ELEVENTY_ENV=production eleventy`): draft entries are filtered out of all collections and their URLs are suppressed. They do not appear anywhere on the built site.
+- **Local development** (`npm run dev`): draft entries are visible in listings, the sidebar, and have their own URL. They are clearly marked with:
+  - A **[Draft]** / **[Borrador]** label next to the title in listings and on the entry page.
+  - A yellow banner at the top of the entry page saying "This is a draft — not published."
+  - A `<meta name="robots" content="noindex">` tag to prevent accidental indexing if a dev build is deployed somewhere.
+- Each language is independent: a Spanish entry can be a draft while its English mirror is published, and vice versa.
+- Pages CMS (`.pages.yml`) exposes the `draft` field as a boolean toggle so editors can set it from the CMS interface.
+
+### Creating a draft
+
+Add `draft: true` to any entry's frontmatter:
+
+```yaml
+---
+title: "My Work in Progress"
+date: 2025-12-01
+draft: true
+---
+```
+
+To publish, either remove the `draft` field or set it to `false`.
 
 ## One-time setup (manual steps)
 
