@@ -1,5 +1,6 @@
 ---
 title: Penumbra
+layout: entry
 date: 2024-01-01
 images: []
 ---

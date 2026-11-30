@@ -1,5 +1,6 @@
 ---
 title: Sangre y Savia
+layout: entry
 date: 2023-01-01
 images: []
 ---

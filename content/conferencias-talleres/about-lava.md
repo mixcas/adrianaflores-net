@@ -1,5 +1,6 @@
 ---
 title: About Lava
+layout: entry
 date: 2025-01-01
 images: []
 ---

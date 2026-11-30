@@ -14,6 +14,7 @@ module.exports = function (eleventyConfig) {
     eleventyConfig.addCollection(name, (api) => api.getFilteredByGlob(glob));
   }
 
+  eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });
   eleventyConfig.addPassthroughCopy({ CNAME: "CNAME" });
 
