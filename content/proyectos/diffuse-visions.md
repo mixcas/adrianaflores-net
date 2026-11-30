@@ -1,5 +1,6 @@
 ---
 title: Visiones difusas
+layout: entry
 date: 2026-03-07
 images:
   - src: /uploads/_21A8201.jpg

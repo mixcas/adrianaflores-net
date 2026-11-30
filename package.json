@@ -5,7 +5,8 @@
   "description": "Bilingual portfolio for Adriana Flores",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "test": "eleventy && node --test 'tests/**/*.test.js'"
   },
   "engines": {
     "node": ">=20"

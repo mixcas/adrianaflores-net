@@ -1,33 +1,4 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Adriana Flores</title>
-</head>
-<body>
-  <h1>Adriana Flores</h1>
-  <nav>
-    <a href="/sobre-mi/">Sobre mí</a>
-    <a href="/contacto/">Contacto</a>
-    <a href="/en/">English</a>
-  </nav>
-  <main>
-    {% for section in [
-      { title: "Proyectos curatoriales", name: "proyectos" },
-      { title: "Textos", name: "textos" },
-      { title: "Conferencias y talleres", name: "conferenciasTalleres" },
-      { title: "Prensa", name: "prensa" }
-    ] %}
-    <section>
-      <h2>{{ section.title }}</h2>
-      <ul>
-        {% for item in collections[section.name] | reverse %}
-        <li><a href="{{ item.url }}">{{ item.data.title }}</a></li>
-        {% endfor %}
-      </ul>
-    </section>
-    {% endfor %}
-  </main>
-</body>
-</html>
+---
+layout: base
+---
+ADRIANA FLORES

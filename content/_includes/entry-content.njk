@@ -1,0 +1,23 @@
+<article class="entry">
+  <h1 class="entry-title">{{ title }}</h1>
+
+  <div class="entry-body">
+    {{ content | safe }}
+  </div>
+
+  {% if images and images.length > 0 %}
+  <div class="entry-images">
+    {% for img in images %}
+    <figure class="entry-image">
+      <img src="{{ img }}" alt="{{ title }}">
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  {% if externalUrl %}
+  <div class="entry-external-link">
+    <a href="{{ externalUrl }}" target="_blank" rel="noopener noreferrer">{% if lang == 'en' %}Read full text →{% else %}Ver texto completo →{% endif %}</a>
+  </div>
+  {% endif %}
+</article>

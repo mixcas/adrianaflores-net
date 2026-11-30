@@ -1,5 +1,6 @@
 ---
 title: "Atravesar el horizonte de un llano sin bordes"
+layout: entry
 date: 2027-01-01
 images: []
 ---

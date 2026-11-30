@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="{{ lang | default('es') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} — {% endif %}Adriana Flores</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+  {# Top bar: Home | About/Sobre mí #}
+  <header class="top-bar">
+    {% if lang == 'en' %}
+    <a href="{{ '/en/' | url }}" class="top-link{% if page.url == '/en/' %} active{% endif %}">Home</a>
+    <a href="{{ '/en/about/' | url }}" class="top-link{% if page.url == '/en/about/' %} active{% endif %}">About</a>
+    {% else %}
+    <a href="{{ '/' | url }}" class="top-link{% if page.url == '/' %} active{% endif %}">Home</a>
+    <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
+    {% endif %}
+  </header>
+
+  {# Hamburger for mobile #}
+  <button class="hamburger" aria-label="Menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="site-layout">
+
+    {# Left sidebar #}
+    <nav class="sidebar" id="sidebar">
+      {% set currentLang = lang | default('es') %}
+      {% set navItems = navigation[currentLang] %}
+      {% for item in navItems %}
+      <div class="sidebar-section">
+        {% if item.entries %}
+        <a href="{{ item.url | url }}" class="sidebar-label">{{ item.label | safe }}</a>
+        <ul class="sidebar-entries">
+          {% for entry in collections[item.entries] | reverse %}
+          <li><a href="{{ entry.url }}" class="sidebar-link{% if page.url == entry.url %} active{% endif %}">{{ entry.data.title }}</a></li>
+          {% endfor %}
+        </ul>
+        {% else %}
+        <a href="{{ item.url | url }}" class="sidebar-link-category{% if page.url == item.url %} active{% endif %}">{{ item.label | safe }}</a>
+        {% endif %}
+      </div>
+      {% endfor %}
+
+      <div class="sidebar-section sidebar-lang-switcher">
+        <a href="{{ navigation.switchUrls[currentLang] | url }}">{{ navigation.switchLabels[currentLang] | safe }}</a>
+      </div>
+    </nav>
+
+    {# Right content area #}
+    <main class="content-area">
+      {{ content | safe }}
+    </main>
+
+  </div>
+
+  {# Overlay for mobile menu #}
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    function openMenu() {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    hamburger.addEventListener('click', () => {
+      sidebar.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    overlay.addEventListener('click', closeMenu);
+  </script>
+
+</body>
+</html>

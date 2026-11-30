@@ -1,5 +1,6 @@
 ---
 title: Y la tierra se levanta
+layout: entry
 date: 2027-01-01
 images: []
 ---
