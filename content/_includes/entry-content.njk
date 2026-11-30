@@ -1,3 +1,6 @@
+{# Detail pages pass no entryHeadingTag and get an h1; category listings set
+   it to h2 so each entry sits under the page's single h1.page-title. #}
+{% set titleTag = entryHeadingTag | default('h1') %}
 <article class="entry">
   {% if not isProd and draft %}
   <div class="draft-banner">
@@ -5,7 +8,7 @@
   </div>
   {% endif %}
 
-  <h1 class="entry-title">{% if linkUrl %}<a href="{{ linkUrl }}">{{ title }}</a>{% else %}{{ title }}{% endif %}{% if not isProd and draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</h1>
+  <{{ titleTag }} class="entry-title">{% if linkUrl %}<a href="{{ linkUrl }}">{{ title }}</a>{% else %}{{ title }}{% endif %}{% if not isProd and draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</{{ titleTag }}>
 
   <div class="entry-body">
     {{ content | safe }}

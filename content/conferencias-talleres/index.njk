@@ -4,6 +4,7 @@ pageHeading: true
 title: Conferencias y talleres
 ---
 
+{% set entryHeadingTag = 'h2' %}
 {% for entry in collections.conferenciasTalleres | reverse %}
   {% set title = entry.data.title %}
   {% set linkUrl = entry.url %}
