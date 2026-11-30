@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% if title %}{{ title }} — {% endif %}Adriana Flores</title>
+  {% if not isProd and draft %}<meta name="robots" content="noindex">{% endif %}
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
@@ -36,7 +37,7 @@
         <a href="{{ item.url | url }}" class="sidebar-label">{{ item.label | safe }}</a>
         <ul class="sidebar-entries">
           {% for entry in collections[item.entries] | reverse %}
-          <li><a href="{{ entry.url }}" class="sidebar-link{% if page.url == entry.url %} active{% endif %}">{{ entry.data.title }}</a></li>
+          <li><a href="{{ entry.url }}" class="sidebar-link{% if page.url == entry.url %} active{% endif %}">{{ entry.data.title }}{% if not isProd and entry.data.draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</a></li>
           {% endfor %}
         </ul>
         {% else %}

@@ -1,5 +1,11 @@
 <article class="entry">
-  <h1 class="entry-title">{{ title }}</h1>
+  {% if not isProd and draft %}
+  <div class="draft-banner">
+    {% if lang == 'en' %}This is a draft — not published.{% else %}Este es un borrador — no publicado.{% endif %}
+  </div>
+  {% endif %}
+
+  <h1 class="entry-title">{{ title }}{% if not isProd and draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</h1>
 
   <div class="entry-body">
     {{ content | safe }}

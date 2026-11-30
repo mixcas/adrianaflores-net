@@ -8,5 +8,6 @@ title: Press
   {% set content = entry.templateContent %}
   {% set images = entry.data.images %}
   {% set externalUrl = entry.data.externalUrl %}
+  {% set draft = entry.data.draft %}
   {% include "entry-content.njk" %}
 {% endfor %}
