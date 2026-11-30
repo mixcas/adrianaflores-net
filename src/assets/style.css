@@ -60,6 +60,11 @@ body {
   margin-bottom: 2rem;
 }
 
+/* Home/About live in the top bar on desktop, so only show them in the mobile drawer */
+.sidebar-mobile-only {
+  display: none;
+}
+
 .sidebar-label {
   display: block;
   font-weight: 700;
@@ -208,6 +213,10 @@ body {
 
   .sidebar.open {
     transform: translateX(0);
+  }
+
+  .sidebar-mobile-only {
+    display: block;
   }
 
   .sidebar-overlay {
