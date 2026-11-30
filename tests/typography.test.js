@@ -4,12 +4,6 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { siteDir, readHtml, extractBetween, readCss } = require("./helpers");
 
-function escapeRegExp(value) {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-// Returns the declarations of every rule whose selector list contains the
-// exact selector, regardless of comments or grouped selectors.
 function declarationsFor(css, selector) {
   const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
   const rules = [...withoutComments.matchAll(/([^{}]+)\{([^}]*)\}/g)];
