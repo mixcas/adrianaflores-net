@@ -24,6 +24,14 @@
     {# Left sidebar #}
     <nav class="sidebar" id="sidebar">
       <div class="sidebar-section">
+        <a href="{{ '/' | url }}" class="sidebar-link-category{% if page.url == '/' %} active{% endif %}">Home</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/sobre-mi/' | url }}" class="sidebar-link-category{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
+      </div>
+
+      <div class="sidebar-section">
         <a href="/proyectos/" class="sidebar-label">Proyectos Curatoriales</a>
         <ul class="sidebar-entries">
           {% for item in collections.proyectos | reverse %}
