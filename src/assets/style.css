@@ -81,15 +81,20 @@ body {
   margin-bottom: 0.5rem;
 }
 
-.sidebar-link {
+.sidebar-link,
+.sidebar-link-category {
   text-decoration: none;
   color: #555;
   display: block;
-  padding: 0.25rem 0;
 }
 
-.sidebar-link:hover {
+.sidebar-link:hover,
+.sidebar-link-category:hover {
   color: #000;
+}
+
+.sidebar-link {
+  padding: 0.25rem 0;
 }
 
 .sidebar-link.active {
@@ -98,15 +103,8 @@ body {
 }
 
 .sidebar-link-category {
-  text-decoration: none;
-  color: #555;
-  display: block;
   padding: 0.5rem 0;
   font-weight: 500;
-}
-
-.sidebar-link-category:hover {
-  color: #000;
 }
 
 .sidebar-link-category.active {

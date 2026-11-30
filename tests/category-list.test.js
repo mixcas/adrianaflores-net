@@ -2,20 +2,7 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-
-const siteDir = path.join(__dirname, "..", "_site");
-
-function readHtml(filePath) {
-  return fs.readFileSync(path.join(siteDir, filePath), "utf-8");
-}
-
-function extractBetween(html, startTag, endTag) {
-  const startIdx = html.indexOf(startTag);
-  if (startIdx === -1) return "";
-  const endIdx = html.indexOf(endTag, startTag + startTag.length);
-  if (endIdx === -1) return "";
-  return html.substring(startIdx + startTag.length, endIdx);
-}
+const { siteDir, readHtml, extractBetween } = require("./helpers");
 
 describe("Textos category page", () => {
   test("renders with base layout (sidebar + content area)", () => {
@@ -142,7 +129,7 @@ describe("Conferencias y talleres category page", () => {
     const sidebar = sidebarMatch[0];
     
     assert.ok(
-      sidebar.includes('href="/conferencias-talleres/"') && 
+      sidebar.includes('href="/conferencias-talleres/') && 
       sidebar.match(/href="\/conferencias-talleres\/"[^>]*class="[^"]*active[^"]*"/),
       "Sidebar should have Conferencias link with active class"
     );
@@ -174,5 +161,6 @@ describe("Category pages build", () => {
     assert.ok(fs.existsSync(path.join(siteDir, "textos", "index.html")), "Textos page should exist");
     assert.ok(fs.existsSync(path.join(siteDir, "conferencias-talleres", "index.html")), "Conferencias page should exist");
     assert.ok(fs.existsSync(path.join(siteDir, "prensa", "index.html")), "Prensa page should exist");
+    assert.ok(fs.existsSync(path.join(siteDir, "proyectos", "index.html")), "Proyectos page should exist");
   });
 });

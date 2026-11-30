@@ -2,12 +2,7 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-
-const siteDir = path.join(__dirname, "..", "_site");
-
-function readHtml(filePath) {
-  return fs.readFileSync(path.join(siteDir, filePath), "utf-8");
-}
+const { siteDir, readHtml, readCss } = require("./helpers");
 
 describe("Mobile Navigation - HTML Structure", () => {
   test("hamburger button exists with correct attributes", () => {
@@ -43,7 +38,7 @@ describe("Mobile Navigation - HTML Structure", () => {
 
 describe("Mobile Navigation - CSS Styles", () => {
   test("hamburger is hidden on desktop", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     // Should have display: none for hamburger in base styles
     assert.ok(css.includes(".hamburger"), "CSS should have hamburger styles");
     // Check that hamburger is hidden by default (desktop)
@@ -52,7 +47,7 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 
   test("hamburger is visible on mobile with correct positioning", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     // Should have mobile styles
     assert.ok(css.includes("@media (max-width: 768px)"), "Should have mobile media query");
     
@@ -69,7 +64,7 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 
   test("top bar is hidden on mobile", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
     
     // Top bar should be hidden on mobile
@@ -78,7 +73,7 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 
   test("sidebar uses transform-based animation on mobile", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
     
     // Should use transform instead of left property for animation
@@ -88,7 +83,7 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 
   test("sidebar is positioned off-screen by default on mobile", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
     
     // Should be positioned off-screen initially
@@ -99,7 +94,7 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 
   test("sidebar slides in when open class is added", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
     
     // Should have .sidebar.open styles
@@ -112,7 +107,7 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 
   test("overlay is semi-transparent and covers viewport", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
     
     // Overlay should be fixed and cover viewport
@@ -122,7 +117,7 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 
   test("overlay is hidden by default and visible when open", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
     
     // Should have opacity: 0 and pointer-events: none by default

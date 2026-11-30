@@ -2,20 +2,7 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-
-const siteDir = path.join(__dirname, "..", "_site");
-
-function readHtml(filePath) {
-  return fs.readFileSync(path.join(siteDir, filePath), "utf-8");
-}
-
-function extractBetween(html, startTag, endTag) {
-  const startIdx = html.indexOf(startTag);
-  if (startIdx === -1) return "";
-  const endIdx = html.indexOf(endTag, startIdx + startTag.length);
-  if (endIdx === -1) return "";
-  return html.substring(startIdx + startTag.length, endIdx);
-}
+const { siteDir, readHtml, extractBetween, readCss } = require("./helpers");
 
 describe("Entry page structure", () => {
   test("entry page uses base layout with sidebar and content area", () => {
@@ -129,7 +116,7 @@ describe("Sidebar active state for entry pages", () => {
     assert.ok(sidebarMatch, "Should have a sidebar");
     const sidebar = sidebarMatch[0];
     assert.ok(
-      sidebar.includes('href="/proyectos/corteza-liquida/"') &&
+      sidebar.includes('href="/proyectos/corteza-liquida/') &&
       sidebar.match(/href="\/proyectos\/corteza-liquida\/"[^>]*class="[^"]*active[^"]*"/),
       "Sidebar should highlight the current entry"
     );
@@ -162,13 +149,13 @@ describe("Entry content partial is reusable", () => {
 
 describe("Entry CSS structure", () => {
   test("images stack vertically using flexbox column", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     assert.ok(css.includes(".entry-images"), "CSS should have entry-images styles");
     assert.ok(css.includes("flex-direction: column"), "Images should stack vertically");
   });
 
   test("entry images are responsive", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     assert.ok(css.includes("max-width: 100%"), "Images should be responsive");
   });
 });

@@ -2,20 +2,7 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-
-const siteDir = path.join(__dirname, "..", "_site");
-
-function readHtml(filePath) {
-  return fs.readFileSync(path.join(siteDir, filePath), "utf-8");
-}
-
-function extractBetween(html, startTag, endTag) {
-  const startIdx = html.indexOf(startTag);
-  if (startIdx === -1) return "";
-  const endIdx = html.indexOf(endTag, startIdx + startTag.length);
-  if (endIdx === -1) return "";
-  return html.substring(startIdx + startTag.length, endIdx);
-}
+const { siteDir, readHtml, extractBetween, readCss } = require("./helpers");
 
 describe("About page (Sobre mí)", () => {
   test("renders within the base layout with sidebar and content area", () => {
