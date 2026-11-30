@@ -479,3 +479,23 @@ code, pre, kbd, samp {
     display: block;
   }
 }
+
+/* PROTOTYPE — remove this block to revert. Every Marcellus (--font-display)
+   surface is white with a drop shadow. Active/hover variants are listed so
+   their darker colours do not override the prototype. */
+.wordmark,
+.top-link,
+.top-link.active,
+.sidebar-label,
+.sidebar-label.active,
+.sidebar-link-category,
+.sidebar-link-category.active,
+.sidebar-link-category:hover,
+.site-title,
+.page-title,
+.entry-title,
+.entry-title a,
+.entry-body h2 {
+  color: #9064ffed;
+  text-shadow: 0px 0 11px #00d5ff;
+}
