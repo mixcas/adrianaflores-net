@@ -55,7 +55,7 @@ GLOSSARY.md                     Canonical terminology
 2. **GitHub**: in repo Settings → Pages, set Build and deployment → Source to **GitHub Actions**, then set Custom domain to `adrianaflores.net` and enforce HTTPS. The repo's `CNAME` file is copied into the built site automatically.
 3. **Pages CMS**: sign in at <https://app.pagescms.org> with GitHub, install the Pages CMS GitHub App on `mixcas/adrianaflores-net`, and open the repository. It reads `.pages.yml` from the selected branch (`main`). Each save becomes a commit; each push triggers the deploy workflow.
 
-Once those steps are done, push the initial commit with `git push -u origin main`.
+The code is pushed to `main`, and GitHub Pages is configured for workflow builds with `adrianaflores.net` as the custom domain. DNS is the remaining step; once it resolves, GitHub issues the HTTPS certificate and HTTPS can be enforced.
 
 ## Deployment
 
