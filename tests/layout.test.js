@@ -41,7 +41,7 @@ describe("Home page", () => {
 });
 
 describe("Top bar", () => {
-  test("has no Home link, since the sidebar covers it on mobile", () => {
+  test("has no Home link", () => {
     const html = readHtml("index.html");
     const topBar = extractBetween(html, '<header class="top-bar">', "</header>");
     assert.ok(!topBar.includes("Home"), "Top bar should not have a Home link");
@@ -119,13 +119,6 @@ describe("Sidebar", () => {
 });
 
 describe("Active page highlighting", () => {
-  test("mobile Home link is active on home page", () => {
-    const html = readHtml("index.html");
-    const sidebar = html.match(/<nav class="sidebar"[^>]*>([\s\S]*?)<\/nav>/)[1];
-    const homeLinkMatch = sidebar.match(/<a[^>]*href="\/"[^>]*class="[^"]*active[^"]*"[^>]*>/);
-    assert.ok(homeLinkMatch, "Home link should have active class on home page");
-  });
-
   test("Sobre mí link is active on sobre-mi page", () => {
     const html = readHtml("sobre-mi/index.html");
     const sobreMiLinkMatch = html.match(/<a[^>]*href="\/sobre-mi\/"[^>]*class="[^"]*active[^"]*"[^>]*>/);

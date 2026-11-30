@@ -155,8 +155,8 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 });
 
-describe("Mobile Navigation - Home/About placement", () => {
-  test("Home and About are marked as mobile-only sidebar sections", () => {
+describe("Mobile Navigation - About placement", () => {
+  test("About is the only mobile-only sidebar section", () => {
     const html = readHtml("index.html");
     const sidebarMatch = html.match(/<nav class="sidebar"[^>]*>([\s\S]*?)<\/nav>/);
     assert.ok(sidebarMatch, "Should find sidebar");
@@ -164,9 +164,8 @@ describe("Mobile Navigation - Home/About placement", () => {
     const sections = [...sidebarMatch[1].matchAll(/<div class="sidebar-section([^"]*)">([\s\S]*?)<\/div>/g)];
     const mobileOnly = sections.filter(([, classes]) => classes.includes("sidebar-mobile-only"));
 
-    assert.strictEqual(mobileOnly.length, 2, "Home and Sobre mí should be mobile-only");
-    assert.ok(mobileOnly[0][2].includes('href="/"'), "First mobile-only section should be Home");
-    assert.ok(mobileOnly[1][2].includes('href="/sobre-mi/"'), "Second mobile-only section should be Sobre mí");
+    assert.strictEqual(mobileOnly.length, 1, "Only Sobre mí should be mobile-only");
+    assert.ok(mobileOnly[0][2].includes('href="/sobre-mi/"'), "Mobile-only section should be Sobre mí");
   });
 
   test("mobile-only sidebar sections are hidden on desktop and shown on mobile", () => {
@@ -186,14 +185,15 @@ describe("Mobile Navigation - Home/About placement", () => {
 });
 
 describe("Mobile Navigation - Drawer Content Order", () => {
-  test("drawer contains Home link", () => {
-    const html = readHtml("index.html");
-    const sidebarMatch = html.match(/<nav class="sidebar"[^>]*>([\s\S]*?)<\/nav>/);
-    assert.ok(sidebarMatch, "Should find sidebar");
-    const sidebarContent = sidebarMatch[1];
-    
-    assert.ok(sidebarContent.includes('href="/"'), "Sidebar should have Home link");
-    assert.ok(sidebarContent.includes("Home"), "Sidebar should have Home text");
+  test("drawer has no Home link", () => {
+    for (const file of ["index.html", "en/index.html"]) {
+      const sidebarMatch = readHtml(file).match(/<nav class="sidebar"[^>]*>([\s\S]*?)<\/nav>/);
+      assert.ok(sidebarMatch, "Should find sidebar");
+      assert.ok(
+        !sidebarMatch[1].includes(">Home<"),
+        `${file} drawer should not link to the homepage`
+      );
+    }
   });
 
   test("drawer contains Sobre mí link", () => {
@@ -213,7 +213,6 @@ describe("Mobile Navigation - Drawer Content Order", () => {
     const sidebarContent = sidebarMatch[1];
     
     // Extract positions of each navigation item
-    const homePos = sidebarContent.indexOf('href="/"');
     const sobreMiPos = sidebarContent.indexOf('href="/sobre-mi/"');
     const proyectosPos = sidebarContent.indexOf('href="/proyectos/"');
     const textosPos = sidebarContent.indexOf('href="/textos/"');
@@ -221,8 +220,7 @@ describe("Mobile Navigation - Drawer Content Order", () => {
     const prensaPos = sidebarContent.indexOf('href="/prensa/"');
     const contactoPos = sidebarContent.indexOf('href="/contacto/"');
     
-    // Verify order: Home < Sobre mí < Proyectos < Textos < Conferencias < Prensa < Contacto
-    assert.ok(homePos < sobreMiPos, "Home should come before Sobre mí");
+    // Verify order: Sobre mí < Proyectos < Textos < Conferencias < Prensa < Contacto
     assert.ok(sobreMiPos < proyectosPos, "Sobre mí should come before Proyectos");
     assert.ok(proyectosPos < textosPos, "Proyectos should come before Textos");
     assert.ok(textosPos < conferenciasPos, "Textos should come before Conferencias");
