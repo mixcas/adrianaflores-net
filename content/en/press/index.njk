@@ -4,6 +4,7 @@ pageHeading: true
 title: Press
 ---
 
+{% set entryHeadingTag = 'h2' %}
 {% for entry in collections.enPress | reverse %}
   {% set title = entry.data.title %}
   {% set linkUrl = entry.url %}

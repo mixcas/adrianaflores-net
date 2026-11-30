@@ -19,9 +19,8 @@ describe("Font files", () => {
   test("self-hosted woff2 files are copied to the site", () => {
     const files = [
       "marcellus-regular.woff2",
-      "space-mono-regular.woff2",
-      "space-mono-bold.woff2",
-      "space-mono-italic.woff2",
+      "nunito-sans-roman.woff2",
+      "nunito-sans-italic.woff2",
     ];
     for (const file of files) {
       assert.ok(
@@ -34,7 +33,8 @@ describe("Font files", () => {
   test("OFL licenses ship with the fonts", () => {
     const fontsDir = path.join(siteDir, "assets", "fonts");
     const entries = fs.readdirSync(fontsDir);
-    assert.ok(entries.some((f) => f.includes("OFL")), "OFL license files should be published");
+    assert.ok(entries.includes("OFL-Marcellus.txt"), "Marcellus OFL license should be published");
+    assert.ok(entries.includes("OFL-NunitoSans.txt"), "Nunito Sans OFL license should be published");
   });
 
   test("no third-party font requests are made", () => {
@@ -55,18 +55,19 @@ describe("Font loading", () => {
       "Marcellus should be preloaded"
     );
     assert.ok(
-      html.includes('<link rel="preload" href="/assets/fonts/space-mono-regular.woff2" as="font" type="font/woff2" crossorigin>'),
-      "Space Mono should be preloaded"
+      html.includes('<link rel="preload" href="/assets/fonts/nunito-sans-roman.woff2" as="font" type="font/woff2" crossorigin>'),
+      "Nunito Sans should be preloaded"
     );
   });
 
-  test("CSS declares all four real font cuts", () => {
+  test("CSS declares the display face and both body cuts", () => {
     const css = readCss();
     assert.ok(/font-family:\s*"Marcellus"/.test(css), "Marcellus @font-face should exist");
     assert.ok(css.includes("/assets/fonts/marcellus-regular.woff2"), "Marcellus file should be referenced");
-    assert.ok(css.includes("/assets/fonts/space-mono-regular.woff2"), "Space Mono regular should be referenced");
-    assert.ok(css.includes("/assets/fonts/space-mono-bold.woff2"), "Space Mono bold should be referenced");
-    assert.ok(css.includes("/assets/fonts/space-mono-italic.woff2"), "Space Mono italic should be referenced");
+    assert.ok(/font-family:\s*"Nunito Sans"/.test(css), "Nunito Sans @font-face should exist");
+    assert.ok(css.includes("/assets/fonts/nunito-sans-roman.woff2"), "Nunito Sans roman should be referenced");
+    assert.ok(css.includes("/assets/fonts/nunito-sans-italic.woff2"), "Nunito Sans italic should be referenced");
+    assert.ok(css.includes("font-weight: 200 1000"), "Nunito Sans should declare its variable weight range");
     assert.ok(css.includes("font-display: swap"), "Fonts should swap while loading");
   });
 
@@ -77,24 +78,77 @@ describe("Font loading", () => {
 });
 
 describe("Design tokens", () => {
-  test("one rem equals 14px at the browser default", () => {
+  test("one rem equals 16px at the browser default", () => {
     const html = declarationsFor(readCss(), "html");
     assert.ok(
-      html.includes("font-size: 87.5%"),
-      "Root font-size should be 87.5% of the 16px default (14px per rem)"
+      html.includes("font-size: 100%"),
+      "Root font-size should stay at the browser default (16px per rem)"
     );
   });
 
-  test("display and mono families are defined as tokens", () => {
+  test("font sizes come from one 1.414 modular scale", () => {
     const root = declarationsFor(readCss(), ":root");
-    assert.ok(root.includes("--font-display:"), ":root should define --font-display");
-    assert.ok(root.includes("--font-mono:"), ":root should define --font-mono");
+    assert.ok(root.includes("--text-body: 1rem"), "Body should be the 16px base");
+    assert.ok(root.includes("--text-lead: 1.4375rem"), "Step +1 should be 23px");
+    assert.ok(
+      root.includes("--text-title: clamp(1.9375rem,") && root.includes("2.8125rem"),
+      "Entry titles should flex from 31px to 45px (step +3)"
+    );
+    assert.ok(
+      root.includes("--text-display: clamp(") && root.includes("4rem"),
+      "Display titles should flex from 39px to 64px (step +4)"
+    );
+    assert.ok(
+      root.includes("--text-meta: var(--text-body)"),
+      "Metadata should share the body size, not drop below it"
+    );
   });
 
-  test("body text uses Space Mono with system mono fallbacks", () => {
-    const body = declarationsFor(readCss(), "body");
-    assert.ok(body.includes("font-family: var(--font-mono)"), "Body should use the mono token");
+  test("body copy is capped at a readable measure", () => {
+    const entryBody = declarationsFor(readCss(), ".entry-body");
+    assert.ok(
+      /max-width:\s*50ch/.test(entryBody),
+      "Entry body should be limited to roughly 70 characters per line"
+    );
+  });
+
+  test("headings balance and running text uses pretty wrapping", () => {
+    const css = readCss();
+    assert.ok(
+      declarationsFor(css, "h1").includes("text-wrap: balance"),
+      "Headings should balance their line breaks"
+    );
+    assert.ok(
+      declarationsFor(css, "p").includes("text-wrap: pretty"),
+      "Paragraphs should avoid orphans with pretty wrapping"
+    );
+    assert.ok(
+      declarationsFor(css, ".entry-title").includes("text-wrap: balance"),
+      "Entry titles should balance their line breaks"
+    );
+  });
+
+  test("display and body families are defined as tokens", () => {
     const root = declarationsFor(readCss(), ":root");
+    assert.ok(root.includes("--font-display:"), ":root should define --font-display");
+    assert.ok(root.includes("--font-body:"), ":root should define --font-body");
+  });
+
+  test("body text uses Nunito Sans with system sans fallbacks", () => {
+    const body = declarationsFor(readCss(), "body");
+    assert.ok(body.includes("font-family: var(--font-body)"), "Body should use the body token");
+    const root = declarationsFor(readCss(), ":root");
+    assert.ok(root.includes("ui-sans-serif"), "Body fallback stack should include ui-sans-serif");
+    assert.ok(root.includes("system-ui"), "Body fallback stack should include system-ui");
+  });
+
+  test("monospace is scoped to technical content", () => {
+    const css = readCss();
+    assert.ok(
+      declarationsFor(css, "code").includes("font-family: var(--font-mono)"),
+      "Code should use the monospace stack"
+    );
+    const root = declarationsFor(css, ":root");
     assert.ok(root.includes("ui-monospace"), "Mono fallback stack should include ui-monospace");
   });
 
@@ -131,7 +185,7 @@ describe("Marcellus assignments", () => {
     assert.ok(declarations.includes("text-decoration: none"), "Title links should not be underlined at rest");
   });
 
-  test("sidebar entry links stay in Space Mono", () => {
+  test("sidebar entry links use the body face, not the display face", () => {
     const declarations = declarationsFor(readCss(), ".sidebar-link");
     assert.ok(
       !declarations.includes("var(--font-display)"),
@@ -156,16 +210,16 @@ describe("Marcellus assignments", () => {
   });
 });
 
-describe("Space Mono holds its ground", () => {
-  test("draft markers stay in Space Mono, even inside a display title", () => {
+describe("The body face holds its ground", () => {
+  test("draft markers stay in the body face, even inside a display title", () => {
     const css = readCss();
     assert.ok(
-      declarationsFor(css, ".draft-label").includes("font-family: var(--font-mono)"),
-      "Draft labels should be forced back to the mono font"
+      declarationsFor(css, ".draft-label").includes("font-family: var(--font-body)"),
+      "Draft labels should be forced back to the body font"
     );
     assert.ok(
-      declarationsFor(css, ".draft-banner").includes("font-family: var(--font-mono)"),
-      "Draft banners should use the mono font"
+      declarationsFor(css, ".draft-banner").includes("font-family: var(--font-body)"),
+      "Draft banners should use the body font"
     );
   });
 

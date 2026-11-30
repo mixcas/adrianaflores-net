@@ -4,6 +4,7 @@ pageHeading: true
 title: Curatorial Projects
 ---
 
+{% set entryHeadingTag = 'h2' %}
 {% for entry in collections.enProjects | reverse %}
   {% set title = entry.data.title %}
   {% set linkUrl = entry.url %}

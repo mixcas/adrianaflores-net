@@ -44,7 +44,7 @@ GLOSSARY.md                     Canonical terminology
 - Translation pairs use the same filename stem in both language folders. The section slugs are translated (`/conferencias-talleres/` ↔ `/en/talks-workshops/`).
 - `prensa` / `press` holds external articles and interviews *about* Adriana.
 - Both home pages are template-only and list every item in the four collections. Layout, styling, and UX are intentionally still to be designed.
-- Category index pages set `pageHeading: true` so their frontmatter `title` also renders as a visible `<h1 class="page-title">`.
+- Category index pages set `pageHeading: true` so their frontmatter `title` also renders as a visible `<h1 class="page-title">`. In those listings each entry title is an `<h2 class="entry-title">`; on a single entry page the title stays the page's `<h1>`.
 - Uploaded images are committed to `src/uploads/` and served from `/uploads/`.
 - This README and `GLOSSARY.md` are the source of truth for structure and terminology.
 
@@ -53,9 +53,11 @@ GLOSSARY.md                     Canonical terminology
 Two self-hosted families, no third:
 
 - **Marcellus** (Regular 400) — the name, top-bar and sidebar navigation, category labels, the visible category heading, and every entry/page title, including About and Contact.
-- **Space Mono** (400/700/italic) — everything else: body copy, dates and metadata, sidebar entry links, captions, buttons, forms, and draft labels.
+- **Nunito Sans** (variable 200–1000, roman + italic) — everything else: body copy, dates and metadata, sidebar entry links, captions, buttons, forms, and draft labels.
 
-Font files and their SIL Open Font License texts live in `src/assets/fonts/` and are served from `/assets/fonts/`. Family stacks and the type scale are defined as CSS custom properties in `src/assets/style.css`; synthetic bold and italic are disabled globally. The root font size is `87.5%`, so `1rem` is `14px` at the browser default and every rem-based size scales with a user's font-size preference.
+Font files and their SIL Open Font License texts live in `src/assets/fonts/` and are served from `/assets/fonts/`. Family stacks and the type scale are defined as CSS custom properties in `src/assets/style.css`; synthetic bold and italic are disabled globally. The root font size is `100%`, so `1rem` is `16px` at the browser default and every rem-based size scales with a user's font-size preference. Code, preformatted text, keyboard keys and samples use the system monospace stack; monospace is not used as a UI face.
+
+Sizes come from a single modular scale: a **16px base multiplied by 1.414** (Augmented Fourth). Body copy sits at 16px (step 0), the wordmark and sidebar labels at 23px (step +1), entry titles between 31–45px (step +3), and page titles plus the home hero between 39–64px (step +4). The heading steps tighten to a 1.25 ratio on mobile and open up to 1.414 on desktop via `clamp()`, while body copy and labels stay fixed. Metadata uses the 16px body size and is separated by weight and colour rather than a smaller size, so nothing on the site falls below 16px. Body copy is capped at a ~50ch measure (roughly 70 characters in Nunito Sans); headings use `text-wrap: balance` and running text `text-wrap: pretty`.
 
 
 ## Draft entries
