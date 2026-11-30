@@ -1,6 +1,5 @@
 **Adriana Flores Suárez (Mexico City, 1993\)**  
 She/her  
-[removed]  
 [adfloressuarez@gmail.com](mailto:adfloressuarez@gmail.com)  
 Curator and researcher
 

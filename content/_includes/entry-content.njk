@@ -15,18 +15,23 @@
   </div>
 
   {% if images and images.length > 0 %}
+  {% set renderableImages = images | selectattr('src') %}
+  {% if renderableImages.length > 0 %}
   <div class="entry-images">
-    {% for img in images %}
+    {% for img in renderableImages %}
     <figure class="entry-image">
       <img src="{{ img.src }}" alt="{{ img.alt or title }}">
     </figure>
     {% endfor %}
   </div>
   {% endif %}
+  {% endif %}
 
   {% if externalUrl %}
   <div class="entry-external-link">
-    <a href="{{ externalUrl }}" target="_blank" rel="noopener noreferrer">{% if lang == 'en' %}Read full text →{% else %}Ver texto completo →{% endif %}</a>
+    <a href="{{ externalUrl }}" target="_blank" rel="noopener noreferrer">
+      {% if lang == 'en' %}Read full text{% else %}Ver texto completo{% endif %}<span class="visually-hidden"> — {{ title }}</span> <span aria-hidden="true">→</span><span class="visually-hidden">{% if lang == 'en' %} (opens in a new tab){% else %} (se abre en una pestaña nueva){% endif %}</span>
+    </a>
   </div>
   {% endif %}
 </article>

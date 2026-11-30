@@ -125,6 +125,36 @@ a {
   color: var(--color-link);
 }
 
+/* Skip link: first focusable element, hidden until it receives focus. */
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1001;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: 1px solid currentColor;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+/* Available to assistive technology, not visible on screen. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 /* Even out line breaks: balance short headings and short copy, and keep
    running text from stranding a word on its own line. */
 h1, h2, h3, h4, h5, h6,
@@ -380,13 +410,28 @@ code, pre, kbd, samp {
 }
 
 /* Category view: the sidebar already names the active category on desktop,
-   so the heading only earns its place in the mobile drawer. */
+   so the heading is only visible in the mobile drawer. It stays in the
+   accessibility tree on desktop instead of being removed with display: none,
+   so the document keeps a real h1 at every viewport. */
 .page-title {
-  display: none;
   font-size: var(--text-display);
   line-height: 1.15;
   max-width: 24ch;
   margin: 0 0 var(--space-6);
+}
+
+@media (min-width: 769px) {
+  .page-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
 }
 
 /* Entry page */
@@ -412,6 +457,11 @@ code, pre, kbd, samp {
 .entry-body {
   max-width: 50ch; /* ~70 characters in Nunito Sans: inside the 45–75 range */
   margin-bottom: var(--space-6);
+}
+
+/* Contact information is marked up as <address>; keep the body face upright. */
+.entry-body address {
+  font-style: normal;
 }
 
 /* On listing pages, entries are separate groups: give them more air than

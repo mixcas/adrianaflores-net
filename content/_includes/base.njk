@@ -27,50 +27,58 @@
 </head>
 <body>
 
+  {# First focusable element: let keyboard and screen reader users bypass the
+     repeated header and navigation. #}
+  <a href="#main-content" class="skip-link">{% if lang == 'en' %}Skip to main content{% else %}Saltar al contenido principal{% endif %}</a>
+
   {# Top bar: wordmark | About/Sobre mí. The wordmark is omitted on the homepage,
      where the site title already appears in the content area. #}
   <header class="top-bar">
     {% if lang == 'en' %}
+    {% set aboutActive = page.url == '/en/about/' %}
     {% if page.url != '/en/' %}<a href="{{ '/en/' | url }}" class="wordmark">Adriana Flores</a>{% endif %}
-    <nav class="top-nav">
-      <a href="{{ '/en/about/' | url }}" class="top-link{% if page.url == '/en/about/' %} active{% endif %}">About</a>
+    <nav class="top-nav" aria-label="Top navigation">
+      <a href="{{ '/en/about/' | url }}" class="top-link{% if aboutActive %} active{% endif %}"{% if aboutActive %} aria-current="page"{% endif %}>About</a>
     </nav>
     {% else %}
+    {% set aboutActive = page.url == '/sobre-mi/' %}
     {% if page.url != '/' %}<a href="{{ '/' | url }}" class="wordmark">Adriana Flores</a>{% endif %}
-    <nav class="top-nav">
-      <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
+    <nav class="top-nav" aria-label="Navegación superior">
+      <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if aboutActive %} active{% endif %}"{% if aboutActive %} aria-current="page"{% endif %}>Sobre mí</a>
     </nav>
     {% endif %}
   </header>
 
   {# Menu toggle for mobile #}
-  <button class="hamburger" aria-label="Menú" aria-expanded="false">
+  <button class="hamburger" type="button" aria-label="{% if lang == 'en' %}Menu{% else %}Menú{% endif %}" aria-controls="sidebar" aria-expanded="false">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M211,103.43l-70.13,28,49.47,63.61a8,8,0,1,1-12.63,9.82L128,141,78.32,204.91a8,8,0,0,1-12.63-9.82l49.47-63.61L45,103.43A8,8,0,0,1,51,88.57l69,27.61V40a8,8,0,0,1,16,0v76.18l69-27.61A8,8,0,1,1,211,103.43Z"/></svg>
   </button>
 
   <div class="site-layout">
 
     {# Left sidebar #}
-    <nav class="sidebar" id="sidebar">
+    <nav class="sidebar" id="sidebar" aria-label="{% if lang == 'en' %}Main navigation{% else %}Navegación principal{% endif %}">
       {% set currentLang = lang | default('es') %}
       {% set navItems = navigation[currentLang] %}
       {% for item in navItems %}
+      {% set itemActive = page.url == item.url %}
       <div class="sidebar-section{% if item.mobileOnly %} sidebar-mobile-only{% endif %}">
         {% if item.entries %}
-        <a href="{{ item.url | url }}" class="sidebar-label{% if page.url == item.url %} active{% endif %}">{{ item.label | safe }}</a>
+        <a href="{{ item.url | url }}" class="sidebar-label{% if itemActive %} active{% endif %}"{% if itemActive %} aria-current="page"{% endif %}>{{ item.label | safe }}</a>
         <ul class="sidebar-entries">
           {% for entry in collections[item.entries] | reverse %}
-          <li><a href="{{ entry.url }}" class="sidebar-link{% if page.url == entry.url %} active{% endif %}">{{ entry.data.title }}{% if not isProd and entry.data.draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</a></li>
+          {% set entryActive = page.url == entry.url %}
+          <li><a href="{{ entry.url }}" class="sidebar-link{% if entryActive %} active{% endif %}"{% if entryActive %} aria-current="page"{% endif %}>{{ entry.data.title }}{% if not isProd and entry.data.draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</a></li>
           {% endfor %}
         </ul>
         {% else %}
-        <a href="{{ item.url | url }}" class="sidebar-link-category{% if page.url == item.url %} active{% endif %}">{{ item.label | safe }}</a>
+        <a href="{{ item.url | url }}" class="sidebar-link-category{% if itemActive %} active{% endif %}"{% if itemActive %} aria-current="page"{% endif %}>{{ item.label | safe }}</a>
         {% endif %}
       </div>
       {% endfor %}
 
       <div class="sidebar-section sidebar-lang-switcher">
-        <a href="{{ navigation.switchUrls[currentLang] | url }}">{{ navigation.switchLabels[currentLang] | safe }}</a>
+        <a href="{{ navigation.switchUrls[currentLang] | url }}" hreflang="{% if lang == 'en' %}es{% else %}en{% endif %}" lang="{% if lang == 'en' %}es{% else %}en{% endif %}">{{ navigation.switchLabels[currentLang] | safe }}</a>
         <button type="button" class="theme-toggle"
                 aria-label="{% if lang == 'en' %}Dark theme{% else %}Tema oscuro{% endif %}"
                 aria-pressed="false"
@@ -81,7 +89,7 @@
     </nav>
 
     {# Right content area #}
-    <main class="content-area">
+    <main class="content-area" id="main-content" tabindex="-1">
       {% if pageHeading and title %}<h1 class="page-title">{{ title }}</h1>{% endif %}
       {{ content | safe }}
     </main>
@@ -89,28 +97,48 @@
   </div>
 
   {# Overlay for mobile menu #}
-  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
 
   <script>
     const hamburger = document.querySelector('.hamburger');
     const sidebar = document.getElementById('sidebar');
     const overlay = document.getElementById('sidebar-overlay');
 
+    // The off-canvas drawer is visually hidden when closed, so keep it out of
+    // the tab order and the accessibility tree until it is opened.
+    const mobileDrawer = window.matchMedia('(max-width: 768px)');
+    function syncDrawerInert() {
+      const hidden = mobileDrawer.matches && !sidebar.classList.contains('open');
+      if (hidden) sidebar.setAttribute('inert', '');
+      else sidebar.removeAttribute('inert');
+    }
+
     function openMenu() {
       sidebar.classList.add('open');
       overlay.classList.add('open');
       hamburger.setAttribute('aria-expanded', 'true');
+      syncDrawerInert();
     }
     function closeMenu() {
       sidebar.classList.remove('open');
       overlay.classList.remove('open');
       hamburger.setAttribute('aria-expanded', 'false');
+      syncDrawerInert();
     }
 
     hamburger.addEventListener('click', () => {
       sidebar.classList.contains('open') ? closeMenu() : openMenu();
     });
     overlay.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !sidebar.classList.contains('open')) return;
+      closeMenu();
+      hamburger.focus();
+    });
+
+    mobileDrawer.addEventListener('change', syncDrawerInert);
+    syncDrawerInert();
 
     const root = document.documentElement;
     const themeToggle = document.querySelector('.theme-toggle');

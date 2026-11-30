@@ -8,11 +8,16 @@ function readHtml(filePath) {
 }
 
 function extractBetween(html, startTag, endTag) {
-  const startIdx = html.indexOf(startTag);
+  // Callers pass a literal opening tag. Match its prefix and skip to the end
+  // of the tag so added attributes (id, tabindex, aria-*) don't break lookup.
+  const startMarker = startTag.endsWith(">") ? startTag.slice(0, -1) : startTag;
+  const startIdx = html.indexOf(startMarker);
   if (startIdx === -1) return "";
-  const endIdx = html.indexOf(endTag, startIdx + startTag.length);
+  const tagEndIdx = html.indexOf(">", startIdx + startMarker.length);
+  if (tagEndIdx === -1) return "";
+  const endIdx = html.indexOf(endTag, tagEndIdx + 1);
   if (endIdx === -1) return "";
-  return html.substring(startIdx + startTag.length, endIdx);
+  return html.substring(tagEndIdx + 1, endIdx);
 }
 
 function readCss() {

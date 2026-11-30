@@ -3,4 +3,6 @@ title: Contacto
 layout: entry
 images: []
 ---
-Puedes contactar a Adriana Flores en [adfloressuarez@gmail.com](mailto:adfloressuarez@gmail.com) o al [removed].
+<address>
+Puedes contactar a Adriana Flores en <a href="mailto:adfloressuarez@gmail.com">adfloressuarez@gmail.com</a>.
+</address>
