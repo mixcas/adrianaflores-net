@@ -1,5 +1,6 @@
 ---
 title: "Azul Quantum."
+layout: entry
 date: 2023-01-01
 externalUrl: https://www.artsy.net/show/guadalajara90210-joshua-merchan-rodriguez-azul-quantum/info
 images: []

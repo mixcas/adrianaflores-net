@@ -1,5 +1,6 @@
 ---
 title: "La tiranía de la originalidad"
+layout: entry
 date: 2023-01-01
 externalUrl: https://artishockrevista.com/2023/12/16/la-tirania-de-la-originalidad/
 images: []

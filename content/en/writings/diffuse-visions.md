@@ -1,5 +1,6 @@
 ---
 title: "Diffuse Visions."
+layout: entry
 date: 2026-01-01
 externalUrl: https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw
 images: []

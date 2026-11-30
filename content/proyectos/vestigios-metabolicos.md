@@ -1,5 +1,6 @@
 ---
 title: Vestigios Metabólicos
+layout: entry
 date: 2023-01-01
 images: []
 ---
