@@ -12,13 +12,23 @@ describe("Mobile Navigation - HTML Structure", () => {
     assert.ok(html.includes('aria-expanded="false"'), "Hamburger should have aria-expanded=false initially");
   });
 
-  test("hamburger button has three span elements for icon", () => {
+  test("menu toggle uses the Phosphor asterisk-simple icon", () => {
     const html = readHtml("index.html");
     const hamburgerMatch = html.match(/<button class="hamburger"[^>]*>([\s\S]*?)<\/button>/);
-    assert.ok(hamburgerMatch, "Should find hamburger button");
-    const hamburgerContent = hamburgerMatch[1];
-    const spanCount = (hamburgerContent.match(/<span>/g) || []).length;
-    assert.strictEqual(spanCount, 3, "Hamburger should have 3 span elements");
+    assert.ok(hamburgerMatch, "Should find the menu toggle");
+
+    const icon = hamburgerMatch[1];
+    assert.ok(icon.includes('viewBox="0 0 256 256"'), "Icon should use Phosphor's viewBox");
+    assert.ok(
+      icon.includes("M211,103.43l-70.13,28"),
+      "Icon path should be Phosphor asterisk-simple"
+    );
+    assert.ok(icon.includes('aria-hidden="true"'), "Decorative icon should be hidden from AT");
+    assert.strictEqual(
+      (icon.match(/<span>/g) || []).length,
+      0,
+      "Old hamburger lines should be removed"
+    );
   });
 
   test("overlay div exists", () => {
@@ -54,9 +64,13 @@ describe("Mobile Navigation - CSS Styles", () => {
     // Extract mobile styles section
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
     
-    // Check hamburger is visible and positioned
-    assert.ok(mobileSection.includes(".hamburger") && mobileSection.includes("display: block"), 
-      "Hamburger should be visible on mobile");
+    // Check the toggle is visible and positioned
+    const hamburgerRule = mobileSection.match(/\.hamburger\s*{[^}]*}/);
+    assert.ok(hamburgerRule, "Should have a mobile .hamburger rule");
+    assert.ok(
+      /display:\s*grid/.test(hamburgerRule[0]),
+      "Menu toggle should be visible on mobile"
+    );
     assert.ok(mobileSection.includes("position: fixed") && mobileSection.includes("bottom:"), 
       "Hamburger should be fixed positioned");
     assert.ok(mobileSection.includes("right:"), 

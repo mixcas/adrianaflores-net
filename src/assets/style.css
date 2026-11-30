@@ -492,7 +492,7 @@ code, pre, kbd, samp {
   border-radius: 4px;
 }
 
-/* Hamburger (hidden on desktop) */
+/* Menu toggle (hidden on desktop) */
 .hamburger {
   display: none;
 }
@@ -562,7 +562,8 @@ code, pre, kbd, samp {
   }
 
   .hamburger {
-    display: block;
+    display: grid;
+    place-items: center;
     position: fixed;
     bottom: var(--space-6);
     right: var(--space-6);
@@ -571,18 +572,16 @@ code, pre, kbd, samp {
     background: var(--color-hamburger-bg);
     border: none;
     border-radius: 50%;
+    color: var(--color-hamburger-ink);
     cursor: pointer;
     z-index: 1000;
     padding: 0;
   }
 
-  .hamburger span {
+  .hamburger svg {
     display: block;
-    width: 25px;
-    height: 3px;
-    background: var(--color-hamburger-ink);
-    margin: 5px auto;
-    transition: all 0.3s ease;
+    width: 1.5rem;
+    height: 1.5rem;
   }
 
   .content-area {
