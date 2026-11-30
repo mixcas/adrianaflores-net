@@ -1,0 +1,22 @@
+This is an empty dir. We are starting a new project from scratch. 
+Not even git is initialized. 
+This will be Adriana Flores portfolio. Available in English and Spanish
+Is an eleventy site that would be pushed and hosted in github pages and modified throgh pagescms.org. 
+
+The site structure would have the following static pages:
+- About
+- Contact
+
+The posts would be separated in different categories:
+- Proyectos curatoriales / Curatorial Proyects
+- Textos / Writtings
+- Conferencias y talleres / Talsk and workshops 
+- Prensa / Press
+
+All posts consist of Title, Content (rich text)  and Images. About and contact is also Content and Images.
+
+The full CV is in @CV_Adriana_Flores.md
+
+We will define the 11ty layout later. 
+We need to bootstrap this project.
+
