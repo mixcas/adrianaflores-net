@@ -2,8 +2,10 @@
    block of style.css. The surfaces cast a cyan shadow that leans away from
    the cursor: the farther the pointer from an element, the larger the offset,
    up to ±3px at RANGE, and the blur grows from 11px to 13px with the same
-   distance. On the element the offsets settle at 0. Coarse-pointer and
-   reduced-motion users keep the static shadow. */
+   distance. On the element the offsets settle at 0. When the pointer leaves
+   the viewport the last position is kept, so the glow holds instead of
+   snapping back. Coarse-pointer and reduced-motion users keep the static
+   shadow. */
 (function () {
   "use strict";
 
@@ -101,19 +103,8 @@
     schedule();
   }
 
-  function onPointerOut(event) {
-    // relatedTarget is null when the pointer leaves the document entirely.
-    if (!event.relatedTarget) reset();
-  }
-
   function onScrollOrResize() {
     if (hasPointer) schedule();
-  }
-
-  // Focus can leave without a pointerout (e.g. Cmd-Tab), which would freeze
-  // the last offsets. Put the shadow back at rest instead.
-  function onVisibilityChange() {
-    if (document.hidden) reset();
   }
 
   function enabled() {
@@ -125,20 +116,12 @@
       reset();
       elements = [];
       window.removeEventListener("pointermove", onPointerMove);
-      window.removeEventListener("pointerout", onPointerOut);
-      window.removeEventListener("pointercancel", reset);
-      window.removeEventListener("blur", reset);
-      document.removeEventListener("visibilitychange", onVisibilityChange);
       document.removeEventListener("scroll", onScrollOrResize, true);
       window.removeEventListener("resize", onScrollOrResize);
       return;
     }
     elements = Array.from(document.querySelectorAll(SELECTOR));
     window.addEventListener("pointermove", onPointerMove, { passive: true });
-    window.addEventListener("pointerout", onPointerOut, { passive: true });
-    window.addEventListener("pointercancel", reset, { passive: true });
-    window.addEventListener("blur", reset);
-    document.addEventListener("visibilitychange", onVisibilityChange);
     // Capture catches scrolls inside the sidebar and content panes too.
     document.addEventListener("scroll", onScrollOrResize, { passive: true, capture: true });
     window.addEventListener("resize", onScrollOrResize, { passive: true });
