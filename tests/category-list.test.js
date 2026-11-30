@@ -1,0 +1,178 @@
+const { test, describe } = require("node:test");
+const assert = require("node:assert");
+const fs = require("node:fs");
+const path = require("node:path");
+
+const siteDir = path.join(__dirname, "..", "_site");
+
+function readHtml(filePath) {
+  return fs.readFileSync(path.join(siteDir, filePath), "utf-8");
+}
+
+function extractBetween(html, startTag, endTag) {
+  const startIdx = html.indexOf(startTag);
+  if (startIdx === -1) return "";
+  const endIdx = html.indexOf(endTag, startTag + startTag.length);
+  if (endIdx === -1) return "";
+  return html.substring(startIdx + startTag.length, endIdx);
+}
+
+describe("Textos category page", () => {
+  test("renders with base layout (sidebar + content area)", () => {
+    const html = readHtml("textos/index.html");
+    assert.ok(html.includes('<nav class="sidebar"'), "Textos page should have sidebar");
+    assert.ok(html.includes('<main class="content-area"'), "Textos page should have content area");
+  });
+
+  test("displays all textos entries fully rendered", () => {
+    const html = readHtml("textos/index.html");
+    // Should contain all 8 textos entries
+    assert.ok(html.includes("Atravesar el horizonte de un llano sin bordes"), "Should have 2027 text");
+    assert.ok(html.includes("Diffuse Visions"), "Should have 2026 text");
+    assert.ok(html.includes("Undersea Horizon"), "Should have 2026 text");
+    assert.ok(html.includes("Sostener el fuego"), "Should have 2025 text");
+    assert.ok(html.includes("Transitar el duelo en colectivo"), "Should have 2024 text");
+    assert.ok(html.includes("Azul Quantum"), "Should have 2023 text");
+    assert.ok(html.includes("La tiranía de la originalidad"), "Should have 2023 text");
+    assert.ok(html.includes("Rozar con la punta de los dedos"), "Should have 2023 text");
+  });
+
+  test("each entry uses entry-content.njk partial (has article.entry structure)", () => {
+    const html = readHtml("textos/index.html");
+    // Count how many article.entry elements exist
+    const entryMatches = html.match(/<article class="entry">/g) || [];
+    assert.ok(entryMatches.length >= 8, "Should have at least 8 article.entry elements (one per texto)");
+  });
+
+  test("entries show title, body, images (if any), external link (if any)", () => {
+    const html = readHtml("textos/index.html");
+    // Azul Quantum has externalUrl
+    assert.ok(html.includes("Azul Quantum"), "Should have Azul Quantum title");
+    assert.ok(html.includes('href="https://www.artsy.net'), "Should have external link for Azul Quantum");
+    assert.ok(html.includes('target="_blank"'), "External link should open in new tab");
+    
+    // Atravesar el horizonte has no externalUrl
+    assert.ok(html.includes("Atravesar el horizonte"), "Should have 2027 text title");
+  });
+
+  test("entries are ordered reverse chronologically (newest first)", () => {
+    const html = readHtml("textos/index.html");
+    const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
+    
+    // Extract all entry titles in order
+    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">([^<]+)<\/h1>/g)];
+    const titles = titleMatches.map(m => m[1]);
+    
+    // Find indices of specific entries
+    const idx2027 = titles.findIndex(t => t.includes("Atravesar el horizonte"));
+    const idx2026 = titles.findIndex(t => t.includes("Diffuse Visions"));
+    const idx2025 = titles.findIndex(t => t.includes("Sostener el fuego"));
+    const idx2023 = titles.findIndex(t => t.includes("Azul Quantum"));
+    
+    assert.ok(idx2027 !== -1, "Should have 2027 entry");
+    assert.ok(idx2026 !== -1, "Should have 2026 entry");
+    assert.ok(idx2025 !== -1, "Should have 2025 entry");
+    assert.ok(idx2023 !== -1, "Should have 2023 entry");
+    
+    assert.ok(idx2027 < idx2026, "2027 should come before 2026");
+    assert.ok(idx2026 < idx2025, "2026 should come before 2025");
+    assert.ok(idx2025 < idx2023, "2025 should come before 2023");
+  });
+
+  test("sidebar highlights Textos as active", () => {
+    const html = readHtml("textos/index.html");
+    const sidebarMatch = html.match(/<nav class="sidebar"[^>]*>[\s\S]*?<\/nav>/);
+    assert.ok(sidebarMatch, "Should have sidebar");
+    const sidebar = sidebarMatch[0];
+    
+    assert.ok(
+      sidebar.includes('href="/textos/"') && sidebar.match(/href="\/textos\/"[^>]*class="[^"]*active[^"]*"/),
+      "Sidebar should have Textos link with active class"
+    );
+  });
+});
+
+describe("Conferencias y talleres category page", () => {
+  test("renders with base layout (sidebar + content area)", () => {
+    const html = readHtml("conferencias-talleres/index.html");
+    assert.ok(html.includes('<nav class="sidebar"'), "Conferencias page should have sidebar");
+    assert.ok(html.includes('<main class="content-area"'), "Conferencias page should have content area");
+  });
+
+  test("displays all conferencias entries fully rendered", () => {
+    const html = readHtml("conferencias-talleres/index.html");
+    // Should contain all 8 conferencias entries
+    assert.ok(html.includes("Artist Portfolio Review"), "Should have 2026 talk");
+    assert.ok(html.includes("Geopolitics from the collapse"), "Should have 2026 talk");
+    assert.ok(html.includes("Tiempo suspendido"), "Should have 2026 talk");
+    assert.ok(html.includes("Trasladar y Traducir"), "Should have 2026 talk");
+    assert.ok(html.includes("About Lava"), "Should have 2025 talk");
+    assert.ok(html.includes("Artist Mentorship"), "Should have 2024 talk");
+    assert.ok(html.includes("Imaginar juntes"), "Should have 2023 talk");
+  });
+
+  test("each entry uses entry-content.njk partial", () => {
+    const html = readHtml("conferencias-talleres/index.html");
+    const entryMatches = html.match(/<article class="entry">/g) || [];
+    assert.ok(entryMatches.length >= 8, "Should have at least 8 article.entry elements");
+  });
+
+  test("entries are ordered reverse chronologically", () => {
+    const html = readHtml("conferencias-talleres/index.html");
+    const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
+    
+    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">([^<]+)<\/h1>/g)];
+    const titles = titleMatches.map(m => m[1]);
+    
+    const idx2026 = titles.findIndex(t => t.includes("Artist Portfolio Review"));
+    const idx2025 = titles.findIndex(t => t.includes("About Lava"));
+    const idx2023 = titles.findIndex(t => t.includes("Imaginar juntes"));
+    
+    assert.ok(idx2026 !== -1, "Should have 2026 entry");
+    assert.ok(idx2025 !== -1, "Should have 2025 entry");
+    assert.ok(idx2023 !== -1, "Should have 2023 entry");
+    
+    assert.ok(idx2026 < idx2025, "2026 should come before 2025");
+    assert.ok(idx2025 < idx2023, "2025 should come before 2023");
+  });
+
+  test("sidebar highlights Conferencias y talleres as active", () => {
+    const html = readHtml("conferencias-talleres/index.html");
+    const sidebarMatch = html.match(/<nav class="sidebar"[^>]*>[\s\S]*?<\/nav>/);
+    const sidebar = sidebarMatch[0];
+    
+    assert.ok(
+      sidebar.includes('href="/conferencias-talleres/"') && 
+      sidebar.match(/href="\/conferencias-talleres\/"[^>]*class="[^"]*active[^"]*"/),
+      "Sidebar should have Conferencias link with active class"
+    );
+  });
+});
+
+describe("Prensa category page", () => {
+  test("renders with base layout even when empty", () => {
+    const html = readHtml("prensa/index.html");
+    assert.ok(html.includes('<nav class="sidebar"'), "Prensa page should have sidebar");
+    assert.ok(html.includes('<main class="content-area"'), "Prensa page should have content area");
+  });
+
+  test("sidebar highlights Prensa as active", () => {
+    const html = readHtml("prensa/index.html");
+    const sidebarMatch = html.match(/<nav class="sidebar"[^>]*>[\s\S]*?<\/nav>/);
+    const sidebar = sidebarMatch[0];
+    
+    assert.ok(
+      sidebar.includes('href="/prensa/"') && 
+      sidebar.match(/href="\/prensa\/"[^>]*class="[^"]*active[^"]*"/),
+      "Sidebar should have Prensa link with active class"
+    );
+  });
+});
+
+describe("Category pages build", () => {
+  test("all category pages build without errors", () => {
+    assert.ok(fs.existsSync(path.join(siteDir, "textos", "index.html")), "Textos page should exist");
+    assert.ok(fs.existsSync(path.join(siteDir, "conferencias-talleres", "index.html")), "Conferencias page should exist");
+    assert.ok(fs.existsSync(path.join(siteDir, "prensa", "index.html")), "Prensa page should exist");
+  });
+});
