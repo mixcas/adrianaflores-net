@@ -35,7 +35,6 @@ src/uploads/                    Uploaded images                 → /uploads/
 .pages.yml                      Pages CMS configuration
 .github/workflows/deploy.yml    GitHub Pages deployment
 GLOSSARY.md                     Canonical terminology
-CV_Adriana_Flores.md            Full CV (source for About/Contact)
 ```
 
 ## Editorial model
@@ -46,7 +45,7 @@ CV_Adriana_Flores.md            Full CV (source for About/Contact)
 - `prensa` / `press` holds external articles and interviews *about* Adriana.
 - Both home pages are template-only and list every item in the four collections. Layout, styling, and UX are intentionally still to be designed.
 - Uploaded images are committed to `src/uploads/` and served from `/uploads/`.
-- About and Contact text is seeded from `CV_Adriana_Flores.md`, which remains the full CV reference. This README and `GLOSSARY.md` are the source of truth for structure and terminology.
+- This README and `GLOSSARY.md` are the source of truth for structure and terminology.
 
 ## One-time setup (manual steps)
 
