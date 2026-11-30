@@ -254,8 +254,6 @@ code, pre, kbd, samp {
 
 .sidebar-lang-switcher a:hover {
   color: #000;
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* Content area */
