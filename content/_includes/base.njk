@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="{{ lang | default('es') }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} — {% endif %}Adriana Flores</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+
+  {# Top bar: Home | Sobre mí #}
+  <header class="top-bar">
+    <a href="{{ '/' | url }}" class="top-link{% if page.url == '/' %} active{% endif %}">Home</a>
+    <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
+  </header>
+
+  {# Hamburger for mobile #}
+  <button class="hamburger" aria-label="Menú" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+
+  <div class="site-layout">
+
+    {# Left sidebar #}
+    <nav class="sidebar" id="sidebar">
+      <div class="sidebar-section">
+        <a href="/proyectos/" class="sidebar-label">Proyectos Curatoriales</a>
+        <ul class="sidebar-entries">
+          {% for item in collections.proyectos | reverse %}
+          <li><a href="{{ item.url }}" class="sidebar-link{% if page.url == item.url %} active{% endif %}">{{ item.data.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/textos/' | url }}" class="sidebar-link-category{% if page.url == '/textos/' %} active{% endif %}">Textos</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/conferencias-talleres/' | url }}" class="sidebar-link-category{% if page.url == '/conferencias-talleres/' %} active{% endif %}">Conferencias y talleres</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/prensa/' | url }}" class="sidebar-link-category{% if page.url == '/prensa/' %} active{% endif %}">Prensa</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/contacto/' | url }}" class="sidebar-link-category{% if page.url == '/contacto/' %} active{% endif %}">Contacto</a>
+      </div>
+    </nav>
+
+    {# Right content area #}
+    <main class="content-area">
+      {{ content | safe }}
+    </main>
+
+  </div>
+
+  {# Overlay for mobile menu #}
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <script>
+    const hamburger = document.querySelector('.hamburger');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+
+    function openMenu() {
+      sidebar.classList.add('open');
+      overlay.classList.add('open');
+      hamburger.setAttribute('aria-expanded', 'true');
+    }
+    function closeMenu() {
+      sidebar.classList.remove('open');
+      overlay.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }
+
+    hamburger.addEventListener('click', () => {
+      sidebar.classList.contains('open') ? closeMenu() : openMenu();
+    });
+    overlay.addEventListener('click', closeMenu);
+  </script>
+
+</body>
+</html>
