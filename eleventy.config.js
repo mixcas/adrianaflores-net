@@ -1,4 +1,8 @@
 module.exports = function (eleventyConfig) {
+  // Draft feature: entries with draft: true are excluded from production builds
+  // but visible in dev mode (when ELEVENTY_ENV is not "production")
+  const isProd = process.env.ELEVENTY_ENV === "production";
+
   const collections = {
     proyectos: "content/proyectos/*.md",
     textos: "content/textos/*.md",
@@ -10,9 +14,16 @@ module.exports = function (eleventyConfig) {
     enPress: "content/en/press/*.md",
   };
 
+  // Filter collections to exclude drafts in production
   for (const [name, glob] of Object.entries(collections)) {
-    eleventyConfig.addCollection(name, (api) => api.getFilteredByGlob(glob));
+    eleventyConfig.addCollection(name, (api) => {
+      const items = api.getFilteredByGlob(glob);
+      return isProd ? items.filter(item => !item.data.draft) : items;
+    });
   }
+
+  // Expose isProd to templates for conditional rendering
+  eleventyConfig.addGlobalData("isProd", isProd);
 
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });

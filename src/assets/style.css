@@ -153,6 +153,25 @@ body {
   text-decoration: underline;
 }
 
+/* Draft indicators (only visible in dev mode) */
+.draft-label {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #c44;
+  vertical-align: baseline;
+  margin-left: 0.25em;
+}
+
+.draft-banner {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  color: #856404;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  border-radius: 4px;
+}
+
 /* Hamburger (hidden on desktop) */
 .hamburger {
   display: none;
