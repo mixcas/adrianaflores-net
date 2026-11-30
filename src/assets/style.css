@@ -644,9 +644,9 @@ code, pre, kbd, samp {
   }
 }
 
-/* PROTOTYPE — remove this block to revert. Every Marcellus (--font-display)
-   surface is white with a drop shadow. Active/hover variants are listed so
-   their darker colours do not override the prototype. */
+/* Display glow — every Marcellus (--font-display) surface is white with a
+   cyan shadow that follows the cursor (see shadow.js). Active/hover variants
+   are listed so their darker colours do not override it. */
 .wordmark,
 .top-link,
 .top-link.active,

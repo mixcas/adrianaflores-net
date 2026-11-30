@@ -1,13 +1,13 @@
-/* PROTOTYPE — remove this block (and the matching CSS block) to revert.
-   The display surfaces cast a cyan shadow that leans away from the cursor:
-   the farther the pointer from an element, the larger the offset, up to
-   ±3px at RANGE, and the blur grows from 11px to 13px with the same
+/* Cursor-reactive glow for the display surfaces styled in the "Display glow"
+   block of style.css. The surfaces cast a cyan shadow that leans away from
+   the cursor: the farther the pointer from an element, the larger the offset,
+   up to ±3px at RANGE, and the blur grows from 11px to 13px with the same
    distance. On the element the offsets settle at 0. Coarse-pointer and
    reduced-motion users keep the static shadow. */
 (function () {
   "use strict";
 
-  // Keep in sync with the prototype block in style.css. The active/hover
+  // Keep in sync with the display glow block in style.css. The active/hover
   // variants listed there are subsets of these base selectors.
   const SELECTOR = [
     ".wordmark",
