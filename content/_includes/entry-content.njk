@@ -17,7 +17,7 @@
 
   {% if externalUrl %}
   <div class="entry-external-link">
-    <a href="{{ externalUrl }}" target="_blank" rel="noopener noreferrer">Ver texto completo →</a>
+    <a href="{{ externalUrl }}" target="_blank" rel="noopener noreferrer">{% if lang == 'en' %}Read full text →{% else %}Ver texto completo →{% endif %}</a>
   </div>
   {% endif %}
 </article>

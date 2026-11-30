@@ -2,20 +2,7 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-
-const siteDir = path.join(__dirname, "..", "_site");
-
-function readHtml(filePath) {
-  return fs.readFileSync(path.join(siteDir, filePath), "utf-8");
-}
-
-function extractBetween(html, startTag, endTag) {
-  const startIdx = html.indexOf(startTag);
-  if (startIdx === -1) return "";
-  const endIdx = html.indexOf(endTag, startIdx + startTag.length);
-  if (endIdx === -1) return "";
-  return html.substring(startIdx + startTag.length, endIdx);
-}
+const { siteDir, readHtml, extractBetween, readCss } = require("./helpers");
 
 describe("Home page", () => {
   test("renders with ADRIANA FLORES in content area", () => {
@@ -73,7 +60,7 @@ describe("Sidebar", () => {
     assert.ok(html.includes('<ul class="sidebar-entries"'), "Should have sidebar entries list");
     assert.ok(!html.includes('<ol'), "Should not have ordered list");
     // Check CSS removes bullets
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     assert.ok(css.includes("list-style: none"), "CSS should remove list bullets");
   });
 
@@ -132,17 +119,17 @@ describe("CSS and layout", () => {
   });
 
   test("CSS has two-column flex layout", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     assert.ok(css.includes("display: flex"), "CSS should use flexbox");
   });
 
   test("Sidebar is sticky for independent scrolling", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     assert.ok(css.includes("position: sticky"), "Sidebar should be sticky");
   });
 
   test("Sidebar has independent scroll", () => {
-    const css = fs.readFileSync(path.join(siteDir, "assets", "style.css"), "utf-8");
+    const css = readCss();
     assert.ok(css.includes("overflow-y: auto") || css.includes("overflow-y: scroll"), 
       "Sidebar should have overflow-y for independent scrolling");
   });

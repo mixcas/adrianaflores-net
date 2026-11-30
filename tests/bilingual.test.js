@@ -2,20 +2,7 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-
-const siteDir = path.join(__dirname, "..", "_site");
-
-function readHtml(filePath) {
-  return fs.readFileSync(path.join(siteDir, filePath), "utf-8");
-}
-
-function extractBetween(html, startTag, endTag) {
-  const startIdx = html.indexOf(startTag);
-  if (startIdx === -1) return "";
-  const endIdx = html.indexOf(endTag, startIdx + startTag.length);
-  if (endIdx === -1) return "";
-  return html.substring(startIdx + startTag.length, endIdx);
-}
+const { siteDir, readHtml, extractBetween } = require("./helpers");
 
 describe("Bilingual Support - Spanish Site (/)", () => {
   test("Spanish home page shows Spanish sidebar labels", () => {
@@ -122,6 +109,31 @@ describe("Bilingual Support - English Category Pages", () => {
   });
 });
 
+describe("Bilingual Support - Spanish Category Pages", () => {
+  test("Spanish proyectos category page exists", () => {
+    assert.ok(fs.existsSync(path.join(siteDir, "proyectos", "index.html")), "Spanish proyectos page should exist");
+  });
+
+  test("Spanish textos category page exists", () => {
+    assert.ok(fs.existsSync(path.join(siteDir, "textos", "index.html")), "Spanish textos page should exist");
+  });
+
+  test("Spanish conferencias-talleres category page exists", () => {
+    assert.ok(fs.existsSync(path.join(siteDir, "conferencias-talleres", "index.html")), "Spanish conferencias-talleres page should exist");
+  });
+
+  test("Spanish prensa category page exists", () => {
+    assert.ok(fs.existsSync(path.join(siteDir, "prensa", "index.html")), "Spanish prensa page should exist");
+  });
+
+  test("Spanish proyectos page shows Spanish sidebar labels", () => {
+    const html = readHtml("proyectos/index.html");
+    assert.ok(html.includes("Proyectos Curatoriales"), "Should have Spanish sidebar label");
+    assert.ok(html.includes("Textos"), "Should have Spanish label 'Textos'");
+    assert.ok(html.includes("Conferencias y talleres"), "Should have Spanish label");
+  });
+});
+
 describe("Bilingual Support - Language Switcher", () => {
   test("Spanish site has language switcher in drawer", () => {
     const html = readHtml("index.html");
@@ -173,5 +185,12 @@ describe("Bilingual Support - Build", () => {
     assert.ok(fs.existsSync(path.join(siteDir, "en", "writings", "index.html")), "English writings should exist");
     assert.ok(fs.existsSync(path.join(siteDir, "en", "talks-workshops", "index.html")), "English talks-workshops should exist");
     assert.ok(fs.existsSync(path.join(siteDir, "en", "press", "index.html")), "English press should exist");
+  });
+
+  test("all Spanish pages build successfully", () => {
+    assert.ok(fs.existsSync(path.join(siteDir, "proyectos", "index.html")), "Spanish proyectos should exist");
+    assert.ok(fs.existsSync(path.join(siteDir, "textos", "index.html")), "Spanish textos should exist");
+    assert.ok(fs.existsSync(path.join(siteDir, "conferencias-talleres", "index.html")), "Spanish conferencias-talleres should exist");
+    assert.ok(fs.existsSync(path.join(siteDir, "prensa", "index.html")), "Spanish prensa should exist");
   });
 });
