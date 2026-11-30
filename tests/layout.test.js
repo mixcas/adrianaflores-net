@@ -10,6 +10,14 @@ describe("Home page", () => {
     assert.ok(html.includes("Adriana Flores"), "Home page should contain Adriana Flores");
   });
 
+  test("places the site title at the bottom-right on desktop", () => {
+    const css = readCss();
+    const rule = css.match(/@media \(min-width: 769px\) \{[\s\S]*?\.content-area:has\(> \.site-title\)\s*\{([^}]*)\}/);
+    assert.ok(rule, "Desktop homepage should lay out the site title in a flex container");
+    assert.ok(/justify-content:\s*flex-end/.test(rule[1]), "Title should sit on the right");
+    assert.ok(/align-items:\s*flex-end/.test(rule[1]), "Title should sit at the bottom");
+  });
+
   test("uses base layout structure", () => {
     const html = readHtml("index.html");
     assert.ok(html.includes('<nav class="sidebar"'), "Home page should have sidebar");

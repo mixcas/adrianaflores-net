@@ -265,6 +265,16 @@ code, pre, kbd, samp {
   margin: 0;
 }
 
+/* On desktop the homepage name sits at the bottom-right of the content area,
+   away from the page title and close to the language switcher. */
+@media (min-width: 769px) {
+  .content-area:has(> .site-title) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+  }
+}
+
 /* Category view: the sidebar already names the active category on desktop,
    so the heading only earns its place in the mobile drawer. */
 .page-title {
