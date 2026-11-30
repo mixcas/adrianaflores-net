@@ -42,7 +42,7 @@
       {% for item in navItems %}
       <div class="sidebar-section{% if item.mobileOnly %} sidebar-mobile-only{% endif %}">
         {% if item.entries %}
-        <a href="{{ item.url | url }}" class="sidebar-label">{{ item.label | safe }}</a>
+        <a href="{{ item.url | url }}" class="sidebar-label{% if page.url == item.url %} active{% endif %}">{{ item.label | safe }}</a>
         <ul class="sidebar-entries">
           {% for entry in collections[item.entries] | reverse %}
           <li><a href="{{ entry.url }}" class="sidebar-link{% if page.url == entry.url %} active{% endif %}">{{ entry.data.title }}{% if not isProd and entry.data.draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</a></li>

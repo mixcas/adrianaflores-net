@@ -140,6 +140,33 @@ describe("Marcellus assignments", () => {
   });
 });
 
+describe("Space Mono holds its ground", () => {
+  test("draft markers stay in Space Mono, even inside a display title", () => {
+    const css = readCss();
+    assert.ok(
+      declarationsFor(css, ".draft-label").includes("font-family: var(--font-mono)"),
+      "Draft labels should be forced back to the mono font"
+    );
+    assert.ok(
+      declarationsFor(css, ".draft-banner").includes("font-family: var(--font-mono)"),
+      "Draft banners should use the mono font"
+    );
+  });
+
+  test("the active Proyectos label is marked and underlined", () => {
+    const html = readHtml("proyectos/index.html");
+    const sidebar = html.match(/<nav class="sidebar"[^>]*>[\s\S]*?<\/nav>/)[0];
+    assert.ok(
+      /href="\/proyectos\/"[^>]*class="sidebar-label active"/.test(sidebar),
+      "Proyectos label should carry the active class on its category page"
+    );
+
+    const declarations = declarationsFor(readCss(), ".sidebar-label.active");
+    assert.ok(declarations.includes("text-decoration: underline"), "Active sidebar label should be underlined");
+    assert.ok(declarations.includes("text-underline-offset"), "Active underline should be offset");
+  });
+});
+
 describe("No faux weight or transform", () => {
   test("nav labels are not uppercased by CSS", () => {
     const declarations = declarationsFor(readCss(), ".sidebar-label");
