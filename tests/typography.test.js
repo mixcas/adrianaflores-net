@@ -125,6 +125,12 @@ describe("Marcellus assignments", () => {
     });
   }
 
+  test("title links inherit the display styling", () => {
+    const declarations = declarationsFor(readCss(), ".entry-title a");
+    assert.ok(declarations.includes("color: inherit"), "Title links should inherit the title color");
+    assert.ok(declarations.includes("text-decoration: none"), "Title links should not be underlined at rest");
+  });
+
   test("sidebar entry links stay in Space Mono", () => {
     const declarations = declarationsFor(readCss(), ".sidebar-link");
     assert.ok(

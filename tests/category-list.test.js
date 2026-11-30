@@ -42,12 +42,20 @@ describe("Textos category page", () => {
     assert.ok(html.includes("Atravesar el horizonte"), "Should have 2027 text title");
   });
 
+  test("entry titles link to the full entry", () => {
+    const html = readHtml("textos/index.html");
+    assert.ok(
+      html.includes('<h1 class="entry-title"><a href="/textos/azul-quantum/">Azul Quantum.</a></h1>'),
+      "Category listing titles should link to their entry page"
+    );
+  });
+
   test("entries are ordered reverse chronologically (newest first)", () => {
     const html = readHtml("textos/index.html");
     const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
     
     // Extract all entry titles in order
-    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">([^<]+)<\/h1>/g)];
+    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">(?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/h1>/g)];
     const titles = titleMatches.map(m => m[1]);
     
     // Find indices of specific entries
@@ -108,7 +116,7 @@ describe("Conferencias y talleres category page", () => {
     const html = readHtml("conferencias-talleres/index.html");
     const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
     
-    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">([^<]+)<\/h1>/g)];
+    const titleMatches = [...contentArea.matchAll(/<h1 class="entry-title">(?:<a[^>]*>)?([^<]+)(?:<\/a>)?<\/h1>/g)];
     const titles = titleMatches.map(m => m[1]);
     
     const idx2026 = titles.findIndex(t => t.includes("Artist Portfolio Review"));

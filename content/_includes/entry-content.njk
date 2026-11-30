@@ -5,7 +5,7 @@
   </div>
   {% endif %}
 
-  <h1 class="entry-title">{{ title }}{% if not isProd and draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</h1>
+  <h1 class="entry-title">{% if linkUrl %}<a href="{{ linkUrl }}">{{ title }}</a>{% else %}{{ title }}{% endif %}{% if not isProd and draft %} <span class="draft-label">[{% if lang == 'en' %}Draft{% else %}Borrador{% endif %}]</span>{% endif %}</h1>
 
   <div class="entry-body">
     {{ content | safe }}

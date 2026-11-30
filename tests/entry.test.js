@@ -65,6 +65,16 @@ describe("Entry page content order", () => {
   });
 });
 
+describe("Entry page title", () => {
+  test("detail page title is not a link to itself", () => {
+    const html = readHtml("textos/azul-quantum/index.html");
+    assert.ok(
+      html.includes('<h1 class="entry-title">Azul Quantum.</h1>'),
+      "Entry page title should stay plain text"
+    );
+  });
+});
+
 describe("Entry page with images", () => {
   test("entry page with images renders img tags", () => {
     const html = readHtml("proyectos/diffuse-visions/index.html");
