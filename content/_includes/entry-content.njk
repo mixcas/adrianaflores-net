@@ -9,7 +9,7 @@
   <div class="entry-images">
     {% for img in images %}
     <figure class="entry-image">
-      <img src="{{ img }}" alt="{{ title }}">
+      <img src="{{ img.src }}" alt="{{ img.alt or title }}">
     </figure>
     {% endfor %}
   </div>
