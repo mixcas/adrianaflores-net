@@ -130,6 +130,20 @@ describe("Marcellus assignments", () => {
       "Sidebar entry links should not use the display font"
     );
   });
+
+  test("About and Contact page titles stay in Space Mono", () => {
+    const css = readCss();
+    assert.ok(
+      /\.plain-page\s+\.entry-title\s*{[^}]*font-family:\s*var\(--font-mono\)/.test(css),
+      "Plain pages should override entry titles to the mono font"
+    );
+
+    const about = readHtml("sobre-mi/index.html");
+    assert.ok(about.includes('<body class="plain-page">'), "About page should be marked as a plain page");
+
+    const entry = readHtml("proyectos/corteza-liquida/index.html");
+    assert.ok(!entry.includes('class="plain-page"'), "Entry pages should not be marked as plain pages");
+  });
 });
 
 describe("No faux weight or transform", () => {
@@ -223,10 +237,12 @@ describe("Category view titles", () => {
   });
 
   test("entry pages and about pages do not get a category heading", () => {
-    const entry = extractBetween(readHtml("proyectos/penumbra/index.html"), '<main class="content-area">', "</main>");
+    const entry = extractBetween(readHtml("proyectos/corteza-liquida/index.html"), '<main class="content-area">', "</main>");
+    assert.ok(entry.includes('class="entry-title"'), "Sanity check: entry content should be inside the main area");
     assert.ok(!entry.includes('class="page-title"'), "Entry page should not have a category heading");
 
     const about = extractBetween(readHtml("sobre-mi/index.html"), '<main class="content-area">', "</main>");
+    assert.ok(about.includes('class="entry-title"'), "Sanity check: about content should be inside the main area");
     assert.ok(!about.includes('class="page-title"'), "About page should not have a category heading");
   });
 });
