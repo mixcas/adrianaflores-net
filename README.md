@@ -61,7 +61,7 @@ Sizes come from a single modular scale: a **16px base multiplied by 1.414** (Aug
 
 ## Theme
 
-The site has a light and a dark theme. The first visit follows the operating system's `prefers-color-scheme`; the half-tilted circle toggle beside the language switcher stores an explicit choice in `localStorage`. An inline script in the base layout applies the theme before the stylesheet loads, so there is no light flash on a dark page.
+The site has a light and a dark theme. The first visit starts on the light theme; the half-tilted circle toggle beside the language switcher stores an explicit choice in `localStorage`. An inline script in the base layout applies the theme before the stylesheet loads, so there is no light flash on a dark page.
 
 Colour roles are CSS custom properties (`--color-bg`, `--color-ink`, `--color-link`, …) defined at the top of `src/assets/style.css`. The `:root[data-theme="dark"]` block only restates those tokens; components should reference the tokens rather than raw colour values.
 

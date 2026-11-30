@@ -71,8 +71,12 @@ describe("Theme - switcher", () => {
 
     assert.ok(head.includes("localStorage.getItem('theme')"), "Saved theme should be read");
     assert.ok(
-      head.includes("prefers-color-scheme: dark"),
-      "First visit should follow the system preference"
+      !head.includes("prefers-color-scheme"),
+      "First visit should not follow the system preference"
+    );
+    assert.ok(
+      head.includes("theme = 'light'"),
+      "First visit should default to the light theme"
     );
     assert.ok(
       head.indexOf("localStorage.getItem('theme')") < head.indexOf("/assets/style.css"),
