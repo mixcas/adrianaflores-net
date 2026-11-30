@@ -133,18 +133,20 @@ describe("Marcellus assignments", () => {
     );
   });
 
-  test("About and Contact page titles stay in Space Mono", () => {
-    const css = readCss();
-    assert.ok(
-      /\.plain-page\s+\.entry-title\s*{[^}]*font-family:\s*var\(--font-mono\)/.test(css),
-      "Plain pages should override entry titles to the mono font"
-    );
-
+  test("About and Contact page titles use the display font like other titles", () => {
     const about = readHtml("sobre-mi/index.html");
-    assert.ok(about.includes('<body class="plain-page">'), "About page should be marked as a plain page");
+    assert.ok(
+      /<h1 class="entry-title">Sobre mí<\/h1>/.test(about),
+      "About page should render its title as an entry-title h1"
+    );
+    assert.ok(!about.includes("plain-page"), "About page should not opt out of the display title");
 
-    const entry = readHtml("proyectos/corteza-liquida/index.html");
-    assert.ok(!entry.includes('class="plain-page"'), "Entry pages should not be marked as plain pages");
+    const contact = readHtml("contacto/index.html");
+    assert.ok(
+      /<h1 class="entry-title">Contacto<\/h1>/.test(contact),
+      "Contact page should render its title as an entry-title h1"
+    );
+    assert.ok(!contact.includes("plain-page"), "Contact page should not opt out of the display title");
   });
 });
 
