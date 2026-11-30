@@ -8,10 +8,15 @@
 </head>
 <body>
 
-  {# Top bar: Home | Sobre mí #}
+  {# Top bar: Home | About/Sobre mí #}
   <header class="top-bar">
+    {% if lang == 'en' %}
+    <a href="{{ '/en/' | url }}" class="top-link{% if page.url == '/en/' %} active{% endif %}">Home</a>
+    <a href="{{ '/en/about/' | url }}" class="top-link{% if page.url == '/en/about/' %} active{% endif %}">About</a>
+    {% else %}
     <a href="{{ '/' | url }}" class="top-link{% if page.url == '/' %} active{% endif %}">Home</a>
     <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
+    {% endif %}
   </header>
 
   {# Hamburger for mobile #}
@@ -23,6 +28,44 @@
 
     {# Left sidebar #}
     <nav class="sidebar" id="sidebar">
+      {% if lang == 'en' %}
+      <div class="sidebar-section">
+        <a href="{{ '/en/' | url }}" class="sidebar-link-category{% if page.url == '/en/' %} active{% endif %}">Home</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/en/about/' | url }}" class="sidebar-link-category{% if page.url == '/en/about/' %} active{% endif %}">About</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="/en/projects/" class="sidebar-label">Curatorial Projects</a>
+        <ul class="sidebar-entries">
+          {% for item in collections.enProjects | reverse %}
+          <li><a href="{{ item.url }}" class="sidebar-link{% if page.url == item.url %} active{% endif %}">{{ item.data.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/en/writings/' | url }}" class="sidebar-link-category{% if page.url == '/en/writings/' %} active{% endif %}">Writings</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/en/talks-workshops/' | url }}" class="sidebar-link-category{% if page.url == '/en/talks-workshops/' %} active{% endif %}">Talks & Workshops</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/en/press/' | url }}" class="sidebar-link-category{% if page.url == '/en/press/' %} active{% endif %}">Press</a>
+      </div>
+
+      <div class="sidebar-section">
+        <a href="{{ '/en/contact/' | url }}" class="sidebar-link-category{% if page.url == '/en/contact/' %} active{% endif %}">Contact</a>
+      </div>
+
+      <div class="sidebar-section sidebar-lang-switcher">
+        <a href="/">Español</a>
+      </div>
+      {% else %}
       <div class="sidebar-section">
         <a href="{{ '/' | url }}" class="sidebar-link-category{% if page.url == '/' %} active{% endif %}">Home</a>
       </div>
@@ -55,6 +98,11 @@
       <div class="sidebar-section">
         <a href="{{ '/contacto/' | url }}" class="sidebar-link-category{% if page.url == '/contacto/' %} active{% endif %}">Contacto</a>
       </div>
+
+      <div class="sidebar-section sidebar-lang-switcher">
+        <a href="/en/">English</a>
+      </div>
+      {% endif %}
     </nav>
 
     {# Right content area #}

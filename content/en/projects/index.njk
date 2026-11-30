@@ -1,0 +1,12 @@
+---
+layout: base
+title: Curatorial Projects
+---
+
+{% for entry in collections.enProjects | reverse %}
+  {% set title = entry.data.title %}
+  {% set content = entry.templateContent %}
+  {% set images = entry.data.images %}
+  {% set externalUrl = entry.data.externalUrl %}
+  {% include "entry-content.njk" %}
+{% endfor %}
