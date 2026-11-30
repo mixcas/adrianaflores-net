@@ -225,6 +225,12 @@ body {
   margin-bottom: 1rem;
 }
 
+/* About and Contact: page title is content, not a display title */
+.plain-page .entry-title {
+  font-family: var(--font-mono);
+  letter-spacing: normal;
+}
+
 .entry-body {
   margin-bottom: 2rem;
 }
