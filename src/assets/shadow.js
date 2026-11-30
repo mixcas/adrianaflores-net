@@ -28,7 +28,7 @@
   const MAX_OFFSET = 3; // px
   const MIN_BLUR = 11; // px — resting blur on the element
   const MAX_BLUR = 13; // px — blur at RANGE
-  const RANGE = 500; // px — distance at which offset and blur max out
+  const RANGE = 200; // px — distance at which offset and blur max out
 
   const hover = window.matchMedia("(hover: hover) and (pointer: fine)");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
