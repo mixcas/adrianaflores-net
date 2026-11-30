@@ -5,8 +5,10 @@
   "description": "Bilingual portfolio for Adriana Flores",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy",
-    "test": "eleventy && node --test 'tests/**/*.test.js'"
+    "build": "rm -rf _site && ELEVENTY_ENV=production eleventy",
+    "test": "rm -rf _site && eleventy && node --test tests/entry.test.js tests/category-list.test.js tests/mobile-nav.test.js tests/bilingual.test.js tests/layout.test.js tests/about-contact.test.js tests/draft.test.js",
+    "test:prod": "rm -rf _site && ELEVENTY_ENV=production eleventy && node --test tests/draft-prod.test.js",
+    "test:all": "npm test && npm run test:prod"
   },
   "engines": {
     "node": ">=20"
