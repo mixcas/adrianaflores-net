@@ -78,6 +78,7 @@ html {
 body {
   margin: 0;
   padding: 0;
+  background: #fff;
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-synthesis: none;
@@ -112,9 +113,8 @@ code, pre, kbd, samp {
   align-items: center;
   height: var(--top-bar-height);
   padding: 0 var(--space-6);
-  background: white;
+  background: transparent;
   z-index: 100;
-  border-bottom: 1px solid #eee;
 }
 
 .wordmark {
@@ -165,7 +165,7 @@ code, pre, kbd, samp {
   display: flex;
   flex-direction: column;
   padding: var(--space-5);
-  background: #fafafa;
+  background: transparent;
   flex-shrink: 0;
 }
 
@@ -411,7 +411,6 @@ code, pre, kbd, samp {
     z-index: 999;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
-    border-right: none;
     background: white;
   }
 
