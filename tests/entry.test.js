@@ -49,7 +49,7 @@ describe("Entry page content order", () => {
   });
 
   test("for entry with images: title → body → images order", () => {
-    const html = readHtml("proyectos/diffuse-visions/index.html");
+    const html = readHtml("proyectos/visiones-difusas/index.html");
     const entryContent = extractBetween(html, '<main class="content-area">', "</main>");
 
     const titleIdx = entryContent.indexOf("entry-title");
@@ -77,13 +77,13 @@ describe("Entry page title", () => {
 
 describe("Entry page with images", () => {
   test("entry page with images renders img tags", () => {
-    const html = readHtml("proyectos/diffuse-visions/index.html");
+    const html = readHtml("proyectos/visiones-difusas/index.html");
     assert.ok(html.includes('<img src="/uploads/_21A8201.jpg"'), "Should render first image");
     assert.ok(html.includes('<img src="/uploads/Visiones difusas/_21A8216.jpg"'), "Should render second image");
   });
 
   test("images are wrapped in entry-images container", () => {
-    const html = readHtml("proyectos/diffuse-visions/index.html");
+    const html = readHtml("proyectos/visiones-difusas/index.html");
     assert.ok(html.includes('<div class="entry-images"'), "Should have entry-images wrapper");
     assert.ok(html.includes('<figure class="entry-image"'), "Each image should be in a figure");
   });
