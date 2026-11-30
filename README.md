@@ -59,6 +59,11 @@ Font files and their SIL Open Font License texts live in `src/assets/fonts/` and
 
 Sizes come from a single modular scale: a **16px base multiplied by 1.414** (Augmented Fourth). Body copy sits at 16px (step 0), the wordmark and sidebar labels at 23px (step +1), entry titles between 31–45px (step +3), and page titles plus the home hero between 39–64px (step +4). The heading steps tighten to a 1.25 ratio on mobile and open up to 1.414 on desktop via `clamp()`, while body copy and labels stay fixed. Metadata uses the 16px body size and is separated by weight and colour rather than a smaller size, so nothing on the site falls below 16px. Body copy is capped at a ~50ch measure (roughly 70 characters in Nunito Sans); headings use `text-wrap: balance` and running text `text-wrap: pretty`.
 
+## Theme
+
+The site has a light and a dark theme. The first visit follows the operating system's `prefers-color-scheme`; the half-tilted circle toggle beside the language switcher stores an explicit choice in `localStorage`. An inline script in the base layout applies the theme before the stylesheet loads, so there is no light flash on a dark page.
+
+Colour roles are CSS custom properties (`--color-bg`, `--color-ink`, `--color-link`, …) defined at the top of `src/assets/style.css`. The `:root[data-theme="dark"]` block only restates those tokens; components should reference the tokens rather than raw colour values.
 
 ## Draft entries
 

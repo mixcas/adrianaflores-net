@@ -43,6 +43,40 @@ html {
   --text-inset: var(--space-6);
 
   --top-bar-height: var(--space-8);
+
+  /* Colour roles. Components reach for these names rather than raw values,
+     so the dark block below only has to restate the palette. */
+  color-scheme: light;
+  --color-bg: #fff;
+  --color-surface: #fff;
+  --color-ink: #111;
+  --color-ink-strong: #000;
+  --color-ink-soft: #333;
+  --color-ink-muted: #555;
+  --color-link: #0000ee;
+  --color-hamburger-bg: #333;
+  --color-hamburger-ink: #fff;
+  --color-draft: #c44;
+  --color-draft-bg: #fff3cd;
+  --color-draft-border: #ffc107;
+  --color-draft-ink: #856404;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #141414;
+  --color-surface: #1b1b1b;
+  --color-ink: #e8e6e1;
+  --color-ink-strong: #fff;
+  --color-ink-soft: #cfcbc5;
+  --color-ink-muted: #b8b4ae;
+  --color-link: #8ab4f8;
+  --color-hamburger-bg: #e8e6e1;
+  --color-hamburger-ink: #141414;
+  --color-draft: #ff9f9a;
+  --color-draft-bg: #33280a;
+  --color-draft-border: #8a6d00;
+  --color-draft-ink: #ffe6a3;
 }
 
 /* Self-hosted fonts (SIL Open Font License, see assets/fonts/OFL-*.txt) */
@@ -78,11 +112,17 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background: #fff;
+  background: var(--color-bg);
+  color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--text-body);
   font-synthesis: none;
   line-height: 1.6;
+}
+
+/* Base link ink; navigation and titles below override it. */
+a {
+  color: var(--color-link);
 }
 
 /* Even out line breaks: balance short headings and short copy, and keep
@@ -121,7 +161,7 @@ code, pre, kbd, samp {
   font-family: var(--font-display);
   font-size: var(--text-lead);
   line-height: 1.2;
-  color: #111;
+  color: var(--color-ink);
   text-decoration: none;
 }
 
@@ -137,13 +177,13 @@ code, pre, kbd, samp {
   font-size: var(--text-body);
   line-height: 1.4;
   text-decoration: none;
-  color: #333;
+  color: var(--color-ink-soft);
 }
 
 .top-link.active,
 .sidebar-label.active,
 .sidebar-link-category.active {
-  color: #000;
+  color: var(--color-ink-strong);
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
@@ -199,7 +239,7 @@ code, pre, kbd, samp {
   font-size: var(--text-lead);
   line-height: 1.25;
   text-decoration: none;
-  color: #333;
+  color: var(--color-ink-soft);
   margin-bottom: var(--space-1); /* tight to its list, loose from next section */
 }
 
@@ -216,13 +256,13 @@ code, pre, kbd, samp {
 .sidebar-link,
 .sidebar-link-category {
   text-decoration: none;
-  color: #555;
+  color: var(--color-ink-muted);
   display: block;
 }
 
 .sidebar-link:hover,
 .sidebar-link-category:hover {
-  color: #000;
+  color: var(--color-ink-strong);
 }
 
 .sidebar-link {
@@ -232,7 +272,7 @@ code, pre, kbd, samp {
 }
 
 .sidebar-link.active {
-  color: #000;
+  color: var(--color-ink-strong);
 }
 
 .sidebar-link-category {
@@ -242,18 +282,68 @@ code, pre, kbd, samp {
   padding: var(--space-1) 0;
 }
 
-/* Language switcher: matches the display titles but sits a step below them. */
+/* Language switcher: matches the display titles but sits a step below them.
+   The theme toggle sits on the same line, directly after the language link. */
+.sidebar-lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
 .sidebar-lang-switcher a {
   display: block;
   font-family: var(--font-display);
   font-size: var(--text-body); /* 16px — a caption below the 23px labels */
   line-height: 1.25;
-  color: #333;
+  color: var(--color-ink-soft);
   text-decoration: none;
 }
 
 .sidebar-lang-switcher a:hover {
-  color: #000;
+  color: var(--color-ink-strong);
+}
+
+/* Icon-only theme switch: 32px target, 20px Phosphor glyph. The glyph
+   rotates a half turn in dark mode so the filled half swaps sides. */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.25s ease;
+}
+
+.theme-toggle:hover {
+  color: var(--color-ink-strong);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .theme-toggle svg {
+  transform: rotate(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle svg {
+    transition: none;
+  }
 }
 
 /* Content area */
@@ -385,16 +475,16 @@ code, pre, kbd, samp {
   font-family: var(--font-body);
   font-size: var(--text-meta);
   font-weight: 400;
-  color: #c44;
+  color: var(--color-draft);
   vertical-align: baseline;
   margin-left: 0.25em;
 }
 
 .draft-banner {
   font-family: var(--font-body);
-  background: #fff3cd;
-  border: 1px solid #ffc107;
-  color: #856404;
+  background: var(--color-draft-bg);
+  border: 1px solid var(--color-draft-border);
+  color: var(--color-draft-ink);
   padding: var(--space-3) var(--space-4);
   margin-bottom: var(--space-5);
   font-size: var(--text-meta);
@@ -436,7 +526,7 @@ code, pre, kbd, samp {
     z-index: 999;
     transform: translateX(-100%);
     transition: transform 0.3s ease;
-    background: white;
+    background: var(--color-surface);
   }
 
   /* The drawer is opened on demand, so the menu starts at the top. */
@@ -478,7 +568,7 @@ code, pre, kbd, samp {
     right: var(--space-6);
     width: 50px;
     height: 50px;
-    background: #333;
+    background: var(--color-hamburger-bg);
     border: none;
     border-radius: 50%;
     cursor: pointer;
@@ -490,7 +580,7 @@ code, pre, kbd, samp {
     display: block;
     width: 25px;
     height: 3px;
-    background: white;
+    background: var(--color-hamburger-ink);
     margin: 5px auto;
     transition: all 0.3s ease;
   }
@@ -518,6 +608,8 @@ code, pre, kbd, samp {
 .sidebar-link-category:hover,
 .sidebar-lang-switcher a,
 .sidebar-lang-switcher a:hover,
+.theme-toggle,
+.theme-toggle:hover,
 .site-title,
 .page-title,
 .entry-title,
@@ -525,4 +617,9 @@ code, pre, kbd, samp {
 .entry-body h2 {
   color: #9064ffed;
   text-shadow: 0px 0 11px #00d5ff;
+}
+
+/* The toggle is an SVG, not text, so text-shadow cannot reach it. */
+.theme-toggle svg {
+  filter: drop-shadow(0 0 11px #00d5ff);
 }
