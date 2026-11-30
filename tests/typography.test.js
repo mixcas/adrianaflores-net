@@ -99,6 +99,10 @@ describe("Design tokens", () => {
       "Display titles should flex from 39px to 64px (step +4)"
     );
     assert.ok(
+      root.includes("--text-hero: clamp(") && root.includes("8rem"),
+      "The home name should flex from 61px to 128px (step +6)"
+    );
+    assert.ok(
       root.includes("--text-meta: var(--text-body)"),
       "Metadata should share the body size, not drop below it"
     );
@@ -268,6 +272,14 @@ describe("No faux weight or transform", () => {
 });
 
 describe("Home hero", () => {
+  test("the home name is one scale step above page titles", () => {
+    const declarations = declarationsFor(readCss(), ".site-title");
+    assert.ok(
+      declarations.includes("font-size: var(--text-hero)"),
+      "Home name should use the hero size, not the display size"
+    );
+  });
+
   test("Spanish home renders the name in title case inside an h1", () => {
     const contentArea = extractBetween(readHtml("index.html"), '<main class="content-area">', "</main>");
     assert.ok(

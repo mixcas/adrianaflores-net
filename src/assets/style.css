@@ -11,16 +11,21 @@ html {
    Only the top of the scale is fluid; body copy stays fixed. */
 :root {
   --font-display: "Marcellus", Georgia, "Times New Roman", serif;
-  --font-body: "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body:
+    "Nunito Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  --text-body: 1rem;        /* 16px — step  0: body, links, nav entries     */
+  --text-body: 1rem; /* 16px — step  0: body, links, nav entries     */
   --text-meta: var(--text-body); /* 16px — metadata is read too: weight + ink */
-  --text-lead: 1.4375rem;   /* 23px — step +1: wordmark, sidebar labels     */
+  --text-lead: 1.4375rem; /* 23px — step +1: wordmark, sidebar labels     */
   /* The heading steps tighten to a 1.25 ratio on mobile and open up to
      1.414 on desktop. Body and labels above stay fixed at every width. */
   --text-title: clamp(1.9375rem, 1.629rem + 1.315vw, 2.8125rem); /* 31 → 45px */
-  --text-display: clamp(2.4375rem, 1.888rem + 2.347vw, 4rem);   /* 39 → 64px */
+  --text-display: clamp(2.4375rem, 1.888rem + 2.347vw, 4rem); /* 39 → 64px */
+  /* The home name takes two steps above the display size, so the site's own
+     identity outranks every page title. */
+  --text-hero: clamp(3.8125rem, 2.344rem + 6.285vw, 8rem); /* 61 → 128px */
 
   /* Spacing system — a 4px base, and every step is at least 25% larger
      than the one before it, so adjacent values stay distinguishable:
@@ -28,15 +33,15 @@ html {
        → 48 (50%) → 64 (33%) → 96 (50%).
      Related things sit one or two steps apart; separate sections sit
      three to five steps apart. Nothing below uses an arbitrary value. */
-  --space-1: 0.25rem;  /*  4px — labels to their controls, icon gaps   */
-  --space-2: 0.5rem;   /*  8px — items inside one group                 */
-  --space-3: 0.75rem;  /* 12px — tight internal padding                 */
-  --space-4: 1rem;     /* 16px — standard gap, card padding             */
-  --space-5: 1.5rem;   /* 24px — larger inner gaps, nav spacing         */
-  --space-6: 2rem;     /* 32px — section padding, between groups        */
-  --space-7: 3rem;     /* 48px — between page sections                  */
-  --space-8: 4rem;     /* 64px — top bar, generous page padding         */
-  --space-9: 6rem;     /* 96px — major page divisions                   */
+  --space-1: 0.25rem; /*  4px — labels to their controls, icon gaps   */
+  --space-2: 0.5rem; /*  8px — items inside one group                 */
+  --space-3: 0.75rem; /* 12px — tight internal padding                 */
+  --space-4: 1rem; /* 16px — standard gap, card padding             */
+  --space-5: 1.5rem; /* 24px — larger inner gaps, nav spacing         */
+  --space-6: 2rem; /* 32px — section padding, between groups        */
+  --space-7: 3rem; /* 48px — between page sections                  */
+  --space-8: 4rem; /* 64px — top bar, generous page padding         */
+  --space-9: 6rem; /* 96px — major page divisions                   */
 
   /* Body copy sits a step inward from the media edge, so prose and images
      read as two deliberate alignments instead of one ragged column. */
@@ -157,18 +162,32 @@ a {
 
 /* Even out line breaks: balance short headings and short copy, and keep
    running text from stranding a word on its own line. */
-h1, h2, h3, h4, h5, h6,
-.site-title, .page-title, .entry-title,
-blockquote, figcaption, dt {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.site-title,
+.page-title,
+.entry-title,
+blockquote,
+figcaption,
+dt {
   text-wrap: balance;
 }
 
-p, li, dd {
+p,
+li,
+dd {
   text-wrap: pretty;
 }
 
 /* Monospace is reserved for technical content, never body copy. */
-code, pre, kbd, samp {
+code,
+pre,
+kbd,
+samp {
   font-family: var(--font-mono);
 }
 
@@ -182,7 +201,7 @@ code, pre, kbd, samp {
   justify-content: space-between;
   align-items: center;
   height: var(--top-bar-height);
-  padding: 0 var(--space-6);
+  padding: 0 var(--space-5);
   background: transparent;
   z-index: 100;
 }
@@ -270,7 +289,9 @@ code, pre, kbd, samp {
   line-height: 1.25;
   text-decoration: none;
   color: var(--color-ink-soft);
-  margin-bottom: var(--space-1); /* tight to its list, loose from next section */
+  margin-bottom: var(
+    --space-1
+  ); /* tight to its list, loose from next section */
 }
 
 .sidebar-entries {
@@ -393,7 +414,7 @@ code, pre, kbd, samp {
 
 /* Home */
 .site-title {
-  font-size: var(--text-display);
+  font-size: var(--text-hero);
   line-height: 1.1;
   max-width: 20ch;
   margin: 0;
@@ -406,6 +427,12 @@ code, pre, kbd, samp {
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
+  }
+
+  /* The flex item shrinks when the name wraps, so both lines need to hug the
+     right edge with it instead of sitting flush-left inside the box. */
+  .content-area > .site-title {
+    text-align: right;
   }
 }
 
@@ -665,10 +692,13 @@ code, pre, kbd, samp {
 .entry-title a,
 .entry-body h2 {
   color: #9064ffed;
-  text-shadow: var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px) #00d5ff;
+  text-shadow: var(--shadow-x, 0px) var(--shadow-y, 0px)
+    var(--shadow-blur, 11px) #00d5ff;
 }
 
 /* The toggle is an SVG, not text, so text-shadow cannot reach it. */
 .theme-toggle svg {
-  filter: drop-shadow(var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px) #00d5ff);
+  filter: drop-shadow(
+    var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px) #00d5ff
+  );
 }

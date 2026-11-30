@@ -16,6 +16,12 @@ describe("Home page", () => {
     assert.ok(rule, "Desktop homepage should lay out the site title in a flex container");
     assert.ok(/justify-content:\s*flex-end/.test(rule[1]), "Title should sit on the right");
     assert.ok(/align-items:\s*flex-end/.test(rule[1]), "Title should sit at the bottom");
+
+    const alignRule = css.match(
+      /@media \(min-width: 769px\) \{[\s\S]*?\.content-area > \.site-title\s*\{([^}]*)\}/
+    );
+    assert.ok(alignRule, "Desktop homepage should right-align the wrapped title lines");
+    assert.ok(/text-align:\s*right/.test(alignRule[1]), "Title lines should hug the right edge");
   });
 
   test("uses base layout structure", () => {
