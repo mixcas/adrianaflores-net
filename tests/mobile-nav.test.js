@@ -72,6 +72,16 @@ describe("Mobile Navigation - CSS Styles", () => {
       "Top bar should be hidden on mobile");
   });
 
+  test("sidebar takes the full width on mobile", () => {
+    const css = readCss();
+    const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
+    const sidebarRule = mobileSection.match(/\.sidebar\s*{[^}]*}/);
+
+    assert.ok(sidebarRule, "Should have a mobile .sidebar rule");
+    assert.ok(/width:\s*100%/.test(sidebarRule[0]), "Drawer should be full width");
+    assert.ok(!/max-width:\s*300px/.test(sidebarRule[0]), "Drawer should not be capped at 300px");
+  });
+
   test("sidebar uses transform-based animation on mobile", () => {
     const css = readCss();
     const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
