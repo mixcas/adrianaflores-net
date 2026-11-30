@@ -131,6 +131,36 @@ describe("Mobile Navigation - CSS Styles", () => {
   });
 });
 
+describe("Mobile Navigation - Home/About placement", () => {
+  test("Home and About are marked as mobile-only sidebar sections", () => {
+    const html = readHtml("index.html");
+    const sidebarMatch = html.match(/<nav class="sidebar"[^>]*>([\s\S]*?)<\/nav>/);
+    assert.ok(sidebarMatch, "Should find sidebar");
+
+    const sections = [...sidebarMatch[1].matchAll(/<div class="sidebar-section([^"]*)">([\s\S]*?)<\/div>/g)];
+    const mobileOnly = sections.filter(([, classes]) => classes.includes("sidebar-mobile-only"));
+
+    assert.strictEqual(mobileOnly.length, 2, "Home and Sobre mí should be mobile-only");
+    assert.ok(mobileOnly[0][2].includes('href="/"'), "First mobile-only section should be Home");
+    assert.ok(mobileOnly[1][2].includes('href="/sobre-mi/"'), "Second mobile-only section should be Sobre mí");
+  });
+
+  test("mobile-only sidebar sections are hidden on desktop and shown on mobile", () => {
+    const css = readCss();
+
+    assert.ok(
+      /\.sidebar-mobile-only\s*{[^}]*display:\s*none[^}]*}/.test(css),
+      "Mobile-only sections should be hidden by default"
+    );
+
+    const mobileSection = css.substring(css.indexOf("@media (max-width: 768px)"));
+    assert.ok(
+      mobileSection.includes(".sidebar-mobile-only") && mobileSection.includes("display: block"),
+      "Mobile-only sections should be visible on mobile"
+    );
+  });
+});
+
 describe("Mobile Navigation - Drawer Content Order", () => {
   test("drawer contains Home link", () => {
     const html = readHtml("index.html");
