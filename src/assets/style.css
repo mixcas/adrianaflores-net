@@ -665,10 +665,10 @@ code, pre, kbd, samp {
 .entry-title a,
 .entry-body h2 {
   color: #9064ffed;
-  text-shadow: 0px 0 11px #00d5ff;
+  text-shadow: var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px) #00d5ff;
 }
 
 /* The toggle is an SVG, not text, so text-shadow cannot reach it. */
 .theme-toggle svg {
-  filter: drop-shadow(0 0 11px #00d5ff);
+  filter: drop-shadow(var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px) #00d5ff);
 }

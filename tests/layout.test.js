@@ -152,6 +152,29 @@ describe("CSS and layout", () => {
   });
 });
 
+describe("Cursor-reactive text shadow", () => {
+  test("ships and links the shadow script", () => {
+    const html = readHtml("index.html");
+    assert.ok(html.includes('src="/assets/shadow.js"'), "Should load shadow.js");
+    assert.ok(
+      fs.existsSync(path.join(siteDir, "assets", "shadow.js")),
+      "shadow.js should be copied into the build"
+    );
+  });
+
+  test("drives the offsets and blur from custom properties", () => {
+    const css = readCss();
+    assert.ok(
+      /text-shadow:\s*var\(--shadow-x,\s*0px\)\s*var\(--shadow-y,\s*0px\)\s*var\(--shadow-blur,\s*11px\)/.test(css),
+      "Text shadow should read the animated offsets and blur, defaulting to 11px"
+    );
+    assert.ok(
+      /drop-shadow\(\s*var\(--shadow-x,\s*0px\)\s*var\(--shadow-y,\s*0px\)\s*var\(--shadow-blur,\s*11px\)/.test(css),
+      "The toggle icon should track the same offsets and blur"
+    );
+  });
+});
+
 describe("Build", () => {
   test("site builds without errors", () => {
     // If we got here, the build succeeded (tests run after build)
