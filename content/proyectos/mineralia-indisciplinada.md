@@ -1,5 +1,6 @@
 ---
 title: Mineralia indisciplinada
+layout: entry
 date: 2026-01-01
 images: []
 ---

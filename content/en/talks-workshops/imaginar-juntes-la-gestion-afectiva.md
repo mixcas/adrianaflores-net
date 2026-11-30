@@ -1,5 +1,6 @@
 ---
 title: Imaginar juntes el quehacer de la gestión afectiva
+layout: entry
 date: 2023-01-01
 images: []
 ---

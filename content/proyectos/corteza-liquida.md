@@ -1,5 +1,6 @@
 ---
 title: Corteza líquida
+layout: entry
 date: 2025-01-01
 images: []
 ---

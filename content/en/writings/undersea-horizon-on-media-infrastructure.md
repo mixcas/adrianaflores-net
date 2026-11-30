@@ -1,5 +1,6 @@
 ---
 title: "Undersea Horizon: On Media Infrastructure."
+layout: entry
 date: 2026-01-01
 externalUrl: https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v
 images: []
