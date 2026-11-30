@@ -1,6 +1,6 @@
 ---
 title: Mineralia indisciplinada
-date: 2026-01-01
+date: 2025-10-01
 ---
 Museo Universitario del Chopo, Ciudad de México — Artistas: Mariana Dussel, Daniel Robles Lizano, 2026.  
 
