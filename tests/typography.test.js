@@ -283,14 +283,17 @@ describe("Home hero", () => {
     );
   });
 
-  test("the header carries the name as a wordmark on every page", () => {
-    const topBar = extractBetween(readHtml("index.html"), '<header class="top-bar">', "</header>");
+  test("the wordmark appears on interior pages, not the homepage", () => {
+    const topBar = extractBetween(readHtml("sobre-mi/index.html"), '<header class="top-bar">', "</header>");
     assert.ok(topBar.includes('class="wordmark"'), "Top bar should contain a wordmark");
     assert.ok(topBar.includes("Adriana Flores"), "Wordmark should read Adriana Flores");
     assert.ok(topBar.includes('href="/"'), "Spanish wordmark should link home");
 
-    const enTopBar = extractBetween(readHtml("en/index.html"), '<header class="top-bar">', "</header>");
+    const enTopBar = extractBetween(readHtml("en/about/index.html"), '<header class="top-bar">', "</header>");
     assert.ok(enTopBar.includes('href="/en/"'), "English wordmark should link to the English home");
+
+    const homeTopBar = extractBetween(readHtml("index.html"), '<header class="top-bar">', "</header>");
+    assert.ok(!homeTopBar.includes('class="wordmark"'), "Homepage should not repeat the wordmark");
   });
 });
 

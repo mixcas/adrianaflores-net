@@ -129,6 +129,7 @@ code, pre, kbd, samp {
   display: flex;
   align-items: center;
   gap: var(--space-5);
+  margin-left: auto; /* Stay right-aligned when the wordmark is omitted on the homepage */
 }
 
 .top-link {

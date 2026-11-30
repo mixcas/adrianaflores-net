@@ -11,18 +11,17 @@
 </head>
 <body>
 
-  {# Top bar: wordmark | Home | About/Sobre mí #}
+  {# Top bar: wordmark | About/Sobre mí. The wordmark is omitted on the homepage,
+     where the site title already appears in the content area. #}
   <header class="top-bar">
     {% if lang == 'en' %}
-    <a href="{{ '/en/' | url }}" class="wordmark">Adriana Flores</a>
+    {% if page.url != '/en/' %}<a href="{{ '/en/' | url }}" class="wordmark">Adriana Flores</a>{% endif %}
     <nav class="top-nav">
-      <a href="{{ '/en/' | url }}" class="top-link{% if page.url == '/en/' %} active{% endif %}">Home</a>
       <a href="{{ '/en/about/' | url }}" class="top-link{% if page.url == '/en/about/' %} active{% endif %}">About</a>
     </nav>
     {% else %}
-    <a href="{{ '/' | url }}" class="wordmark">Adriana Flores</a>
+    {% if page.url != '/' %}<a href="{{ '/' | url }}" class="wordmark">Adriana Flores</a>{% endif %}
     <nav class="top-nav">
-      <a href="{{ '/' | url }}" class="top-link{% if page.url == '/' %} active{% endif %}">Home</a>
       <a href="{{ '/sobre-mi/' | url }}" class="top-link{% if page.url == '/sobre-mi/' %} active{% endif %}">Sobre mí</a>
     </nav>
     {% endif %}

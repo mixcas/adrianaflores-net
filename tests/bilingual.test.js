@@ -23,7 +23,7 @@ describe("Bilingual Support - Spanish Site (/)", () => {
   test("Spanish site has Spanish top bar labels", () => {
     const html = readHtml("index.html");
     const topBar = extractBetween(html, '<header class="top-bar">', "</header>");
-    assert.ok(topBar.includes("Home") || topBar.includes("Inicio"), "Top bar should have home link");
+    assert.ok(!topBar.includes("Home") && !topBar.includes("Inicio"), "Top bar should not have a home link");
     assert.ok(topBar.includes("Sobre mí"), "Top bar should have 'Sobre mí'");
   });
 
@@ -53,7 +53,7 @@ describe("Bilingual Support - English Site (/en/)", () => {
   test("English site has English top bar labels", () => {
     const html = readHtml("en/index.html");
     const topBar = extractBetween(html, '<header class="top-bar">', "</header>");
-    assert.ok(topBar.includes("Home"), "Top bar should have 'Home'");
+    assert.ok(!topBar.includes("Home"), "Top bar should not have a home link");
     assert.ok(topBar.includes("About"), "Top bar should have 'About'");
   });
 

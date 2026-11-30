@@ -33,11 +33,10 @@ describe("Home page", () => {
 });
 
 describe("Top bar", () => {
-  test("has Home link at top-left", () => {
+  test("has no Home link, since the sidebar covers it on mobile", () => {
     const html = readHtml("index.html");
     const topBar = extractBetween(html, '<header class="top-bar">', "</header>");
-    assert.ok(topBar.includes('href="/"'), "Top bar should have Home link");
-    assert.ok(topBar.includes("Home"), "Top bar should have Home text");
+    assert.ok(!topBar.includes("Home"), "Top bar should not have a Home link");
   });
 
   test("has Sobre mí link at top-right", () => {
@@ -45,6 +44,23 @@ describe("Top bar", () => {
     const topBar = extractBetween(html, '<header class="top-bar">', "</header>");
     assert.ok(topBar.includes('href="/sobre-mi/"'), "Top bar should have Sobre mí link");
     assert.ok(topBar.includes("Sobre mí"), "Top bar should have Sobre mí text");
+  });
+
+  test("omits the wordmark on the homepage", () => {
+    for (const file of ["index.html", "en/index.html"]) {
+      const topBar = extractBetween(readHtml(file), '<header class="top-bar">', "</header>");
+      assert.ok(!topBar.includes('class="wordmark"'), `${file} top bar should not repeat the site title`);
+    }
+  });
+
+  test("shows the wordmark on interior pages", () => {
+    const esTopBar = extractBetween(readHtml("sobre-mi/index.html"), '<header class="top-bar">', "</header>");
+    assert.ok(esTopBar.includes('class="wordmark"'), "Interior pages should show the wordmark");
+    assert.ok(esTopBar.includes('href="/"'), "Spanish wordmark should link home");
+
+    const enTopBar = extractBetween(readHtml("en/about/index.html"), '<header class="top-bar">', "</header>");
+    assert.ok(enTopBar.includes('class="wordmark"'), "English interior pages should show the wordmark");
+    assert.ok(enTopBar.includes('href="/en/"'), "English wordmark should link to the English home");
   });
 });
 
@@ -95,10 +111,10 @@ describe("Sidebar", () => {
 });
 
 describe("Active page highlighting", () => {
-  test("Home link is active on home page", () => {
+  test("mobile Home link is active on home page", () => {
     const html = readHtml("index.html");
-    // Home link should have active class when on home page
-    const homeLinkMatch = html.match(/<a[^>]*href="\/"[^>]*class="[^"]*active[^"]*"[^>]*>/);
+    const sidebar = html.match(/<nav class="sidebar"[^>]*>([\s\S]*?)<\/nav>/)[1];
+    const homeLinkMatch = sidebar.match(/<a[^>]*href="\/"[^>]*class="[^"]*active[^"]*"[^>]*>/);
     assert.ok(homeLinkMatch, "Home link should have active class on home page");
   });
 
