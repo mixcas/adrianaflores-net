@@ -5,8 +5,8 @@
 
 module.exports = {
   es: [
-    { label: "Home", url: "/" },
-    { label: "Sobre mí", url: "/sobre-mi/" },
+    { label: "Home", url: "/", mobileOnly: true },
+    { label: "Sobre mí", url: "/sobre-mi/", mobileOnly: true },
     { label: "Proyectos Curatoriales", url: "/proyectos/", isLabel: true, entries: "proyectos" },
     { label: "Textos", url: "/textos/" },
     { label: "Conferencias y talleres", url: "/conferencias-talleres/" },
@@ -14,8 +14,8 @@ module.exports = {
     { label: "Contacto", url: "/contacto/" },
   ],
   en: [
-    { label: "Home", url: "/en/" },
-    { label: "About", url: "/en/about/" },
+    { label: "Home", url: "/en/", mobileOnly: true },
+    { label: "About", url: "/en/about/", mobileOnly: true },
     { label: "Curatorial Projects", url: "/en/projects/", isLabel: true, entries: "enProjects" },
     { label: "Writings", url: "/en/writings/" },
     { label: "Talks & Workshops", url: "/en/talks-workshops/" },
