@@ -32,7 +32,7 @@
       {% set currentLang = lang | default('es') %}
       {% set navItems = navigation[currentLang] %}
       {% for item in navItems %}
-      <div class="sidebar-section">
+      <div class="sidebar-section{% if item.mobileOnly %} sidebar-mobile-only{% endif %}">
         {% if item.entries %}
         <a href="{{ item.url | url }}" class="sidebar-label">{{ item.label | safe }}</a>
         <ul class="sidebar-entries">
