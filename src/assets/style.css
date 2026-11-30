@@ -1,3 +1,9 @@
+/* Root sizing: 1rem = 14px at a 16px browser default, and still honours
+   a user's own font-size preference. */
+html {
+  font-size: 87.5%;
+}
+
 /* Typography tokens */
 :root {
   --font-display: "Marcellus", Georgia, "Times New Roman", serif;

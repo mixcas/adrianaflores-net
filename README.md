@@ -55,7 +55,7 @@ Two self-hosted families, no third:
 - **Marcellus** (Regular 400) — the name, top-bar and sidebar navigation, category labels, the visible category heading, and entry titles.
 - **Space Mono** (400/700/italic) — everything else: body copy, dates and metadata, sidebar entry links, captions, buttons, forms, draft labels, and the About/Contact page titles.
 
-Font files and their SIL Open Font License texts live in `src/assets/fonts/` and are served from `/assets/fonts/`. Family stacks and the type scale are defined as CSS custom properties in `src/assets/style.css`; synthetic bold and italic are disabled globally.
+Font files and their SIL Open Font License texts live in `src/assets/fonts/` and are served from `/assets/fonts/`. Family stacks and the type scale are defined as CSS custom properties in `src/assets/style.css`; synthetic bold and italic are disabled globally. The root font size is `87.5%`, so `1rem` is `14px` at the browser default and every rem-based size scales with a user's font-size preference.
 
 
 ## Draft entries

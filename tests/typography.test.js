@@ -77,6 +77,14 @@ describe("Font loading", () => {
 });
 
 describe("Design tokens", () => {
+  test("one rem equals 14px at the browser default", () => {
+    const html = declarationsFor(readCss(), "html");
+    assert.ok(
+      html.includes("font-size: 87.5%"),
+      "Root font-size should be 87.5% of the 16px default (14px per rem)"
+    );
+  });
+
   test("display and mono families are defined as tokens", () => {
     const root = declarationsFor(readCss(), ":root");
     assert.ok(root.includes("--font-display:"), ":root should define --font-display");
