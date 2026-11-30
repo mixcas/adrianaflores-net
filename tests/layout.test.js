@@ -5,9 +5,9 @@ const path = require("node:path");
 const { siteDir, readHtml, extractBetween, readCss } = require("./helpers");
 
 describe("Home page", () => {
-  test("renders with ADRIANA FLORES in content area", () => {
+  test("renders with Adriana Flores in content area", () => {
     const html = readHtml("index.html");
-    assert.ok(html.includes("ADRIANA FLORES"), "Home page should contain ADRIANA FLORES");
+    assert.ok(html.includes("Adriana Flores"), "Home page should contain Adriana Flores");
   });
 
   test("uses base layout structure", () => {
@@ -17,7 +17,7 @@ describe("Home page", () => {
     assert.ok(html.includes('<header class="top-bar"'), "Home page should have top bar");
   });
 
-  test("content area shows only ADRIANA FLORES on home page", () => {
+  test("content area shows only Adriana Flores on home page", () => {
     const html = readHtml("index.html");
     const contentArea = extractBetween(
       html,
@@ -25,7 +25,7 @@ describe("Home page", () => {
       "</main>"
     );
     const trimmed = contentArea.trim();
-    assert.ok(trimmed.includes("ADRIANA FLORES"), "Content area should contain ADRIANA FLORES");
+    assert.ok(trimmed.includes("Adriana Flores"), "Content area should contain Adriana Flores");
     // Should not have list sections from old template
     assert.ok(!contentArea.includes("<h2>"), "Content area should not have h2 headings");
     assert.ok(!contentArea.includes("Proyectos"), "Content area should not contain section titles");
