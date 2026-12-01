@@ -91,6 +91,10 @@ describe("Design tokens", () => {
     assert.ok(root.includes("--text-body: 1rem"), "Body should be the 16px base");
     assert.ok(root.includes("--text-lead: 1.4375rem"), "Step +1 should be 23px");
     assert.ok(
+      root.includes("--text-wordmark: 2rem"),
+      "The wordmark should take step +2 (32px) so the name outranks the nav labels"
+    );
+    assert.ok(
       root.includes("--text-title: clamp(1.9375rem,") && root.includes("2.8125rem"),
       "Entry titles should flex from 31px to 45px (step +3)"
     );
@@ -307,6 +311,18 @@ describe("Home hero", () => {
 
     const homeTopBar = extractBetween(readHtml("index.html"), '<header class="top-bar">', "</header>");
     assert.ok(!homeTopBar.includes('class="wordmark"'), "Homepage should not repeat the wordmark");
+  });
+
+  test("the wordmark is set one step above the nav labels", () => {
+    const declarations = declarationsFor(readCss(), ".wordmark");
+    assert.ok(
+      declarations.includes("font-size: var(--text-wordmark)"),
+      "The wordmark should use the step +2 size token"
+    );
+    assert.ok(
+      !declarations.includes("font-size: var(--text-lead)"),
+      "The wordmark should no longer share the nav label size"
+    );
   });
 });
 

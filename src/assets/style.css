@@ -18,7 +18,11 @@ html {
 
   --text-body: 1rem; /* 16px — step  0: body, links, nav entries     */
   --text-meta: var(--text-body); /* 16px — metadata is read too: weight + ink */
-  --text-lead: 1.4375rem; /* 23px — step +1: wordmark, sidebar labels     */
+  --text-lead: 1.4375rem; /* 23px — step +1: sidebar labels               */
+  /* The top-bar wordmark sits one step above the labels, so the name reads
+     as the site's identity rather than another nav item. The top bar is
+     desktop-only, so this step stays fixed. */
+  --text-wordmark: 2rem; /* 32px — step +2: top-bar wordmark             */
   /* The heading steps tighten to a 1.25 ratio on mobile and open up to
      1.414 on desktop. Body and labels above stay fixed at every width. */
   --text-title: clamp(1.9375rem, 1.629rem + 1.315vw, 2.8125rem); /* 31 → 45px */
@@ -217,7 +221,7 @@ samp {
 
 .wordmark {
   font-family: var(--font-display);
-  font-size: var(--text-lead);
+  font-size: var(--text-wordmark);
   line-height: 1.2;
   color: var(--color-ink);
   text-decoration: none;
@@ -409,7 +413,7 @@ samp {
 /* Content area */
 .content-area {
   flex: 1;
-  padding: var(--space-7) var(--space-8);
+  padding: var(--space-4) var(--space-8) var(--space-9);
   overflow-y: auto;
 }
 
