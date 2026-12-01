@@ -1,5 +1,5 @@
 /* Cursor-reactive glow for the display surfaces styled in the "Display glow"
-   block of style.css. The surfaces cast a cyan shadow that leans away from
+   block of style.css. The surfaces cast a violet shadow that leans away from
    the cursor: the farther the pointer from an element, the larger the offset,
    up to ±3px at RANGE, and the blur grows from 11px to 13px with the same
    distance. On the element the offsets settle at 0. When the pointer leaves

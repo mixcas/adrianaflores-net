@@ -59,6 +59,11 @@ html {
   --color-ink-soft: #333;
   --color-ink-muted: #555;
   --color-link: #8762f3;
+  /* Display glow: the title ink and the halo it casts. The shadow follows
+     the cursor (see shadow.js). Named roles so the dark block can lift
+     both against its own background. */
+  --color-glow-ink: #afaead;
+  --color-glow-shadow: #816afff7;
   --color-hamburger-bg: #333;
   --color-hamburger-ink: #fff;
   --color-draft: #c44;
@@ -76,6 +81,10 @@ html {
   --color-ink-soft: #cfcbc5;
   --color-ink-muted: #b8b4ae;
   --color-link: #8762f3;
+  /* A lighter ink and a brighter halo keep the same soft glow on the dark
+     canvas, where the violet needs more separation from the background. */
+  --color-glow-ink: #cfcbc5;
+  --color-glow-shadow: #9d88fff7;
   --color-hamburger-bg: #e8e6e1;
   --color-hamburger-ink: #141414;
   --color-draft: #ff9f9a;
@@ -488,7 +497,7 @@ samp {
 /* Prose keeps the readable measure; figures use the full content width,
    matching the images gallery. */
 .entry-body > :not(figure) {
-  max-width: 50ch; /* ~70 characters in Nunito Sans: inside the 45–75 range */
+  max-width: 60ch; /* ~70 characters in Nunito Sans: inside the 45–75 range */
 }
 
 /* Republished-article source note, set apart from the article itself. */
@@ -708,9 +717,9 @@ samp {
   }
 }
 
-/* Display glow — every Marcellus (--font-display) surface is white with a
-   cyan shadow that follows the cursor (see shadow.js). Active/hover variants
-   are listed so their darker colours do not override it. */
+/* Display glow — every Marcellus (--font-display) surface takes the glow ink
+   with a violet shadow that follows the cursor (see shadow.js). Active/hover
+   variants are listed so their own colours do not override it. */
 .wordmark,
 .top-link,
 .top-link.active,
@@ -728,14 +737,15 @@ samp {
 .entry-title,
 .entry-title a,
 .entry-body h2 {
-  color: #9064ffed;
+  color: var(--color-glow-ink);
   text-shadow: var(--shadow-x, 0px) var(--shadow-y, 0px)
-    var(--shadow-blur, 11px) #00d5ff;
+    var(--shadow-blur, 11px) var(--color-glow-shadow);
 }
 
 /* The toggle is an SVG, not text, so text-shadow cannot reach it. */
 .theme-toggle svg {
   filter: drop-shadow(
-    var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px) #00d5ff
+    var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px)
+      var(--color-glow-shadow)
   );
 }
