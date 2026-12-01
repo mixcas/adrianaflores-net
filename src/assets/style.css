@@ -45,7 +45,7 @@ html {
 
   /* Body copy sits a step inward from the media edge, so prose and images
      read as two deliberate alignments instead of one ragged column. */
-  --text-inset: var(--space-6);
+  --text-inset: 0;
 
   --top-bar-height: var(--space-8);
 
@@ -498,6 +498,7 @@ samp {
    matching the images gallery. */
 .entry-body > :not(figure) {
   max-width: 60ch; /* ~70 characters in Nunito Sans: inside the 45–75 range */
+  text-align: justify;
 }
 
 /* Republished-article source note, set apart from the article itself. */
