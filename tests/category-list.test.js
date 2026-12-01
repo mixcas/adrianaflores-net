@@ -35,7 +35,7 @@ describe("Textos category page", () => {
     const html = readHtml("textos/index.html");
     // Azul Quantum has externalUrl
     assert.ok(html.includes("Azul Quantum"), "Should have Azul Quantum title");
-    assert.ok(html.includes('href="https://www.artsy.net'), "Should have external link for Azul Quantum");
+    assert.ok(html.includes('href="https://guadalajara90210.com'), "Should have external link for Azul Quantum");
     assert.ok(html.includes('target="_blank"'), "External link should open in new tab");
     
     // Atravesar el horizonte has no externalUrl

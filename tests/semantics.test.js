@@ -210,11 +210,11 @@ describe("Semantic structure - repeated and outbound links", () => {
     assert.strictEqual(new Set(names).size, names.length, "Each external link should name its entry");
   });
 
-  test("decorative arrow is hidden but new-tab context is announced", () => {
+  test("external links show their full URL and announce a new tab", () => {
     const html = readHtml("textos/azul-quantum/index.html");
     assert.ok(
-      html.includes('<span aria-hidden="true">→</span>'),
-      "Arrow should be decorative"
+      html.includes(">https://guadalajara90210.com/"),
+      "External link text should be the full URL"
     );
     assert.ok(
       html.includes("(se abre en una pestaña nueva)"),

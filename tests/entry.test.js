@@ -98,7 +98,7 @@ describe("Entry page with external URL", () => {
   test("entry page with externalUrl shows external link", () => {
     const html = readHtml("textos/azul-quantum/index.html");
     assert.ok(html.includes('<div class="entry-external-link"'), "Should have external link wrapper");
-    assert.ok(html.includes('href="https://www.artsy.net'), "Should link to the external URL");
+    assert.ok(html.includes('href="https://guadalajara90210.com'), "Should link to the external URL");
     assert.ok(html.includes('target="_blank"'), "External link should open in new tab");
     assert.ok(html.includes('rel="noopener noreferrer"'), "External link should have rel for security");
   });

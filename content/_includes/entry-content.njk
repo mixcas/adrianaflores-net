@@ -29,9 +29,7 @@
 
   {% if externalUrl %}
   <div class="entry-external-link">
-    <a href="{{ externalUrl }}" target="_blank" rel="noopener noreferrer">
-      {% if lang == 'en' %}Read full text{% else %}Ver texto completo{% endif %}<span class="visually-hidden"> — {{ title }}</span> <span aria-hidden="true">→</span><span class="visually-hidden">{% if lang == 'en' %} (opens in a new tab){% else %} (se abre en una pestaña nueva){% endif %}</span>
-    </a>
+    <a href="{{ externalUrl }}" target="_blank" rel="noopener noreferrer">{{ externalUrl }}<span class="visually-hidden"> — {{ title }}</span><span class="visually-hidden">{% if lang == 'en' %} (opens in a new tab){% else %} (se abre en una pestaña nueva){% endif %}</span></a>
   </div>
   {% endif %}
 </article>

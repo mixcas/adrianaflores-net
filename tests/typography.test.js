@@ -109,10 +109,10 @@ describe("Design tokens", () => {
   });
 
   test("body copy is capped at a readable measure", () => {
-    const entryBody = declarationsFor(readCss(), ".entry-body");
+    const entryBody = declarationsFor(readCss(), ".entry-body > :not(figure)");
     assert.ok(
       /max-width:\s*50ch/.test(entryBody),
-      "Entry body should be limited to roughly 70 characters per line"
+      "Entry body prose should be limited to roughly 70 characters per line"
     );
   });
 
