@@ -503,10 +503,10 @@ samp {
 .entry-body > :not(figure) {
   max-width: 60ch; /* ~70 characters in Nunito Sans: inside the 45–75 range */
   text-align: justify;
+  text-indent: var(--space-5);
 }
 
-/* Republished-article source note, set apart from the article itself. */
-.entry-body .source-note {
+.entry-body blockquote {
   margin: 0 0 var(--space-6);
   padding: var(--space-2) var(--space-4);
   border-left: 3px solid var(--color-ink-muted);
