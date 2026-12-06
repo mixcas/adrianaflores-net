@@ -68,14 +68,6 @@
     // the alpha falls off toward its edges, so the band has no hard border.
     edgeFeather: 0.75,
 
-    // Keep-out zones. The page measures rectangles around the name and the
-    // visible desktop navigation in CSS pixels. Cells are eased away across
-    // the margin and then held strictly outside the rectangle by an epsilon,
-    // so no projected cell can come to rest on the letterforms.
-    keepOutMargin: 26,
-    keepOutSpring: 7,
-    keepOutEpsilon: 0.5,
-
     // The band is formed before the first paint, then the CSS fade starts.
     warmUpSeconds: 3,
     warmUpStep: 1 / 30,
@@ -154,10 +146,6 @@
     let gridCols = 0;
     let gridRows = 0;
 
-    // Keep-out rectangles in projected viewport pixels, normalised to edges.
-    let keepOuts = [];
-    let keepOutCount = 0;
-
     let time = 0;
     let paused = false;
     let hidden = false;
@@ -184,8 +172,6 @@
       depthWave: 0,
       centreX: 0,
       centreY: 0,
-      keepOutMargin: 0,
-      keepOutMargin2: 0,
     };
 
     function allocateGrid() {
@@ -313,9 +299,8 @@
       return perspective;
     }
 
-    // Fill the shared projected scratch and return the cell's perspective.
-    // Used by the keep-out maths and by eachPosition so the projection lives
-    // in one place. The scratch object means no allocation per cell.
+    // Fill the shared projected scratch for eachPosition, so the projection
+    // lives in one place. The scratch object means no allocation per cell.
     function project(index) {
       let perspective = perspectiveFor(index);
       let centreX = width * 0.5;
@@ -323,93 +308,6 @@
       projected.x = centreX + (x[index] - centreX) * perspective;
       projected.y = centreY + (y[index] - centreY) * perspective;
       return perspective;
-    }
-
-    function unproject(index, projectedX, projectedY, perspective) {
-      let centreX = width * 0.5;
-      let centreY = height * 0.5;
-      x[index] = centreX + (projectedX - centreX) / perspective;
-      y[index] = centreY + (projectedY - centreY) / perspective;
-    }
-
-    // Hard guarantee for keep-out zones: if a projected cell falls inside a
-    // rectangle, place it just outside the nearest edge that still lies within
-    // the viewport. A zone that cannot be escaped without leaving the viewport
-    // (it spans the whole view) is skipped: it cannot be avoided, and pushing
-    // cells off-canvas would trade one guarantee for a worse one.
-    function escapeKeepOuts(index) {
-      if (keepOutCount === 0) return;
-
-      const epsilon = DEFAULTS.keepOutEpsilon;
-      let perspective = project(index);
-      let projectedX = projected.x;
-      let projectedY = projected.y;
-      let movedAny = false;
-
-      for (let pass = 0; pass <= keepOutCount; pass++) {
-        let moved = false;
-
-        for (let zone = 0; zone < keepOutCount; zone++) {
-          let rect = keepOuts[zone];
-          if (
-            projectedX <= rect.x1 ||
-            projectedX >= rect.x2 ||
-            projectedY <= rect.y1 ||
-            projectedY >= rect.y2
-          ) {
-            continue;
-          }
-
-          let toLeft = projectedX - rect.x1;
-          let toRight = rect.x2 - projectedX;
-          let toTop = projectedY - rect.y1;
-          let toBottom = rect.y2 - projectedY;
-          let bestDistance = Infinity;
-          let targetX = projectedX;
-          let targetY = projectedY;
-
-          // Only an edge whose exit stays inside the viewport is a candidate.
-          let candidate = rect.x1 - epsilon;
-          if (candidate >= 0 && toLeft < bestDistance) {
-            bestDistance = toLeft;
-            targetX = candidate;
-            targetY = projectedY;
-          }
-          candidate = rect.x2 + epsilon;
-          if (candidate <= width && toRight < bestDistance) {
-            bestDistance = toRight;
-            targetX = candidate;
-            targetY = projectedY;
-          }
-          candidate = rect.y1 - epsilon;
-          if (candidate >= 0 && toTop < bestDistance) {
-            bestDistance = toTop;
-            targetX = projectedX;
-            targetY = candidate;
-          }
-          candidate = rect.y2 + epsilon;
-          if (candidate <= height && toBottom < bestDistance) {
-            bestDistance = toBottom;
-            targetX = projectedX;
-            targetY = candidate;
-          }
-
-          if (bestDistance === Infinity) {
-            // The rectangle spans the viewport on every side. It cannot be
-            // avoided without leaving the canvas, so leave the cell in place.
-            continue;
-          }
-
-          projectedX = targetX;
-          projectedY = targetY;
-          moved = true;
-          movedAny = true;
-        }
-
-        if (!moved) break;
-      }
-
-      if (movedAny) unproject(index, projectedX, projectedY, perspective);
     }
 
     // Turn a cell back before it leaves the visible world. The soft boundary
@@ -438,41 +336,6 @@
         z[index] = depth;
         if (vz[index] > 0) vz[index] = -vz[index] * 0.6;
       }
-
-      escapeKeepOuts(index);
-    }
-
-    // Replace the zones with rectangles measured from the live page. Callers
-    // pass { x, y, width, height } in CSS pixels. Cells are moved out of the
-    // new zones immediately.
-    function setKeepOut(rects) {
-      keepOuts = [];
-      if (rects) {
-        for (let i = 0; i < rects.length; i++) {
-          let source = rects[i];
-          if (!source) continue;
-          let left = source.x;
-          let top = source.y;
-          let rectWidth = source.width;
-          let rectHeight = source.height;
-          if (
-            left == null ||
-            top == null ||
-            !(rectWidth > 0) ||
-            !(rectHeight > 0)
-          ) {
-            continue;
-          }
-          keepOuts.push({
-            x1: left,
-            y1: top,
-            x2: left + rectWidth,
-            y2: top + rectHeight,
-          });
-        }
-      }
-      keepOutCount = keepOuts.length;
-      for (let index = 0; index < count; index++) contain(index);
     }
 
     function updateGuidance(seconds) {
@@ -630,72 +493,6 @@
       force.z += (targetZ - z[index]) * DEFAULTS.depthPull;
     }
 
-    function addKeepOutForces(index) {
-      if (keepOutCount === 0) return;
-
-      // Ease cells away from the measured rectangles in projected space,
-      // converting the screen-space push back into world units. The hard
-      // clamp in contain() is what guarantees the rectangle stays clear.
-      let perspective = project(index);
-      let projectedX = projected.x;
-      let projectedY = projected.y;
-
-      for (let zone = 0; zone < keepOutCount; zone++) {
-        let rect = keepOuts[zone];
-        let closestX =
-          projectedX < rect.x1
-            ? rect.x1
-            : projectedX > rect.x2
-              ? rect.x2
-              : projectedX;
-        let closestY =
-          projectedY < rect.y1
-            ? rect.y1
-            : projectedY > rect.y2
-              ? rect.y2
-              : projectedY;
-        let offsetX = projectedX - closestX;
-        let offsetY = projectedY - closestY;
-        let zoneDistance2 = offsetX * offsetX + offsetY * offsetY;
-
-        if (zoneDistance2 === 0) {
-          // Inside: push toward the nearest edge.
-          let toLeft = projectedX - rect.x1;
-          let toRight = rect.x2 - projectedX;
-          let toTop = projectedY - rect.y1;
-          let toBottom = rect.y2 - projectedY;
-          let pushX = -1;
-          let pushY = 0;
-          let inside = toLeft;
-          if (toRight < inside) {
-            inside = toRight;
-            pushX = 1;
-            pushY = 0;
-          }
-          if (toTop < inside) {
-            inside = toTop;
-            pushX = 0;
-            pushY = -1;
-          }
-          if (toBottom < inside) {
-            inside = toBottom;
-            pushX = 0;
-            pushY = 1;
-          }
-          let insideStrength =
-            DEFAULTS.keepOutSpring * (frame.keepOutMargin + inside);
-          force.x += (pushX * insideStrength) / perspective;
-          force.y += (pushY * insideStrength) / perspective;
-        } else if (zoneDistance2 < frame.keepOutMargin2) {
-          let distance = Math.sqrt(zoneDistance2);
-          let falloff =
-            DEFAULTS.keepOutSpring * (frame.keepOutMargin - distance);
-          force.x += ((offsetX / distance) * falloff) / perspective;
-          force.y += ((offsetY / distance) * falloff) / perspective;
-        }
-      }
-    }
-
     function addContainmentForces(index) {
       if (x[index] < frame.marginX)
         force.x += (frame.marginX - x[index]) * DEFAULTS.boundarySpring;
@@ -751,8 +548,6 @@
       frame.depthWave = depth * 0.04;
       frame.centreX = width * 0.5;
       frame.centreY = height * 0.5;
-      frame.keepOutMargin = DEFAULTS.keepOutMargin;
-      frame.keepOutMargin2 = DEFAULTS.keepOutMargin * DEFAULTS.keepOutMargin;
 
       for (let i = 0; i < count; i++) {
         force.x = 0;
@@ -762,7 +557,6 @@
         if (withNeighbours) addNeighbourForces(i);
         addBandHomeForces(i);
         addDepthForce(i);
-        if (keepOutCount > 0) addKeepOutForces(i);
         addContainmentForces(i);
         integrate(i, seconds);
         contain(i);
@@ -848,7 +642,6 @@
       resume: resume,
       setHidden: setHidden,
       resize: resize,
-      setKeepOut: setKeepOut,
       eachPosition: eachPosition,
     };
   }

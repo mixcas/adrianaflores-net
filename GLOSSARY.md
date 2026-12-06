@@ -30,10 +30,6 @@ _Avoid_: Particle system, birds, animation
 The single long, folding ribbon that the flock forms as it wheels across the viewport.
 _Avoid_: Swarm, cloud, school
 
-**Keep-out zone**:
-A rectangle measured around readable content (the name, and the visible desktop navigation) that projected cells must stay outside.
-_Avoid_: Collision box, hitbox, obstacle
-
 **Density governor**:
 The one-shot check of the opening seconds of movement that thins the flock once and keeps it thinner for the visit when frames run slow.
 _Avoid_: Performance mode, quality setting, adaptive quality

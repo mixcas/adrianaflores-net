@@ -137,6 +137,22 @@ describe("Flock - scripts", () => {
       "A browser without Canvas 2D should keep today's homepage"
     );
   });
+
+  test("the flock flows freely without measuring keep-out zones", () => {
+    const page = readAsset("flock.js");
+    assert.ok(
+      !/measureKeepOut|setKeepOut|NAV_SELECTOR/.test(page),
+      "The page should not measure the name or navigation as obstacles"
+    );
+    assert.ok(
+      !/querySelector(All)?\(\s*["']\.site-title["']\s*\)/.test(page),
+      "The name should not be treated as a keep-out zone"
+    );
+    assert.ok(
+      !/setKeepOut/.test(readAsset("flock-core.js")),
+      "The simulation core should not expose keep-out zones"
+    );
+  });
 });
 
 describe("Flock - transfer weight", () => {
