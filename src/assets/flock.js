@@ -46,14 +46,20 @@
     } catch (e) {}
   }
 
-  // Read the active theme's ink token. Theme changes are picked up in a later
-  // ticket; this ticket only needs the colour it mounted with.
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  }
+
+  // Read the active theme's live ink token. The core's pure mapping is only
+  // the fallback, so the stylesheet's tokens remain the runtime source of truth.
   function inkColour() {
     var value = window
       .getComputedStyle(document.documentElement)
       .getPropertyValue("--color-ink")
       .trim();
-    return value || "#111";
+    return value || window.FlockCore.inkForTheme(currentTheme());
   }
 
   function withAlpha(colour, alpha) {
@@ -179,5 +185,19 @@
   }
 
   window.addEventListener("resize", measure);
+
+  // The theme toggle changes data-theme but emits no event. The sprite bakes
+  // the ink colour, so rebuild it and repaint the held frame at once; no cell
+  // is left in the old colour against the new ground.
+  if (typeof window.MutationObserver === "function") {
+    new window.MutationObserver(function () {
+      sprite = buildSprite();
+      draw();
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  }
+
   window.requestAnimationFrame(tick);
 })();
