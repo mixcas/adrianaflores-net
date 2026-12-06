@@ -5,9 +5,9 @@
    seed and reproduce a run exactly.
 
    The flock is simulated in three dimensions. Separation, alignment and
-   cohesion give the cells their local jostle; a moving band home keeps them
-   gathered into one long, folding ribbon that wheels across the page, and a
-   soft boundary turns the ribbon back before it leaves the viewport. */
+   cohesion give the cells their local jostle; a softly bounded, drifting cloud
+   keeps them gathered as one loose murmuration, and a soft viewport boundary
+   turns them back before they leave the page. */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
     module.exports = factory();
@@ -39,19 +39,20 @@
     alignmentWeight: 0.7,
     cohesionWeight: 0.18,
 
-    // The band home: one long ribbon that follows a slowly wandering anchor
-    // and a slowly turning heading. Fractions are of the shorter viewport side.
-    bandHalfLength: 0.26,
-    bandWidth: 0.09,
-    bandWave: 0.022,
-    bandWaveSpeed: 0.38,
-    shimmer: 4.5,
-    homeSpring: 0.9,
-    migrationWeight: 0.16,
+    // The flock home: a loose cloud around a slowly wandering anchor. The
+    // radius and depth are fractions; cells are only pushed back when they
+    // leave the cloud, so they stay free to churn inside it.
+    cloudRadius: 0.2,
+    cloudDepth: 0.45,
+    cloudSpring: 0.8,
+    cloudSwirl: 0.06,
+    anchorWanderX: 0.18,
+    anchorWanderY: 0.14,
+    migrationWeight: 0.08,
 
-    // Turbulence: a slow, spatial curl that pushes individual cells off the
-    // tidy ribbon. Raise the amplitude or lower scale for a wilder flock.
-    turbulence: 7,
+    // Turbulence: a slow, spatial curl that keeps the cloud churning. Raise
+    // the amplitude or lower scale for a wilder flock.
+    turbulence: 8,
     turbulenceScale: 0.012,
     turbulenceSpeed: 0.55,
 
@@ -62,19 +63,17 @@
     // Depth volume and perspective. z runs from 0 (nearest) to depth.
     depth: 620,
     camera: 1250,
-    depthSpread: 0.75,
-    depthPull: 0.4,
     depthDrift: 12,
 
     // Size and opacity falloff for far cells.
     sizeMin: 0.5,
     alphaMin: 0.14,
 
-    // Feathering across the band: the ribbon's core stays fully opaque and
-    // the alpha falls off toward its edges, so the band has no hard border.
+    // Feathering across the cloud: the core stays fully opaque and the alpha
+    // falls off toward the edges, so the flock has no hard border.
     edgeFeather: 0.75,
 
-    // The band is formed before the first paint, then the CSS fade starts.
+    // The cloud is formed before the first paint, then the CSS fade starts.
     warmUpSeconds: 3,
     warmUpStep: 1 / 30,
     maxWarmUpSteps: 90,
@@ -136,10 +135,7 @@
     const vy = new Float64Array(capacity);
     const vz = new Float64Array(capacity);
 
-    // The cell's fixed place on the band: along it, across it, through it.
-    const slot = new Float64Array(capacity);
-    const across = new Float64Array(capacity);
-    const lane = new Float64Array(capacity);
+    // A per-cell phase keeps the turbulence from moving every cell in lockstep.
     const phase = new Float64Array(capacity);
 
     // Uniform spatial grid over typed arrays. cellCounts doubles as the
@@ -170,12 +166,9 @@
     const frame = {
       marginX: 0,
       marginY: 0,
-      halfLength: 0,
-      halfWidth: 0,
-      waveAmplitude: 0,
+      cloudRadius: 0,
+      cloudDepth: 0,
       depthMid: 0,
-      depthSpread: 0,
-      depthWave: 0,
       centreX: 0,
       centreY: 0,
     };
@@ -232,17 +225,12 @@
 
     function place(index) {
       // A cold start: cells scattered across the middle of the page and
-      // through the depth. The warm-up gathers them onto their places in the
-      // band before the first paint.
+      // through the depth. The warm-up gathers them into the cloud before the
+      // first paint.
       x[index] = width * (0.25 + 0.5 * random());
       y[index] = height * (0.25 + 0.5 * random());
       z[index] = depth * (0.16 + 0.68 * random());
 
-      // Evenly seeded slots with a little jitter keep the ribbon full without
-      // letting the cells form a comb.
-      slot[index] = ((index + random()) / count) * 2 - 1;
-      across[index] = random() * 2 - 1;
-      lane[index] = random() * 2 - 1;
       phase[index] = random() * Math.PI * 2;
 
       let angle = random() * Math.PI * 2;
@@ -252,7 +240,7 @@
       vz[index] = (random() * 2 - 1) * DEFAULTS.depthDrift;
     }
 
-    // Thin the flock without losing the band. This runs at most once per
+    // Thin the flock without losing the cloud. This runs at most once per
     // visit, so it compacts in place: no new typed arrays and no grid rebuild.
     function reduceDensity() {
       let nextCount = Math.max(
@@ -272,9 +260,6 @@
         vx[i] = vx[source];
         vy[i] = vy[source];
         vz[i] = vz[source];
-        slot[i] = slot[source];
-        across[i] = across[source];
-        lane[i] = lane[source];
         phase[i] = phase[source];
       }
 
@@ -348,17 +333,19 @@
       time += seconds;
       const t = time;
 
-      // The anchor drifts in a slow figure-eight, crossing the middle of the
-      // page without resting. The heading turns slower still, so the band
-      // wheels and folds rather than sliding in one direction.
+      // The anchor drifts in a slow figure-eight, carrying the cloud across
+      // the page without resting. The heading turns slower still, giving the
+      // whole murmuration a shared direction of travel.
+      let wanderX = width * DEFAULTS.anchorWanderX;
+      let wanderY = height * DEFAULTS.anchorWanderY;
       anchorX =
         width * 0.5 +
-        Math.sin(t * 0.11) * width * 0.09 +
-        Math.sin(t * 0.047 + 1.7) * width * 0.025;
+        Math.sin(t * 0.11) * wanderX +
+        Math.sin(t * 0.047 + 1.7) * wanderX * 0.28;
       anchorY =
         height * 0.5 +
-        Math.cos(t * 0.09 + 0.6) * height * 0.09 +
-        Math.sin(t * 0.041) * height * 0.025;
+        Math.cos(t * 0.09 + 0.6) * wanderY +
+        Math.sin(t * 0.041) * wanderY * 0.28;
 
       let heading =
         Math.sin(t * 0.09) * 1.15 + Math.cos(t * 0.033 + 0.8) * 0.55;
@@ -464,44 +451,38 @@
       }
     }
 
-    function addBandHomeForces(index) {
-      // Each cell has a fixed slot along the ribbon and a small offset across
-      // it. The slot follows the wandering anchor and turning heading; a slow
-      // wave travels along the ribbon so the band folds instead of sliding.
-      let along = slot[index] * frame.halfLength;
-      let acrossTarget =
-        across[index] * frame.halfWidth +
-        Math.sin(slot[index] * 5.2 + time * DEFAULTS.bandWaveSpeed + phase[index] * 0.15) *
-          frame.waveAmplitude +
-        Math.sin(time * 0.9 + phase[index]) * DEFAULTS.shimmer;
+    function addCloudHomeForces(index) {
+      // A soft ellipsoid around the drifting anchor. Cells move freely inside
+      // it and are only steered back when they leave, so the flock churns as a
+      // cloud instead of holding a ribbon-shaped target.
+      let dx = x[index] - anchorX;
+      let dy = y[index] - anchorY;
+      let depthScale = frame.cloudRadius / frame.cloudDepth;
+      let dz = (z[index] - frame.depthMid) * depthScale;
+      let distance = Math.sqrt(dx * dx + dy * dy + dz * dz);
 
-      let targetX = anchorX + headingX * along - headingY * acrossTarget;
-      let targetY = anchorY + headingY * along + headingX * acrossTarget;
+      if (distance > frame.cloudRadius) {
+        let pull = (distance - frame.cloudRadius) * DEFAULTS.cloudSpring;
+        let inverse = 1 / distance;
+        force.x -= dx * inverse * pull;
+        force.y -= dy * inverse * pull;
+        force.z -= (dz * inverse * pull) / depthScale;
+      }
 
-      force.x += (targetX - x[index]) * DEFAULTS.homeSpring;
-      force.y += (targetY - y[index]) * DEFAULTS.homeSpring;
+      // A gentle tangential swirl around the anchor keeps the cloud wheeling.
+      force.x += -dy * DEFAULTS.cloudSwirl;
+      force.y += dx * DEFAULTS.cloudSwirl;
 
-      // A gentle shared drift gives the ribbon a sense of travel; the home
-      // spring keeps it on its slot.
+      // A shared drift gives the whole murmuration a sense of travel.
       force.x +=
         (headingX * DEFAULTS.cruiseSpeed - vx[index]) * DEFAULTS.migrationWeight;
       force.y +=
         (headingY * DEFAULTS.cruiseSpeed - vy[index]) * DEFAULTS.migrationWeight;
     }
 
-    function addDepthForce(index) {
-      // Each cell keeps a preferred depth lane, so the band has real
-      // thickness and the projection never flattens to one plane.
-      let targetZ =
-        frame.depthMid +
-        lane[index] * frame.depthSpread +
-        Math.sin(time * 0.3 + phase[index]) * frame.depthWave;
-      force.z += (targetZ - z[index]) * DEFAULTS.depthPull;
-    }
-
     function addTurbulenceForce(index) {
       // A slow spatial curl, offset per cell by its phase, so nearby cells
-      // wander together but the ribbon never settles into a smooth tube.
+      // wander together while the cloud keeps changing shape.
       const scale = DEFAULTS.turbulenceScale;
       const drift = time * DEFAULTS.turbulenceSpeed;
       const cellPhase = phase[index];
@@ -565,12 +546,10 @@
 
       frame.marginX = width * DEFAULTS.boundaryMargin;
       frame.marginY = height * DEFAULTS.boundaryMargin;
-      frame.halfLength = Math.min(width, height) * DEFAULTS.bandHalfLength;
-      frame.halfWidth = Math.min(width, height) * DEFAULTS.bandWidth;
-      frame.waveAmplitude = Math.min(width, height) * DEFAULTS.bandWave;
+      frame.cloudRadius =
+        Math.min(width, height) * DEFAULTS.cloudRadius;
+      frame.cloudDepth = depth * DEFAULTS.cloudDepth;
       frame.depthMid = depth * 0.5;
-      frame.depthSpread = depth * DEFAULTS.depthSpread * 0.5;
-      frame.depthWave = depth * 0.04;
       frame.centreX = width * 0.5;
       frame.centreY = height * 0.5;
 
@@ -580,8 +559,7 @@
         force.z = 0;
 
         if (withNeighbours) addNeighbourForces(i);
-        addBandHomeForces(i);
-        addDepthForce(i);
+        addCloudHomeForces(i);
         addTurbulenceForce(i);
         addContainmentForces(i);
         integrate(i, seconds);
@@ -612,10 +590,10 @@
     }
 
     function warmUp(seconds) {
-      // Form the band synchronously before the first paint. The band home
-      // alone can gather the cells, so the warm-up skips the neighbour grid
-      // and stays cheap even at full density. The number of steps is bounded
-      // so a large density cannot stall the page for long.
+      // Form the cloud synchronously before the first paint. The home and
+      // turbulence forces alone can gather the cells, so the warm-up skips the
+      // neighbour grid and stays cheap even at full density. The number of
+      // steps is bounded so a large density cannot stall the page for long.
       let remaining = seconds > 0 ? seconds : 0;
       let steps = 0;
       while (remaining > 0 && steps < DEFAULTS.maxWarmUpSteps) {
@@ -636,6 +614,7 @@
 
     function eachPosition(callback) {
       const span = 1 - farthestPerspective;
+      const radius = Math.min(width, height) * DEFAULTS.cloudRadius;
 
       for (let i = 0; i < count; i++) {
         let perspective = project(i);
@@ -643,9 +622,12 @@
         let nearness =
           span > 0.0001 ? (perspective - farthestPerspective) / span : 1;
         let scale = DEFAULTS.sizeMin + (1 - DEFAULTS.sizeMin) * nearness;
-        // Fold the distance across the ribbon into the opacity: core cells
-        // stay dark and the edges fade out, without any texture asset.
-        let feather = 1 - DEFAULTS.edgeFeather * Math.abs(across[i]);
+        // Fold the distance from the cloud's centre into the opacity: core
+        // cells stay dark and the edges fade out, without any texture asset.
+        let dx = x[i] - anchorX;
+        let dy = y[i] - anchorY;
+        let radial = Math.min(1, Math.sqrt(dx * dx + dy * dy) / radius);
+        let feather = 1 - DEFAULTS.edgeFeather * radial;
         let alpha =
           (DEFAULTS.alphaMin + (1 - DEFAULTS.alphaMin) * nearness) * feather;
 

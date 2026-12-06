@@ -22,7 +22,7 @@ function bounds(cells) {
 }
 
 // Ratio of the two principal spreads. A value near 1 is a round cloud;
-// a larger value means the cells are stretched into a band.
+// a much larger value would mean the cells are stretched back into a ribbon.
 function principalAxisRatio(cells) {
   const count = cells.length;
   let meanX = 0;
@@ -57,8 +57,8 @@ function principalAxisRatio(cells) {
   return Math.sqrt(major / minor);
 }
 
-describe("Flock core - one band", () => {
-  test("a cold start becomes one compact band within a bounded warm-up", () => {
+describe("Flock core - one flock", () => {
+  test("a cold start becomes one cohesive cloud within a bounded warm-up", () => {
     const width = 1200;
     const height = 800;
     const simulation = FlockCore.create({
@@ -82,13 +82,13 @@ describe("Flock core - one band", () => {
       `Warm-up should gather the cells vertically, got ${Math.round(box.height)}px`
     );
     assert.ok(
-      principalAxisRatio(cells) > 1.2,
-      "The gathered cells should read as a stretched band, not a round cloud"
+      principalAxisRatio(cells) < 2,
+      "The gathered cells should read as a loose cloud, not a long ribbon"
     );
     assert.strictEqual(cells.length, simulation.count);
   });
 
-  test("the band keeps moving after warm-up rather than freezing", () => {
+  test("the flock keeps moving after warm-up rather than freezing", () => {
     const simulation = FlockCore.create({
       seed: 77,
       width: 1000,
@@ -154,7 +154,7 @@ describe("Flock core - containment", () => {
     const box = bounds(cells);
     assert.ok(
       Math.hypot(box.width, box.height) > 10,
-      "The flock should still hold a visible band after a long run"
+      "The flock should still hold a visible cloud after a long run"
     );
   });
 
@@ -235,11 +235,10 @@ describe("Flock core - perspective depth", () => {
   });
 });
 
-describe("Flock core - band feathering", () => {
-  // Distance of each projected cell from the band's principal axis, which is
-  // the visible core of the ribbon. This is observable output, not an
-  // internal world array.
-  function coreOffsets(cells) {
+describe("Flock core - cloud feathering", () => {
+  // Distance of each projected cell from the cloud's centre. This is
+  // observable output, not an internal world array.
+  function radialOffsets(cells) {
     const count = cells.length;
     let meanX = 0;
     let meanY = 0;
@@ -250,26 +249,10 @@ describe("Flock core - band feathering", () => {
     meanX /= count;
     meanY /= count;
 
-    let xx = 0;
-    let yy = 0;
-    let xy = 0;
-    for (const [x, y] of cells) {
-      const dx = x - meanX;
-      const dy = y - meanY;
-      xx += dx * dx;
-      yy += dy * dy;
-      xy += dx * dy;
-    }
-
-    const angle = 0.5 * Math.atan2(2 * xy, xx - yy);
-    const axisX = Math.cos(angle);
-    const axisY = Math.sin(angle);
-    return cells.map(([x, y]) =>
-      Math.abs(-(x - meanX) * axisY + (y - meanY) * axisX)
-    );
+    return cells.map(([x, y]) => Math.hypot(x - meanX, y - meanY));
   }
 
-  test("opacity falls from the band core toward its feathered edges", () => {
+  test("opacity falls from the cloud core toward its feathered edges", () => {
     const simulation = FlockCore.create({
       seed: 20260517,
       width: 1200,
@@ -279,7 +262,7 @@ describe("Flock core - band feathering", () => {
     simulation.warmUp(3);
 
     const cells = positions(simulation);
-    const offsets = coreOffsets(cells);
+    const offsets = radialOffsets(cells);
     const samples = [];
     simulation.eachPosition((x, y, index, scale, alpha) => {
       samples.push({ index, scale, alpha, offset: offsets[index] });
@@ -327,7 +310,7 @@ describe("Flock core - determinism", () => {
     assert.deepStrictEqual(
       positions(second),
       positions(first),
-      "The same seed, warm-up and frames should produce the same band"
+      "The same seed, warm-up and frames should produce the same run"
     );
   });
 
@@ -354,7 +337,7 @@ describe("Flock core - determinism", () => {
 });
 
 describe("Flock page - murmuration wiring", () => {
-  test("the page warms the band before its first frame and seeds each visit", () => {
+  test("the page warms the flock before its first frame and seeds each visit", () => {
     const script = readAsset("flock.js");
     assert.match(script, /\.warmUp\(/, "The page should warm the flock before painting");
     assert.match(script, /Date\.now\(\)/, "Each visit should derive a fresh seed from the clock");

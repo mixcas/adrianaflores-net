@@ -69,7 +69,7 @@ Colour roles are CSS custom properties (`--color-bg`, `--color-ink`, `--color-li
 
 Both homepages (`/` and `/en/`) carry a live murmuration of tiny ink-coloured cells. It is a fixed, full-viewport, `aria-hidden` canvas layer painted above the page ground and behind all text; it takes no pointer input and does not affect layout. Interior pages are unchanged and load none of its scripts.
 
-- `src/assets/flock-core.js` is the DOM-free simulation: a seeded, three-dimensional band of cells with separation, alignment, cohesion, depth perspective and a one-shot density governor. It flows freely behind the whole page, including the name and navigation, rather than steering around them. It allocates its state arrays once at the initial density, so the frame loop does not allocate.
+- `src/assets/flock-core.js` is the DOM-free simulation: a seeded, three-dimensional cloud of cells with separation, alignment, cohesion, turbulence, depth perspective and a one-shot density governor. It flows freely behind the whole page, including the name and navigation, rather than steering around them. It allocates its state arrays once at the initial density, so the frame loop does not allocate.
 - `src/assets/flock.js` mounts and draws the canvas, caps the device pixel ratio at 2, reads the live `--color-ink` token for the sprite, and handles visibility, theme changes, live reduced-motion changes and the pause control.
 - The quiet pause button beside the theme toggle starts hidden and is revealed only while the flock is running and the tab is visible. It exposes `aria-pressed`, is labelled in the page's language, and stores its choice under `flock-paused` in `localStorage`, following the theme preference's storage pattern.
 - Visitors who prefer reduced motion never see the animation or the control; the stylesheet hides both before any script runs, and a live preference change tears the animation down or rebuilds it. With JavaScript disabled the homepage keeps today's still layout.
@@ -79,14 +79,14 @@ Both homepages (`/` and `/en/`) carry a live murmuration of tiny ink-coloured ce
 
 Every tuning value lives in `FlockCore.defaults` at the top of `src/assets/flock-core.js`. The controls worth trying first:
 
-- **Band shape:** `bandHalfLength`, `bandWidth`, `bandWave`, `bandWaveSpeed`, `shimmer`, `homeSpring`. A lower `homeSpring` and higher `shimmer`, `bandWidth` or `bandWave` loosen the ribbon into something more chaotic.
+- **Cloud shape:** `cloudRadius`, `cloudDepth`, `cloudSpring`, `cloudSwirl`, `anchorWanderX`, `anchorWanderY`, `migrationWeight`. A larger radius, a softer spring or more anchor wander gives the flock more room; `cloudSwirl` makes it wheel.
 - **Turbulence:** `turbulence` (force), `turbulenceScale` (spatial frequency; lower makes broader swirls) and `turbulenceSpeed` (temporal frequency). Raise `turbulence` for a wilder flock.
 - **Flocking:** `perception`, `separation`, `separationWeight`, `alignmentWeight`, `cohesionWeight`, `maxNeighbours`. Lower cohesion and alignment let local motion dominate.
-- **Speed and depth:** `cruiseSpeed`, `maxSpeed`, `maxForce`, `migrationWeight`, `depthSpread`, `depthPull`, `depthDrift`, `depth`, `camera`.
+- **Speed and depth:** `cruiseSpeed`, `maxSpeed`, `maxForce`, `migrationWeight`, `depthDrift`, `depth`, `camera`.
 - **Density and look:** `countDesktop`, `countSmall`, `cellSize`, `sizeMin`, `alphaMin`, `edgeFeather`, plus the governor values.
-- **Containment:** `boundaryMargin` and `boundarySpring` control how firmly the band turns back from the viewport edge.
+- **Containment:** `boundaryMargin` and `boundarySpring` control how firmly the flock turns back from the viewport edge.
 
-The feature's transfer weight is enforced by `tests/flock.test.js`, which gzips the built `flock-core.js`, `flock.js` and `style.css` together and fails above 20 KB. At the time of writing the total is about 18 KB gzipped, which is the size GitHub Pages transfers. The core behaviour is covered by the `tests/flock-*.test.js` files, run by the existing Node test runner with fixed seeds and no browser.
+The feature's transfer weight is enforced by `tests/flock.test.js`, which gzips the built `flock-core.js`, `flock.js` and `style.css` together and fails above 20 KB. At the time of writing the total is about 16 KB gzipped, which is the size GitHub Pages transfers. The core behaviour is covered by the `tests/flock-*.test.js` files, run by the existing Node test runner with fixed seeds and no browser.
 
 ## Draft entries
 

@@ -101,10 +101,10 @@ describe("Flock pause - page wiring", () => {
     );
     const warmUp = script.indexOf(".warmUp(");
     const reveal = script.indexOf("syncPauseButton();", warmUp);
-    assert.ok(warmUp !== -1, "The page should warm the band");
+    assert.ok(warmUp !== -1, "The page should warm the flock");
     assert.ok(
       reveal !== -1,
-      "The control should be revealed only after the band is ready"
+      "The control should be revealed only after the flock is ready"
     );
     assert.ok(
       script.indexOf("FlockCore.create(") < reveal,

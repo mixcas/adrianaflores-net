@@ -26,9 +26,9 @@ _Avoid_: Press kit, press release, media kit
 The decorative simulation on the two homepages: one seeded, three-dimensional group of ink cells drawn behind all text.
 _Avoid_: Particle system, birds, animation
 
-**Murmuration / band**:
-The single long, folding ribbon that the flock forms as it wheels across the viewport.
-_Avoid_: Swarm, cloud, school
+**Murmuration / cloud**:
+The loose, three-dimensional group that the flock forms as it wheels across the viewport.
+_Avoid_: Ribbon, tube, swarm, school
 
 **Density governor**:
 The one-shot check of the opening seconds of movement that thins the flock once and keeps it thinner for the visit when frames run slow.

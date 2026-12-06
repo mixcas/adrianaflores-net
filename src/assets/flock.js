@@ -173,7 +173,7 @@
     pauseButton.setAttribute("aria-pressed", String(paused));
   }
 
-  // The band is formed synchronously before the first paint. Restart the
+  // The cloud is formed synchronously before the first paint. Restart the
   // stylesheet's fade afterwards, so the visitor never sees the cells gather.
   function restartFade() {
     if (typeof layer.getAnimations !== "function") return;
