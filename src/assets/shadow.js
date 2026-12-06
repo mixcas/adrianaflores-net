@@ -18,6 +18,7 @@
     ".sidebar-link-category",
     ".sidebar-lang-switcher a",
     ".theme-toggle",
+    ".flock-pause",
     ".site-title",
     ".page-title",
     ".entry-title",

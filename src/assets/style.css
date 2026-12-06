@@ -775,8 +775,9 @@ samp {
     var(--shadow-blur, 11px) var(--color-glow-shadow);
 }
 
-/* The toggle is an SVG, not text, so text-shadow cannot reach it. */
-.theme-toggle svg {
+/* The icon buttons are SVGs, not text, so text-shadow cannot reach them. */
+.theme-toggle svg,
+.flock-pause svg {
   filter: drop-shadow(
     var(--shadow-x, 0px) var(--shadow-y, 0px) var(--shadow-blur, 11px)
       var(--color-glow-shadow)
@@ -820,14 +821,19 @@ samp {
 /* Quiet pause control beside the theme toggle. Its target, hover and focus
    treatment are shared with the toggle above; it starts hidden in the markup
    and the page script reveals it only when the flock can actually run. */
+.flock-pause {
+  width: calc(var(--space-6) - var(--space-1)); /* 28px — a touch smaller */
+  height: calc(var(--space-6) - var(--space-1));
+}
+
 .flock-pause[hidden] {
   display: none;
 }
 
 .flock-pause svg {
   display: block;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.125rem;
+  height: 1.125rem;
 }
 
 @media (prefers-reduced-motion: reduce) {

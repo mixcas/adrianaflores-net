@@ -67,14 +67,42 @@ describe("Flock pause - styles", () => {
   test("the control is quiet, token-sized and uses the theme focus ring", () => {
     const css = readCss();
     const button = declarationsFor(css, ".flock-pause");
-    assert.match(button, /width:\s*var\(--space-6\)/, "Control should share the toggle's target");
-    assert.match(button, /height:\s*var\(--space-6\)/, "Control should share the toggle's target");
+    assert.match(
+      button,
+      /width:\s*calc\(var\(--space-6\) - var\(--space-1\)\)/,
+      "Control should be a touch smaller than the theme toggle"
+    );
+    assert.match(
+      button,
+      /height:\s*calc\(var\(--space-6\) - var\(--space-1\)\)/,
+      "Control should be a touch smaller than the theme toggle"
+    );
     assert.match(button, /border-radius:\s*50%/, "Control should be round like the toggle");
     assert.match(button, /color:\s*var\(--color-ink-soft\)/, "Control should use the palette");
+
+    const icon = declarationsFor(css, ".flock-pause svg");
+    assert.match(
+      icon,
+      /width:\s*1\.125rem/,
+      "The pause glyph should be slightly smaller than the theme glyph"
+    );
+    assert.match(
+      icon,
+      /filter:\s*drop-shadow\(/,
+      "The pause glyph should take the same glow as the theme glyph"
+    );
 
     const focus = declarationsFor(css, ".flock-pause:focus-visible");
     assert.match(focus, /outline:\s*2px solid currentColor/, "Focus should mirror the toggle");
     assert.match(focus, /outline-offset:\s*2px/, "Focus should mirror the toggle");
+  });
+
+  test("the pause control tracks the cursor glow like the theme toggle", () => {
+    assert.match(
+      readAsset("shadow.js"),
+      /["']\.flock-pause["']/,
+      "shadow.js should update the pause control's glow offsets"
+    );
   });
 
   test("the hidden attribute removes the control before the script reveals it", () => {
