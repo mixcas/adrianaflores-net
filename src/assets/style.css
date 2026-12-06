@@ -684,7 +684,7 @@ samp {
     transform: translateX(-100%);
     transition: transform 0.3s ease;
     background: var(--color-surface);
-    padding-bottom: var(--space-9);
+    padding-bottom: calc(var(--space-9) + var(--space-4));
   }
 
   /* The drawer is opened on demand, so the menu starts at the top. */
