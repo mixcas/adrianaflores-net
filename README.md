@@ -79,7 +79,7 @@ Both homepages (`/` and `/en/`) carry a live murmuration of tiny ink-coloured ce
 
 Every tuning value lives in `FlockCore.defaults` at the top of `src/assets/flock-core.js`. The controls worth trying first:
 
-- **Cloud shape:** `cloudRadius`, `cloudDepth`, `cloudSpring`, `cloudSwirl`, `anchorWanderX`, `anchorWanderY`, `migrationWeight`. A larger radius, a softer spring or more anchor wander gives the flock more room; `cloudSwirl` makes it wheel.
+- **Cloud shape:** `cloudRadius`, `cloudDepth`, `cloudSpring`, `cloudSwirl`, `anchorWanderX`, `anchorWanderY`, `migrationWeight`, `mobileCloudScale`. A larger radius, a softer spring or more anchor wander gives the flock more room; `cloudSwirl` makes it wheel. `mobileCloudScale` (currently `2`) enlarges the cloud on small screens.
 - **Turbulence:** `turbulence` (force), `turbulenceScale` (spatial frequency; lower makes broader swirls) and `turbulenceSpeed` (temporal frequency). Raise `turbulence` for a wilder flock.
 - **Flocking:** `perception`, `separation`, `separationWeight`, `alignmentWeight`, `cohesionWeight`, `maxNeighbours`. Lower cohesion and alignment let local motion dominate.
 - **Speed and depth:** `cruiseSpeed`, `maxSpeed`, `maxForce`, `migrationWeight`, `depthDrift`, `depth`, `camera`.

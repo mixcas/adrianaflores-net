@@ -44,6 +44,9 @@
     // leave the cloud, so they stay free to churn inside it.
     cloudRadius: 0.43,
     cloudDepth: 0.23,
+    // Small screens get proportionally more room, so the cloud reads at the
+    // same visual scale on a narrow viewport.
+    mobileCloudScale: 2,
     cloudSpring: 1.95,
     cloudSwirl: 0.13,
     anchorWanderX: 0.33,
@@ -122,6 +125,7 @@
     let width = Math.max(1, options.width || 1);
     let height = Math.max(1, options.height || 1);
     const depth = DEFAULTS.depth;
+    const cloudScale = options.smallScreen ? DEFAULTS.mobileCloudScale : 1;
     const perception2 = DEFAULTS.perception * DEFAULTS.perception;
     const farthestPerspective = DEFAULTS.camera / (DEFAULTS.camera + depth);
 
@@ -235,11 +239,11 @@
       let around = random() * Math.PI * 2;
       let radius = Math.cbrt(random());
       let horizontal = Math.sqrt(Math.max(0, 1 - vertical * vertical));
-      let spread = Math.min(width, height) * 0.32;
+      let spread = Math.min(width, height) * 0.32 * cloudScale;
 
       x[index] = anchorX + Math.cos(around) * horizontal * radius * spread;
       y[index] = anchorY + Math.sin(around) * horizontal * radius * spread;
-      z[index] = depth * 0.5 + vertical * radius * depth * 0.34;
+      z[index] = depth * 0.5 + vertical * radius * depth * 0.34 * cloudScale;
 
       phase[index] = random() * Math.PI * 2;
 
@@ -557,8 +561,8 @@
       frame.marginX = width * DEFAULTS.boundaryMargin;
       frame.marginY = height * DEFAULTS.boundaryMargin;
       frame.cloudRadius =
-        Math.min(width, height) * DEFAULTS.cloudRadius;
-      frame.cloudDepth = depth * DEFAULTS.cloudDepth;
+        Math.min(width, height) * DEFAULTS.cloudRadius * cloudScale;
+      frame.cloudDepth = depth * DEFAULTS.cloudDepth * cloudScale;
       frame.depthMid = depth * 0.5;
       frame.centreX = width * 0.5;
       frame.centreY = height * 0.5;
@@ -632,7 +636,7 @@
 
     function eachPosition(callback) {
       const span = 1 - farthestPerspective;
-      const radius = Math.min(width, height) * DEFAULTS.cloudRadius;
+      const radius = Math.min(width, height) * DEFAULTS.cloudRadius * cloudScale;
       const centreX = frame.centroidX || width * 0.5;
       const centreY = frame.centroidY || height * 0.5;
 

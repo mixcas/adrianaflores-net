@@ -104,6 +104,20 @@ describe("Flock core - one flock", () => {
     );
   });
 
+  test("a small screen gets a cloud twice the size", () => {
+    const options = { seed: 20260516, width: 420, height: 840, count: 800 };
+    const desktop = FlockCore.create({ ...options, smallScreen: false });
+    const mobile = FlockCore.create({ ...options, smallScreen: true });
+
+    const desktopBox = bounds(positions(desktop));
+    const mobileBox = bounds(positions(mobile));
+    const ratio = mobileBox.width / desktopBox.width;
+    assert.ok(
+      ratio > 1.8 && ratio < 2.2,
+      `Mobile cold-start spread should be about twice as wide, got ${ratio.toFixed(2)}x`
+    );
+  });
+
   test("the flock keeps moving after warm-up rather than freezing", () => {
     const simulation = FlockCore.create({
       seed: 77,

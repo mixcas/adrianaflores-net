@@ -198,6 +198,7 @@
       width: width,
       height: height,
       count: smallScreen ? settings.countSmall : settings.countDesktop,
+      smallScreen: smallScreen,
     });
     simulation.warmUp(settings.warmUpSeconds);
 
