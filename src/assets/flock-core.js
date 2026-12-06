@@ -78,6 +78,15 @@
     maxWarmUpSteps: 90,
   };
 
+  // Colour is not tuning: these are the two --color-ink token values from the
+  // stylesheet. The page reads the live token first and uses this mapping only
+  // as its normal fallback, so the stylesheet stays the runtime source of truth.
+  var INK_BY_THEME = { light: "#111", dark: "#e8e6e1" };
+
+  function inkForTheme(theme) {
+    return theme === "dark" ? INK_BY_THEME.dark : INK_BY_THEME.light;
+  }
+
   // Mulberry32: a tiny seeded generator, deterministic across runs.
   function createRandom(seed) {
     var state = seed >>> 0;
@@ -133,6 +142,7 @@
     var keepOutCount = 0;
 
     var time = 0;
+    var paused = false;
     var anchorX = width * 0.5;
     var anchorY = height * 0.5;
     var headingX = 1;
@@ -650,9 +660,19 @@
     }
 
     function step(dt) {
+      // A paused flock holds its frame: subsequent steps advance nothing.
+      if (paused) return;
       // Guard against tab-return jumps and malformed clocks.
       var seconds = dt > 0 && dt < 0.1 ? dt : dt >= 0.1 ? 0.1 : 0;
       if (seconds > 0) advance(seconds, true);
+    }
+
+    function pause() {
+      paused = true;
+    }
+
+    function resume() {
+      paused = false;
     }
 
     function warmUp(seconds) {
@@ -709,11 +729,13 @@
       count: count,
       step: step,
       warmUp: warmUp,
+      pause: pause,
+      resume: resume,
       resize: resize,
       setKeepOut: setKeepOut,
       eachPosition: eachPosition,
     };
   }
 
-  return { create: create, defaults: DEFAULTS };
+  return { create: create, defaults: DEFAULTS, inkForTheme: inkForTheme };
 });

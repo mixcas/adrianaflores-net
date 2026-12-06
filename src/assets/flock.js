@@ -34,15 +34,39 @@
   var sprite = null;
   var simulation = null;
   var lastFrame = 0;
+  var paused = false;
+  var pauseButton = document.querySelector(".flock-pause");
 
-  // Read the active theme's ink token. Theme changes are picked up in a later
-  // ticket; this ticket only needs the colour it mounted with.
+  // The pause choice follows the theme preference: the same try/catch around
+  // local storage, under its own key, so a saved pause survives a visit.
+  function storedPause() {
+    try {
+      return localStorage.getItem("flock-paused") === "true";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function storePause(value) {
+    try {
+      localStorage.setItem("flock-paused", value ? "true" : "false");
+    } catch (e) {}
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute("data-theme") === "dark"
+      ? "dark"
+      : "light";
+  }
+
+  // Read the active theme's live ink token. The core's pure mapping is only
+  // the fallback, so the stylesheet's tokens remain the runtime source of truth.
   function inkColour() {
     var value = window
       .getComputedStyle(document.documentElement)
       .getPropertyValue("--color-ink")
       .trim();
-    return value || "#111";
+    return value || window.FlockCore.inkForTheme(currentTheme());
   }
 
   function withAlpha(colour, alpha) {
@@ -151,11 +175,22 @@
   }
 
   function tick(now) {
+    // Keep the clock current while paused too, so resuming continues from the
+    // held frame without a jump.
     var elapsed = lastFrame ? (now - lastFrame) / 1000 : 0;
     lastFrame = now;
-    simulation.step(elapsed);
-    draw();
+    if (!paused) {
+      simulation.step(elapsed);
+      draw();
+    }
     window.requestAnimationFrame(tick);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    if (paused) simulation.pause();
+    else simulation.resume();
+    if (pauseButton) pauseButton.setAttribute("aria-pressed", String(paused));
   }
 
   // The band is formed synchronously before the first paint. Restart the
@@ -197,7 +232,38 @@
     desktopLayout.addListener(measureKeepOut);
   }
 
+  // Draw the held frame before revealing anything, so a remembered pause
+  // opens on a formed flock rather than an empty layer.
+  paused = storedPause();
+  if (paused) simulation.pause();
+  draw();
+
   restartFade();
+
+  // The control is revealed only once the animation can actually run.
+  if (pauseButton) {
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    pauseButton.addEventListener("click", function () {
+      setPaused(!paused);
+      storePause(paused);
+    });
+    pauseButton.hidden = false;
+  }
+
   window.addEventListener("resize", measure);
+
+  // The theme toggle changes data-theme but emits no event. The sprite bakes
+  // the ink colour, so rebuild it and repaint the held frame at once; no cell
+  // is left in the old colour against the new ground.
+  if (typeof window.MutationObserver === "function") {
+    new window.MutationObserver(function () {
+      sprite = buildSprite();
+      draw();
+    }).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+  }
+
   window.requestAnimationFrame(tick);
 })();

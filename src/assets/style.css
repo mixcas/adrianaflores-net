@@ -788,3 +788,46 @@ samp {
     display: none;
   }
 }
+
+/* Quiet pause control beside the theme toggle. Same 32px target, round shape
+   and focus ring as the toggle; it starts hidden in the markup and the page
+   script reveals it only when the flock can actually run. */
+.flock-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.flock-pause[hidden] {
+  display: none;
+}
+
+.flock-pause svg {
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.flock-pause:hover {
+  color: var(--color-ink-strong);
+}
+
+.flock-pause:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flock-pause {
+    display: none;
+  }
+}
