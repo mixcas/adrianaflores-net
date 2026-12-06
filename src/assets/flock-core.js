@@ -64,6 +64,14 @@
     sizeMin: 0.5,
     alphaMin: 0.14,
 
+    // Keep-out zones. The page measures rectangles around the name and the
+    // visible desktop navigation in CSS pixels. Cells are eased away across
+    // the margin and then held strictly outside the rectangle by an epsilon,
+    // so no projected cell can come to rest on the letterforms.
+    keepOutMargin: 26,
+    keepOutSpring: 7,
+    keepOutEpsilon: 0.5,
+
     // The band is formed before the first paint, then the CSS fade starts.
     warmUpSeconds: 3,
     warmUpStep: 1 / 30,
@@ -111,6 +119,7 @@
     var perception2 = DEFAULTS.perception * DEFAULTS.perception;
     var separation2 = DEFAULTS.separation * DEFAULTS.separation;
     var maxSpeed2 = DEFAULTS.maxSpeed * DEFAULTS.maxSpeed;
+    var farthestPerspective = DEFAULTS.camera / (DEFAULTS.camera + depth);
 
     // State. Flat typed arrays: no per-cell objects, no allocation per frame.
     var x = new Float64Array(count);
@@ -135,6 +144,10 @@
     var cellStarts = null;
     var gridCols = 0;
     var gridRows = 0;
+
+    // Keep-out rectangles in projected viewport pixels, normalised to edges.
+    var keepOuts = [];
+    var keepOutCount = 0;
 
     var time = 0;
     var paused = false;
@@ -272,6 +285,102 @@
       }
     }
 
+    // Project a cell's depth into the same perspective eachPosition reports.
+    function perspectiveFor(index) {
+      var perspective = DEFAULTS.camera / (DEFAULTS.camera + z[index]);
+      if (perspective > 1) return 1;
+      if (perspective < farthestPerspective) return farthestPerspective;
+      return perspective;
+    }
+
+    // Hard guarantee for keep-out zones: if a projected cell falls inside a
+    // rectangle, place it just outside the nearest edge that still lies within
+    // the viewport. Overlapping rectangles get a bounded number of passes.
+    function escapeKeepOuts(index) {
+      if (keepOutCount === 0) return;
+
+      var centreX = width * 0.5;
+      var centreY = height * 0.5;
+      var epsilon = DEFAULTS.keepOutEpsilon;
+      var perspective = perspectiveFor(index);
+
+      for (var pass = 0; pass <= keepOutCount; pass++) {
+        var projectedX = centreX + (x[index] - centreX) * perspective;
+        var projectedY = centreY + (y[index] - centreY) * perspective;
+        var moved = false;
+
+        for (var zone = 0; zone < keepOutCount; zone++) {
+          var rect = keepOuts[zone];
+          if (
+            projectedX <= rect.x1 ||
+            projectedX >= rect.x2 ||
+            projectedY <= rect.y1 ||
+            projectedY >= rect.y2
+          ) {
+            continue;
+          }
+
+          var toLeft = projectedX - rect.x1;
+          var toRight = rect.x2 - projectedX;
+          var toTop = projectedY - rect.y1;
+          var toBottom = rect.y2 - projectedY;
+          var bestDistance = Infinity;
+          var targetX = projectedX;
+          var targetY = projectedY;
+
+          // Prefer an edge whose exit stays inside the viewport, so the
+          // boundary guarantee is not traded away for the keep-out one.
+          var candidate = rect.x1 - epsilon;
+          if (candidate >= 0 && toLeft < bestDistance) {
+            bestDistance = toLeft;
+            targetX = candidate;
+            targetY = projectedY;
+          }
+          candidate = rect.x2 + epsilon;
+          if (candidate <= width && toRight < bestDistance) {
+            bestDistance = toRight;
+            targetX = candidate;
+            targetY = projectedY;
+          }
+          candidate = rect.y1 - epsilon;
+          if (candidate >= 0 && toTop < bestDistance) {
+            bestDistance = toTop;
+            targetX = projectedX;
+            targetY = candidate;
+          }
+          candidate = rect.y2 + epsilon;
+          if (candidate <= height && toBottom < bestDistance) {
+            bestDistance = toBottom;
+            targetX = projectedX;
+            targetY = candidate;
+          }
+
+          if (bestDistance === Infinity) {
+            // The rectangle spans the viewport on every side; take the
+            // nearest edge anyway rather than leaving the cell inside.
+            if (toLeft <= toRight && toLeft <= toTop && toLeft <= toBottom) {
+              targetX = rect.x1 - epsilon;
+            } else if (toRight <= toTop && toRight <= toBottom) {
+              targetX = rect.x2 + epsilon;
+            } else if (toTop <= toBottom) {
+              targetY = rect.y1 - epsilon;
+            } else {
+              targetY = rect.y2 + epsilon;
+            }
+          }
+
+          projectedX = targetX;
+          projectedY = targetY;
+          moved = true;
+        }
+
+        if (!moved) return;
+
+        x[index] = centreX + (projectedX - centreX) / perspective;
+        y[index] = centreY + (projectedY - centreY) / perspective;
+      }
+    }
+
     // Turn a cell back before it leaves the visible world. The soft boundary
     // force in the step does the steering; this hard clamp is the guarantee.
     function contain(index) {
@@ -298,6 +407,41 @@
         z[index] = depth;
         if (vz[index] > 0) vz[index] = -vz[index] * 0.6;
       }
+
+      escapeKeepOuts(index);
+    }
+
+    // Replace the zones with rectangles measured from the live page. Callers
+    // may pass { x, y, width, height } or { left, top, width, height } in CSS
+    // pixels. Cells are moved out of the new zones immediately.
+    function setKeepOut(rects) {
+      keepOuts = [];
+      if (rects) {
+        for (var i = 0; i < rects.length; i++) {
+          var source = rects[i];
+          if (!source) continue;
+          var left = source.x != null ? source.x : source.left;
+          var top = source.y != null ? source.y : source.top;
+          var rectWidth = source.width;
+          var rectHeight = source.height;
+          if (
+            left == null ||
+            top == null ||
+            !(rectWidth > 0) ||
+            !(rectHeight > 0)
+          ) {
+            continue;
+          }
+          keepOuts.push({
+            x1: left,
+            y1: top,
+            x2: left + rectWidth,
+            y2: top + rectHeight,
+          });
+        }
+      }
+      keepOutCount = keepOuts.length;
+      for (var index = 0; index < count; index++) contain(index);
     }
 
     function updateGuidance(seconds) {
@@ -340,6 +484,11 @@
       var depthMid = depth * 0.5;
       var depthSpread = depth * DEFAULTS.depthSpread * 0.5;
       var depthWave = depth * 0.04;
+      var centreX = width * 0.5;
+      var centreY = height * 0.5;
+      var keepOutMargin = DEFAULTS.keepOutMargin;
+      var keepOutMargin2 = keepOutMargin * keepOutMargin;
+      var keepOutSpring = DEFAULTS.keepOutSpring;
 
       for (var i = 0; i < count; i++) {
         var fx = 0;
@@ -475,6 +624,70 @@
           Math.sin(time * 0.3 + phase[i]) * depthWave;
         fz += (targetZ - z[i]) * DEFAULTS.depthPull;
 
+        // --- Keep-out zones -----------------------------------------------
+        // Ease cells away from the measured rectangles in projected space,
+        // converting the screen-space push back into world units. The hard
+        // clamp in contain() is what guarantees the rectangle stays clear.
+        if (keepOutCount > 0) {
+          var perspective = perspectiveFor(i);
+          var projectedX = centreX + (x[i] - centreX) * perspective;
+          var projectedY = centreY + (y[i] - centreY) * perspective;
+
+          for (var zone = 0; zone < keepOutCount; zone++) {
+            var rect = keepOuts[zone];
+            var closestX =
+              projectedX < rect.x1
+                ? rect.x1
+                : projectedX > rect.x2
+                  ? rect.x2
+                  : projectedX;
+            var closestY =
+              projectedY < rect.y1
+                ? rect.y1
+                : projectedY > rect.y2
+                  ? rect.y2
+                  : projectedY;
+            var offsetX = projectedX - closestX;
+            var offsetY = projectedY - closestY;
+            var distance2 = offsetX * offsetX + offsetY * offsetY;
+
+            if (distance2 === 0) {
+              // Inside: push toward the nearest edge.
+              var toLeft = projectedX - rect.x1;
+              var toRight = rect.x2 - projectedX;
+              var toTop = projectedY - rect.y1;
+              var toBottom = rect.y2 - projectedY;
+              var pushX = -1;
+              var pushY = 0;
+              var inside = toLeft;
+              if (toRight < inside) {
+                inside = toRight;
+                pushX = 1;
+                pushY = 0;
+              }
+              if (toTop < inside) {
+                inside = toTop;
+                pushX = 0;
+                pushY = -1;
+              }
+              if (toBottom < inside) {
+                inside = toBottom;
+                pushX = 0;
+                pushY = 1;
+              }
+              var insideStrength =
+                keepOutSpring * (keepOutMargin + inside);
+              fx += (pushX * insideStrength) / perspective;
+              fy += (pushY * insideStrength) / perspective;
+            } else if (distance2 < keepOutMargin2) {
+              var distance = Math.sqrt(distance2);
+              var falloff = keepOutSpring * (keepOutMargin - distance);
+              fx += ((offsetX / distance) * falloff) / perspective;
+              fy += ((offsetY / distance) * falloff) / perspective;
+            }
+          }
+        }
+
         // --- Soft containment ---------------------------------------------
         if (x[i] < marginX) fx += (marginX - x[i]) * DEFAULTS.boundarySpring;
         else if (x[i] > width - marginX)
@@ -561,15 +774,13 @@
     function eachPosition(callback) {
       var centreX = width * 0.5;
       var centreY = height * 0.5;
-      var farthest = DEFAULTS.camera / (DEFAULTS.camera + depth);
-      var span = 1 - farthest;
+      var span = 1 - farthestPerspective;
 
       for (var i = 0; i < count; i++) {
-        var perspective = DEFAULTS.camera / (DEFAULTS.camera + z[i]);
-        if (perspective > 1) perspective = 1;
-        else if (perspective < farthest) perspective = farthest;
+        var perspective = perspectiveFor(i);
 
-        var nearness = span > 0.0001 ? (perspective - farthest) / span : 1;
+        var nearness =
+          span > 0.0001 ? (perspective - farthestPerspective) / span : 1;
         var scale = DEFAULTS.sizeMin + (1 - DEFAULTS.sizeMin) * nearness;
         var alpha = DEFAULTS.alphaMin + (1 - DEFAULTS.alphaMin) * nearness;
 
@@ -596,6 +807,7 @@
       resume: resume,
       setHidden: setHidden,
       resize: resize,
+      setKeepOut: setKeepOut,
       eachPosition: eachPosition,
     };
   }
