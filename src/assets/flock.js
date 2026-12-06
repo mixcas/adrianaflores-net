@@ -15,6 +15,13 @@
   var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   if (reducedMotion.matches) return;
 
+  // The sidebar is off-canvas on mobile, so only the name is a keep-out zone
+  // there. On desktop the top-bar link and the sidebar's labels and links are
+  // measured from the live layout.
+  var desktopLayout = window.matchMedia("(min-width: 769px)");
+  var NAV_SELECTOR =
+    ".top-link, .sidebar-label, .sidebar-link, .sidebar-link-category, .sidebar-lang-switcher a";
+
   var context = canvas.getContext("2d");
   if (!context) return;
 
@@ -108,6 +115,48 @@
     canvas.height = Math.max(1, Math.round(height * dpr));
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (simulation) simulation.resize(width, height);
+    measureKeepOut();
+  }
+
+  // A keep-out rectangle in CSS pixels, or null when the element has no box
+  // or sits entirely outside the viewport (such as a scrolled-away sidebar
+  // entry or a desktop-hidden mobile item).
+  function visibleRect(element) {
+    var rect = element.getBoundingClientRect();
+    if (!(rect.width > 0) || !(rect.height > 0)) return null;
+    var viewportWidth = window.innerWidth || width;
+    var viewportHeight = window.innerHeight || height;
+    if (rect.bottom <= 0 || rect.right <= 0) return null;
+    if (rect.top >= viewportHeight || rect.left >= viewportWidth) return null;
+    return {
+      x: rect.left,
+      y: rect.top,
+      width: rect.width,
+      height: rect.height,
+    };
+  }
+
+  // The name is always measured. The navigation is measured only on the
+  // desktop layout, and only for anchors that are actually visible.
+  function measureKeepOut() {
+    if (!simulation) return;
+    var rects = [];
+
+    var title = document.querySelector(".site-title");
+    if (title) {
+      var titleRect = visibleRect(title);
+      if (titleRect) rects.push(titleRect);
+    }
+
+    if (desktopLayout.matches) {
+      var links = document.querySelectorAll(NAV_SELECTOR);
+      for (var index = 0; index < links.length; index++) {
+        var linkRect = visibleRect(links[index]);
+        if (linkRect) rects.push(linkRect);
+      }
+    }
+
+    simulation.setKeepOut(rects);
   }
 
   // Defined once so the frame loop passes the same function every frame and
@@ -164,7 +213,24 @@
     height: height,
     count: smallScreen ? settings.countSmall : settings.countDesktop,
   });
+  measureKeepOut();
   simulation.warmUp(settings.warmUpSeconds);
+
+  // The zones depend on where the text actually lands, so re-measure after
+  // the webfonts settle and whenever the viewport or layout breakpoint moves.
+  if (document.fonts) {
+    if (document.fonts.ready && typeof document.fonts.ready.then === "function") {
+      document.fonts.ready.then(measureKeepOut);
+    }
+    if (typeof document.fonts.addEventListener === "function") {
+      document.fonts.addEventListener("loadingdone", measureKeepOut);
+    }
+  }
+  if (typeof desktopLayout.addEventListener === "function") {
+    desktopLayout.addEventListener("change", measureKeepOut);
+  } else if (typeof desktopLayout.addListener === "function") {
+    desktopLayout.addListener(measureKeepOut);
+  }
 
   // Draw the held frame before revealing anything, so a remembered pause
   // opens on a formed flock rather than an empty layer.
