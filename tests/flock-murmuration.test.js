@@ -88,6 +88,22 @@ describe("Flock core - one flock", () => {
     assert.strictEqual(cells.length, simulation.count);
   });
 
+  test("a cold start fills a round volume rather than a rectangle", () => {
+    const simulation = FlockCore.create({
+      seed: 20260516,
+      width: 1200,
+      height: 800,
+      count: 1000,
+    });
+
+    const box = bounds(positions(simulation));
+    const ratio = box.width / box.height;
+    assert.ok(
+      ratio > 0.8 && ratio < 1.25,
+      `Cold-start spread should be round, got a ${ratio.toFixed(2)} aspect ratio`
+    );
+  });
+
   test("the flock keeps moving after warm-up rather than freezing", () => {
     const simulation = FlockCore.create({
       seed: 77,

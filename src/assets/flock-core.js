@@ -228,12 +228,18 @@
     }
 
     function place(index) {
-      // A cold start: cells scattered across the middle of the page and
-      // through the depth. The warm-up gathers them into the cloud before the
-      // first paint.
-      x[index] = width * (0.25 + 0.5 * random());
-      y[index] = height * (0.25 + 0.5 * random());
-      z[index] = depth * (0.16 + 0.68 * random());
+      // A cold start inside an ellipsoid, not a box: a uniform point in a
+      // sphere, scaled into the cloud's volume around the current anchor.
+      // The warm-up gathers any stragglers before the first paint.
+      let vertical = random() * 2 - 1;
+      let around = random() * Math.PI * 2;
+      let radius = Math.cbrt(random());
+      let horizontal = Math.sqrt(Math.max(0, 1 - vertical * vertical));
+      let spread = Math.min(width, height) * 0.32;
+
+      x[index] = anchorX + Math.cos(around) * horizontal * radius * spread;
+      y[index] = anchorY + Math.sin(around) * horizontal * radius * spread;
+      z[index] = depth * 0.5 + vertical * radius * depth * 0.34;
 
       phase[index] = random() * Math.PI * 2;
 
@@ -652,6 +658,7 @@
     }
 
     allocateGrid();
+    updateGuidance(0);
     for (let index = 0; index < count; index++) place(index);
 
     return {
