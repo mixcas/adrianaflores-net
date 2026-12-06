@@ -10,13 +10,13 @@
   var canvas = layer.querySelector(".flock-canvas");
   if (!canvas || !window.FlockCore) return;
 
-  // No animation at all for reduced-motion visitors. The stylesheet also hides
-  // the layer, so the guarantee holds before any script runs.
-  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  if (reducedMotion.matches) return;
-
   var context = canvas.getContext("2d");
   if (!context) return;
+
+  // No animation at all for reduced-motion visitors. The stylesheet also hides
+  // the layer, so the guarantee holds before any script runs. The preference
+  // is watched live in both directions.
+  var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   var settings = window.FlockCore.defaults;
   var SPRITE_SIZE = 32; // offscreen soft-edged disc
@@ -27,7 +27,9 @@
   var sprite = null;
   var simulation = null;
   var lastFrame = 0;
+  var frameRequest = 0;
   var paused = false;
+  var hidden = document.hidden;
   var pauseButton = document.querySelector(".flock-pause");
 
   // The pause choice follows the theme preference: the same try/catch around
@@ -126,21 +128,38 @@
   }
 
   function tick(now) {
+    if (!simulation) {
+      frameRequest = 0;
+      return;
+    }
     // Keep the clock current while paused too, so resuming continues from the
     // held frame without a jump.
     var elapsed = lastFrame ? (now - lastFrame) / 1000 : 0;
     lastFrame = now;
-    if (!paused) {
+    if (!paused && !hidden) {
       simulation.step(elapsed);
       draw();
     }
-    window.requestAnimationFrame(tick);
+    frameRequest = window.requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (!simulation || hidden) return;
+    if (!frameRequest) frameRequest = window.requestAnimationFrame(tick);
+  }
+
+  function stopLoop() {
+    if (!frameRequest) return;
+    window.cancelAnimationFrame(frameRequest);
+    frameRequest = 0;
   }
 
   function setPaused(value) {
     paused = value;
-    if (paused) simulation.pause();
-    else simulation.resume();
+    if (simulation) {
+      if (paused) simulation.pause();
+      else simulation.resume();
+    }
     if (pauseButton) pauseButton.setAttribute("aria-pressed", String(paused));
   }
 
@@ -154,43 +173,100 @@
     }
   }
 
-  measure();
-  sprite = buildSprite();
+  // Build the animation from nothing. Used on load and whenever reduced motion
+  // is turned back off while the page is open.
+  function start() {
+    if (simulation || reducedMotion.matches) return;
 
-  var smallScreen = window.matchMedia("(max-width: 768px)").matches;
-  simulation = window.FlockCore.create({
-    seed: Date.now(),
-    width: width,
-    height: height,
-    count: smallScreen ? settings.countSmall : settings.countDesktop,
-  });
-  simulation.warmUp(settings.warmUpSeconds);
+    measure();
+    sprite = buildSprite();
 
-  // Draw the held frame before revealing anything, so a remembered pause
-  // opens on a formed flock rather than an empty layer.
-  paused = storedPause();
-  if (paused) simulation.pause();
-  draw();
+    var smallScreen = window.matchMedia("(max-width: 768px)").matches;
+    simulation = window.FlockCore.create({
+      seed: Date.now(),
+      width: width,
+      height: height,
+      count: smallScreen ? settings.countSmall : settings.countDesktop,
+    });
+    simulation.warmUp(settings.warmUpSeconds);
 
-  restartFade();
+    hidden = document.hidden;
+    simulation.setHidden(hidden);
 
-  // The control is revealed only once the animation can actually run.
+    // Draw the held frame before revealing anything, so a remembered pause
+    // opens on a formed flock rather than an empty layer.
+    paused = storedPause();
+    if (paused) simulation.pause();
+    draw();
+
+    restartFade();
+
+    // The control is revealed only once the animation can actually run. Its
+    // saved choice is honoured again after a rebuild.
+    if (pauseButton) {
+      pauseButton.setAttribute("aria-pressed", String(paused));
+      pauseButton.hidden = false;
+    }
+
+    lastFrame = 0;
+    if (!hidden) frameRequest = window.requestAnimationFrame(tick);
+  }
+
+  // Remove the animation and its control, leaving today's still homepage.
+  function stop() {
+    stopLoop();
+    if (simulation) {
+      simulation.pause();
+      simulation = null;
+    }
+    context.clearRect(0, 0, width, height);
+    context.globalAlpha = 1;
+    sprite = null;
+    lastFrame = 0;
+    if (pauseButton) pauseButton.hidden = true;
+  }
+
+  function onVisibilityChange() {
+    hidden = document.hidden;
+    if (!simulation) return;
+    simulation.setHidden(hidden);
+    if (hidden) {
+      stopLoop();
+    } else {
+      // Reset the clock so the hidden interval never becomes one huge step.
+      lastFrame = 0;
+      startLoop();
+    }
+  }
+
+  function onReducedMotionChange() {
+    if (reducedMotion.matches) {
+      stop();
+    } else {
+      start();
+    }
+  }
+
   if (pauseButton) {
-    pauseButton.setAttribute("aria-pressed", String(paused));
     pauseButton.addEventListener("click", function () {
+      if (!simulation) return;
       setPaused(!paused);
       storePause(paused);
     });
-    pauseButton.hidden = false;
   }
 
-  window.addEventListener("resize", measure);
+  window.addEventListener("resize", function () {
+    if (!simulation) return;
+    measure();
+    draw();
+  });
 
   // The theme toggle changes data-theme but emits no event. The sprite bakes
   // the ink colour, so rebuild it and repaint the held frame at once; no cell
   // is left in the old colour against the new ground.
   if (typeof window.MutationObserver === "function") {
     new window.MutationObserver(function () {
+      if (!simulation) return;
       sprite = buildSprite();
       draw();
     }).observe(document.documentElement, {
@@ -199,5 +275,8 @@
     });
   }
 
-  window.requestAnimationFrame(tick);
+  document.addEventListener("visibilitychange", onVisibilityChange);
+  reducedMotion.addEventListener("change", onReducedMotionChange);
+
+  if (!reducedMotion.matches) start();
 })();
