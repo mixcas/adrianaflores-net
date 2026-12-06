@@ -31,6 +31,13 @@
      repeated header and navigation. #}
   <a href="#main-content" class="skip-link">{% if lang == 'en' %}Skip to main content{% else %}Saltar al contenido principal{% endif %}</a>
 
+  {# The homepage flock is a fixed decorative surface behind every other
+     element. It mounts on the two home URLs only, so interior pages stay
+     exactly as they were. #}
+  {% if page.url == '/' or page.url == '/en/' %}
+  <div class="flock-layer" aria-hidden="true"><canvas class="flock-canvas"></canvas></div>
+  {% endif %}
+
   {# Top bar: wordmark | About/Sobre mí. The wordmark is omitted on the homepage,
      where the site title already appears in the content area. #}
   <header class="top-bar">
@@ -100,6 +107,11 @@
   <div class="sidebar-overlay" id="sidebar-overlay" aria-hidden="true"></div>
 
   <script src="/assets/shadow.js" defer></script>
+
+  {% if page.url == '/' or page.url == '/en/' %}
+  <script src="/assets/flock-core.js" defer></script>
+  <script src="/assets/flock.js" defer></script>
+  {% endif %}
 
   <script>
     const hamburger = document.querySelector('.hamburger');
