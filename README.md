@@ -86,6 +86,8 @@ Every tuning value lives in `FlockCore.defaults` at the top of `src/assets/flock
 - **Density and look:** `countDesktop`, `countSmall`, `cellSize`, `sizeMin`, `alphaMin`, `edgeFeather`, plus the governor values.
 - **Containment:** `boundaryMargin` and `boundarySpring` control how firmly the flock turns back from the viewport edge.
 
+A **temporary live tuning panel** is mounted bottom-left on the homepages while the feel is being settled. Its sliders and number inputs write straight to `FlockCore.defaults`; values that the simulation caches at creation (density, depth, camera, perception) trigger a rebuild. To remove it, delete `src/assets/flock-panel.js`, its script tag in `content/_includes/base.njk`, and the `.flock-tune*` block at the end of `src/assets/style.css`.
+
 The feature's transfer weight is enforced by `tests/flock.test.js`, which gzips the built `flock-core.js`, `flock.js` and `style.css` together and fails above 20 KB. At the time of writing the total is about 16 KB gzipped, which is the size GitHub Pages transfers. The core behaviour is covered by the `tests/flock-*.test.js` files, run by the existing Node test runner with fixed seeds and no browser.
 
 ## Draft entries

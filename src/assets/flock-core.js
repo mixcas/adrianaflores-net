@@ -123,8 +123,6 @@
     let height = Math.max(1, options.height || 1);
     const depth = DEFAULTS.depth;
     const perception2 = DEFAULTS.perception * DEFAULTS.perception;
-    const separation2 = DEFAULTS.separation * DEFAULTS.separation;
-    const maxSpeed2 = DEFAULTS.maxSpeed * DEFAULTS.maxSpeed;
     const farthestPerspective = DEFAULTS.camera / (DEFAULTS.camera + depth);
 
     // State. Flat typed arrays: no per-cell objects, no allocation per frame.
@@ -171,6 +169,8 @@
       depthMid: 0,
       centreX: 0,
       centreY: 0,
+      separation2: 0,
+      maxSpeed2: 0,
     };
 
     function allocateGrid() {
@@ -389,7 +389,7 @@
           let distance2 = dx * dx + dy * dy + dz * dz;
           if (distance2 > perception2) continue;
 
-          if (distance2 < separation2) {
+          if (distance2 < frame.separation2) {
             let inverse = 1 / (Math.sqrt(distance2) + 0.001);
             sepX -= dx * inverse;
             sepY -= dy * inverse;
@@ -528,7 +528,7 @@
         vx[index] * vx[index] +
         vy[index] * vy[index] +
         vz[index] * vz[index];
-      if (speed2 > maxSpeed2) {
+      if (speed2 > frame.maxSpeed2) {
         let speedScale = DEFAULTS.maxSpeed / Math.sqrt(speed2);
         vx[index] *= speedScale;
         vy[index] *= speedScale;
@@ -552,6 +552,8 @@
       frame.depthMid = depth * 0.5;
       frame.centreX = width * 0.5;
       frame.centreY = height * 0.5;
+      frame.separation2 = DEFAULTS.separation * DEFAULTS.separation;
+      frame.maxSpeed2 = DEFAULTS.maxSpeed * DEFAULTS.maxSpeed;
 
       for (let i = 0; i < count; i++) {
         force.x = 0;

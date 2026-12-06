@@ -42,6 +42,10 @@ describe("Flock - homepage markup", () => {
         `${file} should load the page script`
       );
       assert.ok(
+        html.includes('src="/assets/flock-panel.js"'),
+        `${file} should load the temporary tuning panel`
+      );
+      assert.ok(
         html.indexOf("/assets/flock-core.js") < html.indexOf("/assets/flock.js"),
         "The simulation core should load before the page script"
       );
@@ -56,6 +60,7 @@ describe("Flock - interior pages stay still", () => {
       assert.ok(!html.includes("flock-layer"), `${file} should not mount the flock layer`);
       assert.ok(!html.includes("flock-core.js"), `${file} should not load the simulation core`);
       assert.ok(!html.includes('src="/assets/flock.js"'), `${file} should not load the page script`);
+      assert.ok(!html.includes("flock-panel.js"), `${file} should not load the tuning panel`);
     });
   }
 });
@@ -94,11 +99,19 @@ describe("Flock - layer styles", () => {
     );
     assert.ok(hidden, "Reduced motion should hide the layer before any script runs");
   });
+
+  test("the temporary tuning panel is pinned bottom-left at sidebar width", () => {
+    const declarations = declarationsFor(readCss(), ".flock-tune");
+    assert.match(declarations, /position:\s*fixed/, "Panel should be fixed to the viewport");
+    assert.match(declarations, /left:\s*var\(--space-4\)/, "Panel should sit bottom-left");
+    assert.match(declarations, /bottom:\s*var\(--space-4\)/, "Panel should sit bottom-left");
+    assert.match(declarations, /width:\s*340px/, "Panel should match the sidebar width");
+  });
 });
 
 describe("Flock - scripts", () => {
   test("the simulation core and page script ship in the build", () => {
-    for (const file of ["flock-core.js", "flock.js"]) {
+    for (const file of ["flock-core.js", "flock.js", "flock-panel.js"]) {
       assert.ok(
         fs.existsSync(path.join(siteDir, "assets", file)),
         `${file} should be copied into the build`
@@ -138,6 +151,14 @@ describe("Flock - scripts", () => {
     );
   });
 
+  test("the tuning panel links sliders and number inputs to the defaults", () => {
+    const panel = readAsset("flock-panel.js");
+    assert.match(panel, /FlockCore\.defaults/, "The panel should edit the tuning block");
+    assert.match(panel, /type = "range"/, "Each control should have a slider");
+    assert.match(panel, /type = "number"/, "Each control should have a number input");
+    assert.match(panel, /addEventListener\("input"/, "Inputs should update live");
+  });
+
   test("the flock flows freely without measuring keep-out zones", () => {
     const page = readAsset("flock.js");
     assert.ok(
@@ -158,7 +179,7 @@ describe("Flock - scripts", () => {
 describe("Flock - transfer weight", () => {
   test("the flock scripts and stylesheet gzip to at most 20 KB", () => {
     let total = 0;
-    for (const file of ["flock-core.js", "flock.js", "style.css"]) {
+    for (const file of ["flock-core.js", "flock.js", "flock-panel.js", "style.css"]) {
       total += zlib.gzipSync(
         fs.readFileSync(path.join(siteDir, "assets", file))
       ).length;

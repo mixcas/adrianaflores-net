@@ -20,7 +20,6 @@
 
   const settings = window.FlockCore.defaults;
   const SPRITE_SIZE = 32; // offscreen soft-edged disc
-  const CELL_SIZE = settings.cellSize;
 
   let width = 0;
   let height = 0;
@@ -115,7 +114,7 @@
   // Defined once so the frame loop passes the same function every frame and
   // allocates nothing while drawing.
   function drawCell(x, y, index, scale, alpha) {
-    const size = CELL_SIZE * scale;
+    const size = settings.cellSize * scale;
     if (size < 0.4) return;
     context.globalAlpha = alpha;
     context.drawImage(sprite, x - size / 2, y - size / 2, size, size);
@@ -217,6 +216,23 @@
 
     lastFrame = 0;
     if (!hidden) frameRequest = window.requestAnimationFrame(tick);
+
+    layer.dataset.running = "true";
+    window.dispatchEvent(new CustomEvent("flock:started"));
+  }
+
+  // Rebuild the simulation with the current tuning values. Used by the
+  // temporary tuning panel for the controls that cannot change in place.
+  function restart() {
+    if (reducedMotion.matches) return;
+    stopLoop();
+    if (simulation) {
+      simulation.pause();
+      simulation = null;
+    }
+    sprite = null;
+    lastFrame = 0;
+    start();
   }
 
   // Remove the animation and its control, leaving today's still homepage.
@@ -231,6 +247,8 @@
     sprite = null;
     lastFrame = 0;
     syncPauseButton();
+    delete layer.dataset.running;
+    window.dispatchEvent(new CustomEvent("flock:stopped"));
   }
 
   function onVisibilityChange() {
@@ -295,6 +313,7 @@
 
   document.addEventListener("visibilitychange", onVisibilityChange);
   onMediaChange(reducedMotion, onReducedMotionChange);
+  window.addEventListener("flock:restart", restart);
 
   if (!reducedMotion.matches) start();
 })();

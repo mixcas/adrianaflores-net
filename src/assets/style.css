@@ -835,3 +835,134 @@ samp {
     display: none;
   }
 }
+
+/* Temporary live tuning panel. Same width as the sidebar, pinned bottom-left.
+   Delete this block with src/assets/flock-panel.js once the feel is settled. */
+.flock-tune {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 997;
+  width: 340px;
+  max-width: calc(100vw - 2 * var(--space-4));
+  max-height: 70vh;
+  overflow-y: auto;
+  padding: var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.25;
+}
+
+.flock-tune[hidden],
+.flock-tune-toggle[hidden] {
+  display: none;
+}
+
+.flock-tune-head {
+  position: sticky;
+  top: calc(var(--space-3) * -1);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-ink-muted);
+}
+
+.flock-tune-title {
+  margin-right: auto;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.flock-tune-button,
+.flock-tune-toggle {
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--space-1);
+  background: var(--color-bg);
+  color: var(--color-ink-soft);
+  font: inherit;
+  cursor: pointer;
+}
+
+.flock-tune-button:hover,
+.flock-tune-toggle:hover {
+  color: var(--color-ink-strong);
+}
+
+.flock-tune-button:focus-visible,
+.flock-tune-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.flock-tune-toggle {
+  position: fixed;
+  left: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 997;
+}
+
+.flock-tune-group {
+  margin-top: var(--space-4);
+}
+
+.flock-tune-group-title {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--color-ink-soft);
+}
+
+.flock-tune-note {
+  margin: 0 0 var(--space-2);
+  color: var(--color-ink-muted);
+}
+
+.flock-tune-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-1) var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.flock-tune-label {
+  color: var(--color-ink-soft);
+}
+
+.flock-tune-value {
+  color: var(--color-ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.flock-tune-inputs {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr 5.5rem;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.flock-tune-inputs input {
+  min-width: 0;
+  font: inherit;
+}
+
+.flock-tune-inputs input[type="range"] {
+  accent-color: var(--color-link);
+}
+
+.flock-tune-inputs input[type="number"] {
+  padding: var(--space-1);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  border: 1px solid var(--color-ink-muted);
+  border-radius: var(--space-1);
+}
