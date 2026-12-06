@@ -146,7 +146,9 @@
     let gridCols = 0;
     let gridRows = 0;
 
-    let time = 0;
+    // Start each run at a different point along the wandering anchor path,
+    // so even the first visible cloud forms in a fresh place and orientation.
+    let time = random() * 240;
     let paused = false;
     let hidden = false;
     let governorElapsed = 0;

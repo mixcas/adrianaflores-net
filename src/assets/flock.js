@@ -192,7 +192,9 @@
 
     const smallScreen = window.matchMedia("(max-width: 768px)").matches;
     simulation = window.FlockCore.create({
-      seed: Date.now(),
+      // Mix the clock with a random value so two runs started in the same
+      // millisecond (for example by the reshuffle button) still differ.
+      seed: (Date.now() + Math.floor(Math.random() * 0x100000000)) >>> 0,
       width: width,
       height: height,
       count: smallScreen ? settings.countSmall : settings.countDesktop,
