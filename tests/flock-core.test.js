@@ -1,16 +1,11 @@
 const { test } = require("node:test");
 const assert = require("node:assert");
 const path = require("node:path");
+const { positions } = require("./helpers");
 
 const FlockCore = require(
   path.join(__dirname, "..", "src", "assets", "flock-core.js")
 );
-
-function positions(simulation) {
-  const cells = [];
-  simulation.eachPosition((x, y) => cells.push([x, y]));
-  return cells;
-}
 
 test("a cell advances deterministically from a fixed seed", () => {
   const options = { seed: 123456789, width: 800, height: 600, count: 1 };

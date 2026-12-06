@@ -1,31 +1,20 @@
 const { test, describe } = require("node:test");
 const assert = require("node:assert");
-const path = require("node:path");
+const { positions, makeSimulation } = require("./helpers");
 
-const FlockCore = require(
-  path.join(__dirname, "..", "src", "assets", "flock-core.js")
-);
-
-function positions(simulation) {
-  const cells = [];
-  simulation.eachPosition((x, y) => cells.push([x, y]));
-  return cells;
-}
-
-function makeSimulation(seed) {
-  const simulation = FlockCore.create({
+function simulationFor(seed) {
+  return makeSimulation({
     seed,
     width: 1000,
     height: 700,
     count: 300,
+    warmUpSeconds: 2,
   });
-  simulation.warmUp(2);
-  return simulation;
 }
 
 describe("Flock core - pause and resume", () => {
   test("pausing holds every cell in place", () => {
-    const simulation = makeSimulation(4242);
+    const simulation = simulationFor(4242);
     const before = positions(simulation);
 
     simulation.pause();
@@ -39,7 +28,7 @@ describe("Flock core - pause and resume", () => {
   });
 
   test("resuming continues from the held frame", () => {
-    const simulation = makeSimulation(4242);
+    const simulation = simulationFor(4242);
     simulation.pause();
     for (let frame = 0; frame < 300; frame++) simulation.step(1 / 60);
     const held = positions(simulation);
@@ -55,8 +44,8 @@ describe("Flock core - pause and resume", () => {
   });
 
   test("a paused interval does not cause a jump when motion resumes", () => {
-    const paused = makeSimulation(90210);
-    const direct = makeSimulation(90210);
+    const paused = simulationFor(90210);
+    const direct = simulationFor(90210);
 
     paused.pause();
     for (let frame = 0; frame < 600; frame++) paused.step(1 / 60);

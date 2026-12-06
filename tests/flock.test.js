@@ -2,36 +2,15 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const { siteDir, readHtml, readCss } = require("./helpers");
-
-function declarationsFor(css, selector) {
-  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const rules = [...withoutComments.matchAll(/([^{}]+)\{([^}]*)\}/g)];
-  const declarations = [];
-  for (const [, selectorList, ruleDeclarations] of rules) {
-    const selectors = selectorList.split(",").map((s) => s.trim());
-    if (selectors.includes(selector)) declarations.push(ruleDeclarations);
-  }
-  return declarations.join("\n");
-}
-
-function mediaBlock(css, query) {
-  const blocks = [];
-  let cursor = 0;
-  while ((cursor = css.indexOf(query, cursor)) !== -1) {
-    const open = css.indexOf("{", cursor);
-    let depth = 1;
-    let end = open + 1;
-    while (end < css.length && depth > 0) {
-      if (css[end] === "{") depth++;
-      else if (css[end] === "}") depth--;
-      end++;
-    }
-    blocks.push(css.slice(open + 1, end - 1));
-    cursor = end;
-  }
-  return blocks;
-}
+const zlib = require("node:zlib");
+const {
+  siteDir,
+  readHtml,
+  readCss,
+  readAsset,
+  declarationsFor,
+  mediaBlock,
+} = require("./helpers");
 
 const HOMES = ["index.html", "en/index.html"];
 const INTERIORS = ["sobre-mi/index.html", "en/about/index.html"];
@@ -118,10 +97,6 @@ describe("Flock - layer styles", () => {
 });
 
 describe("Flock - scripts", () => {
-  function readAsset(file) {
-    return fs.readFileSync(path.join(siteDir, "assets", file), "utf-8");
-  }
-
   test("the simulation core and page script ship in the build", () => {
     for (const file of ["flock-core.js", "flock.js"]) {
       assert.ok(
@@ -160,6 +135,25 @@ describe("Flock - scripts", () => {
       readAsset("flock.js"),
       /getContext\(\s*["']2d["']\s*\)/,
       "A browser without Canvas 2D should keep today's homepage"
+    );
+  });
+});
+
+describe("Flock - transfer weight", () => {
+  test("the flock scripts and stylesheet gzip to at most 20 KB", () => {
+    let total = 0;
+    for (const file of ["flock-core.js", "flock.js", "style.css"]) {
+      total += zlib.gzipSync(
+        fs.readFileSync(path.join(siteDir, "assets", file))
+      ).length;
+    }
+    assert.ok(
+      total > 0,
+      "The built flock assets should exist"
+    );
+    assert.ok(
+      total <= 20 * 1024,
+      `Flock scripts plus stylesheet should gzip to 20 KB or less, got ${total} bytes`
     );
   });
 });

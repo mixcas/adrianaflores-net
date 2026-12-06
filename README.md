@@ -43,7 +43,7 @@ GLOSSARY.md                     Canonical terminology
 - Posts have `title`, `date`, optional `draft`, optional `externalUrl`, `images` (each with `src` and `alt`), and `body` (rich text stored below the front matter). About and Contact have `title`, `images`, and `body`.
 - Translation pairs use the same filename stem in both language folders. The section slugs are translated (`/conferencias-talleres/` ↔ `/en/talks-workshops/`).
 - `prensa` / `press` holds external articles and interviews *about* Adriana.
-- Both home pages are template-only and list every item in the four collections. Layout, styling, and UX are intentionally still to be designed.
+- Both home pages are template-only and list every item in the four collections. They also carry the site's only motion, the decorative homepage flock described below; interior pages stay still.
 - Category index pages set `pageHeading: true` so their frontmatter `title` also renders as a visible `<h1 class="page-title">`. In those listings each entry title is an `<h2 class="entry-title">`; on a single entry page the title stays the page's `<h1>`.
 - Uploaded images are committed to `src/uploads/` and served from `/uploads/`.
 - This README and `GLOSSARY.md` are the source of truth for structure and terminology.
@@ -64,6 +64,18 @@ Sizes come from a single modular scale: a **16px base multiplied by 1.414** (Aug
 The site has a light and a dark theme. The first visit starts on the light theme; the half-tilted circle toggle beside the language switcher stores an explicit choice in `localStorage`. An inline script in the base layout applies the theme before the stylesheet loads, so there is no light flash on a dark page.
 
 Colour roles are CSS custom properties (`--color-bg`, `--color-ink`, `--color-link`, …) defined at the top of `src/assets/style.css`. The `:root[data-theme="dark"]` block only restates those tokens; components should reference the tokens rather than raw colour values.
+
+## Homepage flock
+
+Both homepages (`/` and `/en/`) carry a live murmuration of tiny ink-coloured cells. It is a fixed, full-viewport, `aria-hidden` canvas layer painted above the page ground and behind all text; it takes no pointer input and does not affect layout. Interior pages are unchanged and load none of its scripts.
+
+- `src/assets/flock-core.js` is the DOM-free simulation: a seeded, three-dimensional band of cells with separation, alignment, cohesion, a soft keep-out around the name and desktop navigation, depth perspective and a one-shot density governor. It allocates its state arrays once at the initial density, so the frame loop does not allocate.
+- `src/assets/flock.js` mounts and draws the canvas, caps the device pixel ratio at 2, reads the live `--color-ink` token for the sprite, and handles visibility, theme changes, live reduced-motion changes and the pause control.
+- The quiet pause button beside the theme toggle starts hidden and is revealed only while the flock is running and the tab is visible. It exposes `aria-pressed`, is labelled in the page's language, and stores its choice under `flock-paused` in `localStorage`, following the theme preference's storage pattern.
+- Visitors who prefer reduced motion never see the animation or the control; the stylesheet hides both before any script runs, and a live preference change tears the animation down or rebuilds it. With JavaScript disabled the homepage keeps today's still layout.
+- There is no new dependency, bundler or build step: both scripts are plain browser scripts served as-is from `src/assets/`.
+
+The feature's transfer weight is enforced by `tests/flock.test.js`, which gzips the built `flock-core.js`, `flock.js` and `style.css` together and fails above 20 KB. At the time of writing the total is about 18 KB gzipped, which is the size GitHub Pages transfers. The core behaviour is covered by the `tests/flock-*.test.js` files, run by the existing Node test runner with fixed seeds and no browser.
 
 ## Draft entries
 

@@ -1,18 +1,11 @@
 const { test, describe } = require("node:test");
 const assert = require("node:assert");
-const fs = require("node:fs");
 const path = require("node:path");
-const { siteDir } = require("./helpers");
+const { positions, readAsset } = require("./helpers");
 
 const FlockCore = require(
   path.join(__dirname, "..", "src", "assets", "flock-core.js")
 );
-
-function positions(simulation) {
-  const cells = [];
-  simulation.eachPosition((x, y) => cells.push([x, y]));
-  return cells;
-}
 
 function bounds(cells) {
   let minX = Infinity;
@@ -119,7 +112,7 @@ describe("Flock core - one band", () => {
 });
 
 describe("Flock core - containment", () => {
-  test("every cell stays inside the viewport across a long run", () => {
+  test("every cell stays inside the viewport on every frame of a long run", () => {
     const width = 1000;
     const height = 700;
     const simulation = FlockCore.create({
@@ -132,13 +125,29 @@ describe("Flock core - containment", () => {
 
     for (let frame = 0; frame < 2400; frame++) {
       simulation.step(1 / 60);
-      if (frame % 30 !== 0) continue;
       const cells = positions(simulation);
+      assert.strictEqual(
+        cells.length,
+        simulation.count,
+        `The flock emptied on frame ${frame}`
+      );
       const box = bounds(cells);
-      assert.ok(box.minX >= -0.001, `Cell left the viewport at x=${box.minX}`);
-      assert.ok(box.maxX <= width + 0.001, `Cell left the viewport at x=${box.maxX}`);
-      assert.ok(box.minY >= -0.001, `Cell left the viewport at y=${box.minY}`);
-      assert.ok(box.maxY <= height + 0.001, `Cell left the viewport at y=${box.maxY}`);
+      assert.ok(
+        box.minX >= -0.001,
+        `Cell left the viewport at x=${box.minX} on frame ${frame}`
+      );
+      assert.ok(
+        box.maxX <= width + 0.001,
+        `Cell left the viewport at x=${box.maxX} on frame ${frame}`
+      );
+      assert.ok(
+        box.minY >= -0.001,
+        `Cell left the viewport at y=${box.minY} on frame ${frame}`
+      );
+      assert.ok(
+        box.maxY <= height + 0.001,
+        `Cell left the viewport at y=${box.maxY} on frame ${frame}`
+      );
     }
 
     const cells = positions(simulation);
@@ -226,6 +235,82 @@ describe("Flock core - perspective depth", () => {
   });
 });
 
+describe("Flock core - band feathering", () => {
+  // Distance of each projected cell from the band's principal axis, which is
+  // the visible core of the ribbon. This is observable output, not an
+  // internal world array.
+  function coreOffsets(cells) {
+    const count = cells.length;
+    let meanX = 0;
+    let meanY = 0;
+    for (const [x, y] of cells) {
+      meanX += x;
+      meanY += y;
+    }
+    meanX /= count;
+    meanY /= count;
+
+    let xx = 0;
+    let yy = 0;
+    let xy = 0;
+    for (const [x, y] of cells) {
+      const dx = x - meanX;
+      const dy = y - meanY;
+      xx += dx * dx;
+      yy += dy * dy;
+      xy += dx * dy;
+    }
+
+    const angle = 0.5 * Math.atan2(2 * xy, xx - yy);
+    const axisX = Math.cos(angle);
+    const axisY = Math.sin(angle);
+    return cells.map(([x, y]) =>
+      Math.abs(-(x - meanX) * axisY + (y - meanY) * axisX)
+    );
+  }
+
+  test("opacity falls from the band core toward its feathered edges", () => {
+    const simulation = FlockCore.create({
+      seed: 20260517,
+      width: 1200,
+      height: 800,
+      count: 1600,
+    });
+    simulation.warmUp(3);
+
+    const cells = positions(simulation);
+    const offsets = coreOffsets(cells);
+    const samples = [];
+    simulation.eachPosition((x, y, index, scale, alpha) => {
+      samples.push({ index, scale, alpha, offset: offsets[index] });
+    });
+
+    // Compare core and edge cells at the same depth, so the depth falloff
+    // cannot account for the difference.
+    const byScale = [...samples].sort((a, b) => a.scale - b.scale);
+    const buckets = 4;
+    const bucketSize = Math.floor(byScale.length / buckets);
+    for (let bucket = 0; bucket < buckets; bucket++) {
+      const slice = byScale.slice(
+        bucket * bucketSize,
+        bucket === buckets - 1 ? byScale.length : (bucket + 1) * bucketSize
+      );
+      slice.sort((a, b) => a.offset - b.offset);
+      const half = Math.floor(slice.length / 2);
+      const coreAlpha =
+        slice.slice(0, half).reduce((sum, s) => sum + s.alpha, 0) / half;
+      const edgeAlpha =
+        slice.slice(-half).reduce((sum, s) => sum + s.alpha, 0) / half;
+      assert.ok(
+        coreAlpha > edgeAlpha,
+        `Depth bucket ${bucket} should be more opaque at the core (${coreAlpha.toFixed(
+          3
+        )}) than at the edge (${edgeAlpha.toFixed(3)})`
+      );
+    }
+  });
+});
+
 describe("Flock core - determinism", () => {
   test("a fixed seed reproduces the same warm-up and run twice", () => {
     const options = { seed: 90210, width: 1100, height: 700, count: 350 };
@@ -269,10 +354,6 @@ describe("Flock core - determinism", () => {
 });
 
 describe("Flock page - murmuration wiring", () => {
-  function readAsset(file) {
-    return fs.readFileSync(path.join(siteDir, "assets", file), "utf-8");
-  }
-
   test("the page warms the band before its first frame and seeds each visit", () => {
     const script = readAsset("flock.js");
     assert.match(script, /\.warmUp\(/, "The page should warm the flock before painting");

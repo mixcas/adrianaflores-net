@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
+  {% set isHome = page.url == '/' or page.url == '/en/' %}
 
   {# First focusable element: let keyboard and screen reader users bypass the
      repeated header and navigation. #}
@@ -34,7 +35,7 @@
   {# The homepage flock is a fixed decorative surface behind every other
      element. It mounts on the two home URLs only, so interior pages stay
      exactly as they were. #}
-  {% if page.url == '/' or page.url == '/en/' %}
+  {% if isHome %}
   <div class="flock-layer" aria-hidden="true"><canvas class="flock-canvas"></canvas></div>
   {% endif %}
 
@@ -96,11 +97,10 @@
            It starts hidden and the page script reveals it once the flock is
            actually running, so reduced-motion and no-script visitors never
            see a control that cannot move anything. #}
-        {% if page.url == '/' or page.url == '/en/' %}
+        {% if isHome %}
         <button type="button" class="flock-pause" hidden
                 aria-label="{% if lang == 'en' %}Pause motion{% else %}Pausar el movimiento{% endif %}"
-                aria-pressed="false"
-                title="{% if lang == 'en' %}Pause motion{% else %}Pausar el movimiento{% endif %}">
+                aria-pressed="false">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true" focusable="false"><path d="M216,48V208a16,16,0,0,1-16,16H160a16,16,0,0,1-16-16V48a16,16,0,0,1,16-16h40A16,16,0,0,1,216,48ZM96,32H56A16,16,0,0,0,40,48V208a16,16,0,0,0,16,16H96a16,16,0,0,0,16-16V48A16,16,0,0,0,96,32Z"/></svg>
         </button>
         {% endif %}
@@ -120,7 +120,7 @@
 
   <script src="/assets/shadow.js" defer></script>
 
-  {% if page.url == '/' or page.url == '/en/' %}
+  {% if isHome %}
   <script src="/assets/flock-core.js" defer></script>
   <script src="/assets/flock.js" defer></script>
   {% endif %}
