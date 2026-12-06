@@ -70,6 +70,15 @@
     maxWarmUpSteps: 90,
   };
 
+  // Colour is not tuning: these are the two --color-ink token values from the
+  // stylesheet. The page reads the live token first and uses this mapping only
+  // as its normal fallback, so the stylesheet stays the runtime source of truth.
+  var INK_BY_THEME = { light: "#111", dark: "#e8e6e1" };
+
+  function inkForTheme(theme) {
+    return theme === "dark" ? INK_BY_THEME.dark : INK_BY_THEME.light;
+  }
+
   // Mulberry32: a tiny seeded generator, deterministic across runs.
   function createRandom(seed) {
     var state = seed >>> 0;
@@ -503,5 +512,5 @@
     };
   }
 
-  return { create: create, defaults: DEFAULTS };
+  return { create: create, defaults: DEFAULTS, inkForTheme: inkForTheme };
 });
