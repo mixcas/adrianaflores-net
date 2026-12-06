@@ -35,19 +35,25 @@
     cruiseSpeed: 34,
     maxForce: 130,
     maxNeighbours: 8,
-    separationWeight: 1.4,
-    alignmentWeight: 0.8,
-    cohesionWeight: 0.25,
+    separationWeight: 1.5,
+    alignmentWeight: 0.7,
+    cohesionWeight: 0.18,
 
     // The band home: one long ribbon that follows a slowly wandering anchor
     // and a slowly turning heading. Fractions are of the shorter viewport side.
     bandHalfLength: 0.26,
-    bandWidth: 0.075,
-    bandWave: 0.015,
-    bandWaveSpeed: 0.32,
-    shimmer: 2.5,
-    homeSpring: 1.2,
-    migrationWeight: 0.2,
+    bandWidth: 0.09,
+    bandWave: 0.022,
+    bandWaveSpeed: 0.38,
+    shimmer: 4.5,
+    homeSpring: 0.9,
+    migrationWeight: 0.16,
+
+    // Turbulence: a slow, spatial curl that pushes individual cells off the
+    // tidy ribbon. Raise the amplitude or lower scale for a wilder flock.
+    turbulence: 7,
+    turbulenceScale: 0.012,
+    turbulenceSpeed: 0.55,
 
     // Soft containment volume, as a fraction of each viewport axis.
     boundaryMargin: 0.06,
@@ -56,9 +62,9 @@
     // Depth volume and perspective. z runs from 0 (nearest) to depth.
     depth: 620,
     camera: 1250,
-    depthSpread: 0.6,
-    depthPull: 0.5,
-    depthDrift: 8,
+    depthSpread: 0.75,
+    depthPull: 0.4,
+    depthDrift: 12,
 
     // Size and opacity falloff for far cells.
     sizeMin: 0.5,
@@ -493,6 +499,25 @@
       force.z += (targetZ - z[index]) * DEFAULTS.depthPull;
     }
 
+    function addTurbulenceForce(index) {
+      // A slow spatial curl, offset per cell by its phase, so nearby cells
+      // wander together but the ribbon never settles into a smooth tube.
+      const scale = DEFAULTS.turbulenceScale;
+      const drift = time * DEFAULTS.turbulenceSpeed;
+      const cellPhase = phase[index];
+
+      force.x +=
+        Math.sin(y[index] * scale + drift * 0.9 + cellPhase) *
+        DEFAULTS.turbulence;
+      force.y +=
+        Math.cos(x[index] * scale - drift * 1.1 + cellPhase * 1.7) *
+        DEFAULTS.turbulence;
+      force.z +=
+        Math.sin((x[index] + y[index]) * scale + drift * 0.7 + cellPhase) *
+        DEFAULTS.turbulence *
+        0.5;
+    }
+
     function addContainmentForces(index) {
       if (x[index] < frame.marginX)
         force.x += (frame.marginX - x[index]) * DEFAULTS.boundarySpring;
@@ -557,6 +582,7 @@
         if (withNeighbours) addNeighbourForces(i);
         addBandHomeForces(i);
         addDepthForce(i);
+        addTurbulenceForce(i);
         addContainmentForces(i);
         integrate(i, seconds);
         contain(i);

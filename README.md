@@ -75,6 +75,17 @@ Both homepages (`/` and `/en/`) carry a live murmuration of tiny ink-coloured ce
 - Visitors who prefer reduced motion never see the animation or the control; the stylesheet hides both before any script runs, and a live preference change tears the animation down or rebuilds it. With JavaScript disabled the homepage keeps today's still layout.
 - There is no new dependency, bundler or build step: both scripts are plain browser scripts served as-is from `src/assets/`.
 
+### Tuning the feel
+
+Every tuning value lives in `FlockCore.defaults` at the top of `src/assets/flock-core.js`. The controls worth trying first:
+
+- **Band shape:** `bandHalfLength`, `bandWidth`, `bandWave`, `bandWaveSpeed`, `shimmer`, `homeSpring`. A lower `homeSpring` and higher `shimmer`, `bandWidth` or `bandWave` loosen the ribbon into something more chaotic.
+- **Turbulence:** `turbulence` (force), `turbulenceScale` (spatial frequency; lower makes broader swirls) and `turbulenceSpeed` (temporal frequency). Raise `turbulence` for a wilder flock.
+- **Flocking:** `perception`, `separation`, `separationWeight`, `alignmentWeight`, `cohesionWeight`, `maxNeighbours`. Lower cohesion and alignment let local motion dominate.
+- **Speed and depth:** `cruiseSpeed`, `maxSpeed`, `maxForce`, `migrationWeight`, `depthSpread`, `depthPull`, `depthDrift`, `depth`, `camera`.
+- **Density and look:** `countDesktop`, `countSmall`, `cellSize`, `sizeMin`, `alphaMin`, `edgeFeather`, plus the governor values.
+- **Containment:** `boundaryMargin` and `boundarySpring` control how firmly the band turns back from the viewport edge.
+
 The feature's transfer weight is enforced by `tests/flock.test.js`, which gzips the built `flock-core.js`, `flock.js` and `style.css` together and fails above 20 KB. At the time of writing the total is about 18 KB gzipped, which is the size GitHub Pages transfers. The core behaviour is covered by the `tests/flock-*.test.js` files, run by the existing Node test runner with fixed seeds and no browser.
 
 ## Draft entries
