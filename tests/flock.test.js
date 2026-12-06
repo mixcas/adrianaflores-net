@@ -42,8 +42,8 @@ describe("Flock - homepage markup", () => {
         `${file} should load the page script`
       );
       assert.ok(
-        html.includes('src="/assets/flock-panel.js"'),
-        `${file} should load the temporary tuning panel`
+        !html.includes('src="/assets/flock-panel.js"'),
+        `${file} should not load the temporarily disabled tuning panel`
       );
       assert.ok(
         html.indexOf("/assets/flock-core.js") < html.indexOf("/assets/flock.js"),
