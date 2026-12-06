@@ -45,7 +45,8 @@ GLOSSARY.md                     Canonical terminology
 - `prensa` / `press` holds external articles and interviews *about* Adriana.
 - Both home pages are template-only and list every item in the four collections. Layout, styling, and UX are intentionally still to be designed.
 - Category index pages set `pageHeading: true` so their frontmatter `title` also renders as a visible `<h1 class="page-title">`. In those listings each entry title is an `<h2 class="entry-title">`; on a single entry page the title stays the page's `<h1>`.
-- Uploaded images are committed to `src/uploads/` and served from `/uploads/`.
+- Uploaded images are committed to `src/uploads/` and served from `/uploads/`. Curatorial project media lives under `src/uploads/proyectos/<slug>/`, where an entry's gallery images, videos and dossier PDFs sit together.
+- A project body can embed a video with `{% video "src", "poster", "autoplay loop muted" %}`. The shortcode always emits `controls`, `playsinline` and `preload="metadata"`; the optional third argument enables `autoplay`, `loop` and `muted`. Videos render where the tag appears in the body, which is before the `images` gallery.
 - This README and `GLOSSARY.md` are the source of truth for structure and terminology.
 
 ## Typography

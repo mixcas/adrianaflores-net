@@ -25,6 +25,32 @@ module.exports = function (eleventyConfig) {
   // Expose isProd to templates for conditional rendering
   eleventyConfig.addGlobalData("isProd", isProd);
 
+  // Video shortcode for entries that need a video inside their body:
+  //   {% video "src", "poster", "autoplay loop muted" %}
+  // Controls, playsinline and a metadata preload are always emitted; the
+  // optional third argument turns on autoplay, loop and muted.
+  eleventyConfig.addShortcode("video", function (src, poster, flags = "") {
+    const set = new Set(String(flags).split(/\s+/).filter(Boolean));
+    const escapeAttr = (value) =>
+      String(value).replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+    const attrs = [
+      "controls",
+      "playsinline",
+      'preload="metadata"',
+      set.has("autoplay") && "autoplay",
+      set.has("loop") && "loop",
+      set.has("muted") && "muted",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
+    return `<figure class="entry-video">
+  <video ${attrs}${poster ? ` poster="${escapeAttr(poster)}"` : ""}>
+    <source src="${escapeAttr(src)}" type="video/mp4">
+  </video>
+</figure>`;
+  });
+
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/uploads": "uploads" });
   eleventyConfig.addPassthroughCopy({ CNAME: "CNAME" });
