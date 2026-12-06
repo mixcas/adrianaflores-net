@@ -76,6 +76,14 @@
     warmUpSeconds: 3,
     warmUpStep: 1 / 30,
     maxWarmUpSteps: 90,
+
+    // Density governor: watch the opening seconds of movement. If the frames
+    // are slow, thin the flock once and keep it thinner for the visit.
+    governorWindow: 3,
+    governorSlowFrame: 1 / 30,
+    governorSlowShare: 0.5,
+    governorMaxFrame: 0.5,
+    governorDensity: 0.6,
   };
 
   // Colour is not tuning: these are the two --color-ink token values from the
@@ -143,6 +151,10 @@
 
     var time = 0;
     var paused = false;
+    var hidden = false;
+    var governorElapsed = 0;
+    var governorSlow = 0;
+    var governorSettled = false;
     var anchorX = width * 0.5;
     var anchorY = height * 0.5;
     var headingX = 1;
@@ -217,6 +229,60 @@
       vx[index] = Math.cos(angle) * speed;
       vy[index] = Math.sin(angle) * speed;
       vz[index] = (random() * 2 - 1) * DEFAULTS.depthDrift;
+    }
+
+    // Thin the flock without losing the band. This runs at most once per
+    // visit, so the new arrays are not an allocation inside the frame loop.
+    function reduceDensity() {
+      var nextCount = Math.max(
+        1,
+        Math.floor(count * DEFAULTS.governorDensity)
+      );
+      if (nextCount >= count) return;
+      var previousCount = count;
+
+      function resample(source) {
+        var target = new Float64Array(nextCount);
+        for (var i = 0; i < nextCount; i++) {
+          target[i] = source[Math.floor((i * previousCount) / nextCount)];
+        }
+        return target;
+      }
+
+      x = resample(x);
+      y = resample(y);
+      z = resample(z);
+      vx = resample(vx);
+      vy = resample(vy);
+      vz = resample(vz);
+      slot = resample(slot);
+      across = resample(across);
+      lane = resample(lane);
+      phase = resample(phase);
+
+      count = nextCount;
+      cellX = new Int32Array(count);
+      cellY = new Int32Array(count);
+      cellItems = new Int32Array(count);
+      gridCols = 0;
+      gridRows = 0;
+      allocateGrid();
+    }
+
+    // Watch only the opening seconds. A tab-return clock is not a frame
+    // sample, so a huge gap never counts as evidence of a slow device.
+    function sampleFrame(seconds) {
+      if (governorSettled) return;
+      if (!(seconds > 0) || seconds > DEFAULTS.governorMaxFrame) return;
+
+      governorElapsed += seconds;
+      if (seconds > DEFAULTS.governorSlowFrame) governorSlow += seconds;
+      if (governorElapsed < DEFAULTS.governorWindow) return;
+
+      governorSettled = true;
+      if (governorSlow >= governorElapsed * DEFAULTS.governorSlowShare) {
+        reduceDensity();
+      }
     }
 
     // Project a cell's depth into the same perspective eachPosition reports.
@@ -660,8 +726,10 @@
     }
 
     function step(dt) {
-      // A paused flock holds its frame: subsequent steps advance nothing.
-      if (paused) return;
+      // A paused or hidden flock holds its frame: subsequent steps advance
+      // nothing until the visitor resumes the motion or returns to the tab.
+      if (paused || hidden) return;
+      sampleFrame(dt);
       // Guard against tab-return jumps and malformed clocks.
       var seconds = dt > 0 && dt < 0.1 ? dt : dt >= 0.1 ? 0.1 : 0;
       if (seconds > 0) advance(seconds, true);
@@ -673,6 +741,10 @@
 
     function resume() {
       paused = false;
+    }
+
+    function setHidden(value) {
+      hidden = !!value;
     }
 
     function warmUp(seconds) {
@@ -726,11 +798,14 @@
     for (var index = 0; index < count; index++) place(index);
 
     return {
-      count: count,
+      get count() {
+        return count;
+      },
       step: step,
       warmUp: warmUp,
       pause: pause,
       resume: resume,
+      setHidden: setHidden,
       resize: resize,
       setKeepOut: setKeepOut,
       eachPosition: eachPosition,
