@@ -822,8 +822,8 @@ samp {
    treatment are shared with the toggle above; it starts hidden in the markup
    and the page script reveals it only when the flock can actually run. */
 .flock-pause {
-  width: calc(var(--space-6) - var(--space-1)); /* 28px — a touch smaller */
-  height: calc(var(--space-6) - var(--space-1));
+  width: var(--space-5); /* 24px — smaller than the theme toggle */
+  height: var(--space-5);
 }
 
 .flock-pause[hidden] {
@@ -832,8 +832,8 @@ samp {
 
 .flock-pause svg {
   display: block;
-  width: 1.125rem;
-  height: 1.125rem;
+  width: 1rem;
+  height: 1rem;
   color: var(--color-glow-ink);
 }
 

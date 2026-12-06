@@ -69,13 +69,13 @@ describe("Flock pause - styles", () => {
     const button = declarationsFor(css, ".flock-pause");
     assert.match(
       button,
-      /width:\s*calc\(var\(--space-6\) - var\(--space-1\)\)/,
-      "Control should be a touch smaller than the theme toggle"
+      /width:\s*var\(--space-5\)/,
+      "Control should be smaller than the theme toggle"
     );
     assert.match(
       button,
-      /height:\s*calc\(var\(--space-6\) - var\(--space-1\)\)/,
-      "Control should be a touch smaller than the theme toggle"
+      /height:\s*var\(--space-5\)/,
+      "Control should be smaller than the theme toggle"
     );
     assert.match(button, /border-radius:\s*50%/, "Control should be round like the toggle");
     assert.match(button, /color:\s*var\(--color-ink-soft\)/, "Control should use the palette");
@@ -83,8 +83,8 @@ describe("Flock pause - styles", () => {
     const icon = declarationsFor(css, ".flock-pause svg");
     assert.match(
       icon,
-      /width:\s*1\.125rem/,
-      "The pause glyph should be slightly smaller than the theme glyph"
+      /width:\s*1rem/,
+      "The pause glyph should be smaller than the theme glyph"
     );
     assert.match(
       icon,
