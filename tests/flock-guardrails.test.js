@@ -1,66 +1,32 @@
 const { test, describe } = require("node:test");
 const assert = require("node:assert");
-const fs = require("node:fs");
 const path = require("node:path");
-const { siteDir, readCss } = require("./helpers");
+const {
+  readCss,
+  readAsset,
+  declarationsFor,
+  mediaBlock,
+  positions,
+  makeSimulation,
+} = require("./helpers");
 
 const FlockCore = require(
   path.join(__dirname, "..", "src", "assets", "flock-core.js")
 );
 
-function positions(simulation) {
-  const cells = [];
-  simulation.eachPosition((x, y) => cells.push([x, y]));
-  return cells;
-}
-
-function makeSimulation(seed, count = 1000) {
-  const simulation = FlockCore.create({
+function openingSimulation(seed) {
+  return makeSimulation({
     seed,
     width: 1000,
     height: 700,
-    count,
+    count: 1000,
+    warmUpSeconds: 1,
   });
-  simulation.warmUp(1);
-  return simulation;
-}
-
-function readAsset(file) {
-  return fs.readFileSync(path.join(siteDir, "assets", file), "utf-8");
-}
-
-function declarationsFor(css, selector) {
-  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const rules = [...withoutComments.matchAll(/([^{}]+)\{([^}]*)\}/g)];
-  const declarations = [];
-  for (const [, selectorList, ruleDeclarations] of rules) {
-    const selectors = selectorList.split(",").map((s) => s.trim());
-    if (selectors.includes(selector)) declarations.push(ruleDeclarations);
-  }
-  return declarations.join("\n");
-}
-
-function mediaBlock(css, query) {
-  const blocks = [];
-  let cursor = 0;
-  while ((cursor = css.indexOf(query, cursor)) !== -1) {
-    const open = css.indexOf("{", cursor);
-    let depth = 1;
-    let end = open + 1;
-    while (end < css.length && depth > 0) {
-      if (css[end] === "{") depth++;
-      else if (css[end] === "}") depth--;
-      end++;
-    }
-    blocks.push(css.slice(open + 1, end - 1));
-    cursor = end;
-  }
-  return blocks;
 }
 
 describe("Flock core - density governor", () => {
   test("slow opening frames reduce the cell count once and keep it reduced", () => {
-    const simulation = makeSimulation(51015);
+    const simulation = openingSimulation(51015);
     const initial = simulation.count;
 
     // Twenty frames per second for several seconds: clearly slow.
@@ -83,7 +49,7 @@ describe("Flock core - density governor", () => {
   });
 
   test("a smooth opening never reduces the density", () => {
-    const simulation = makeSimulation(51015);
+    const simulation = openingSimulation(51015);
     const initial = simulation.count;
 
     // Sixty frames per second for well past the opening window.
@@ -97,7 +63,7 @@ describe("Flock core - density governor", () => {
   });
 
   test("slow frames after a smooth opening do not reduce a settled visit", () => {
-    const simulation = makeSimulation(51015);
+    const simulation = openingSimulation(51015);
     const initial = simulation.count;
 
     for (let frame = 0; frame < 300; frame++) simulation.step(1 / 60);
@@ -126,7 +92,7 @@ describe("Flock core - density governor", () => {
 
 describe("Flock core - visibility lifecycle", () => {
   test("a hidden flock advances nothing", () => {
-    const simulation = makeSimulation(8675309);
+    const simulation = makeSimulation({ seed: 8675309, width: 1000, height: 700, count: 1000, warmUpSeconds: 1 });
     simulation.setHidden(true);
     const held = positions(simulation);
 
@@ -149,8 +115,8 @@ describe("Flock core - visibility lifecycle", () => {
   });
 
   test("returning to the tab resumes without a visible jump", () => {
-    const resumed = makeSimulation(24680);
-    const direct = makeSimulation(24680);
+    const resumed = makeSimulation({ seed: 24680, width: 1000, height: 700, count: 1000, warmUpSeconds: 1 });
+    const direct = makeSimulation({ seed: 24680, width: 1000, height: 700, count: 1000, warmUpSeconds: 1 });
 
     resumed.setHidden(true);
     for (let frame = 0; frame < 600; frame++) resumed.step(1 / 60);
@@ -173,8 +139,23 @@ describe("Flock page - live reduced motion", () => {
     const script = readAsset("flock.js");
     assert.match(
       script,
-      /reducedMotion\.addEventListener\(\s*["']change["']/,
+      /function onMediaChange\(/,
+      "Media-query listeners should register through one helper"
+    );
+    assert.match(
+      script,
+      /onMediaChange\(\s*reducedMotion\s*,\s*onReducedMotionChange\s*\)/,
       "A preference change while the page is open should be observed"
+    );
+    assert.match(
+      script,
+      /\.addEventListener\(\s*["']change["']/,
+      "The helper should use addEventListener when available"
+    );
+    assert.match(
+      script,
+      /\.addListener\(/,
+      "The helper should fall back to addListener where needed"
     );
   });
 
@@ -240,6 +221,40 @@ describe("Flock page - visibility wiring", () => {
       script,
       /lastFrame\s*=\s*0/,
       "The clock should reset on return so the flock does not jump"
+    );
+  });
+
+  test("a hidden tab never reveals or keeps the pause control", () => {
+    const script = readAsset("flock.js");
+    assert.match(
+      script,
+      /function syncPauseButton\(\)/,
+      "One helper should decide whether the control is visible"
+    );
+    const helper = script.match(/function syncPauseButton\(\)[\s\S]*?\n  \}/);
+    assert.ok(helper, "The control-visibility helper should exist");
+    assert.match(helper[0], /!hidden/, "A hidden tab should hide the control");
+    assert.match(
+      helper[0],
+      /reducedMotion\.matches/,
+      "Reduced motion should hide the control"
+    );
+    assert.match(
+      helper[0],
+      /pauseButton\.hidden\s*=\s*false/,
+      "A running, visible flock should reveal the control"
+    );
+    assert.match(
+      helper[0],
+      /pauseButton\.hidden\s*=\s*true/,
+      "A hidden or still page should hide the control"
+    );
+    const visibility = script.match(/function onVisibilityChange\(\)[\s\S]*?\n  \}/);
+    assert.ok(visibility, "The visibility handler should exist");
+    assert.match(
+      visibility[0],
+      /syncPauseButton\(\)/,
+      "Changing visibility should re-evaluate the control"
     );
   });
 });

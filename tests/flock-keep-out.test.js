@@ -1,18 +1,11 @@
 const { test, describe } = require("node:test");
 const assert = require("node:assert");
-const fs = require("node:fs");
 const path = require("node:path");
-const { siteDir } = require("./helpers");
+const { positions, readAsset } = require("./helpers");
 
 const FlockCore = require(
   path.join(__dirname, "..", "src", "assets", "flock-core.js")
 );
-
-function positions(simulation) {
-  const cells = [];
-  simulation.eachPosition((x, y) => cells.push([x, y]));
-  return cells;
-}
 
 function rect(x, y, width, height) {
   return { x, y, width, height };
@@ -68,7 +61,7 @@ describe("Flock core - keep-out zones", () => {
     );
   });
 
-  test("no projected cell sits inside a zone across a long run", () => {
+  test("no projected cell sits inside a zone on any frame of a long run", () => {
     const width = 1100;
     const height = 760;
     const simulation = FlockCore.create({
@@ -88,13 +81,24 @@ describe("Flock core - keep-out zones", () => {
 
     for (let frame = 0; frame < 2400; frame++) {
       simulation.step(1 / 60);
-      if (frame % 30 !== 0) continue;
-      const intruders = cellsInside(positions(simulation), zones);
+      const cells = positions(simulation);
+      assert.strictEqual(
+        cells.length,
+        simulation.count,
+        `The flock emptied on frame ${frame}`
+      );
+      const intruders = cellsInside(cells, zones);
       assert.deepStrictEqual(
         intruders,
         [],
         `A cell entered a keep-out zone on frame ${frame}`
       );
+      for (const [x, y] of cells) {
+        assert.ok(
+          x >= -0.001 && x <= width + 0.001 && y >= -0.001 && y <= height + 0.001,
+          `A cell left the viewport on frame ${frame}`
+        );
+      }
     }
 
     const stillClear = cellsInside(positions(simulation), zones);
@@ -116,6 +120,48 @@ describe("Flock core - keep-out zones", () => {
       Math.hypot(maxX - minX, maxY - minY) > 10,
       "The flock should still hold a visible band after avoiding the zones"
     );
+  });
+
+  test("a zone spanning the viewport never pushes cells off-canvas", () => {
+    const width = 900;
+    const height = 640;
+    const simulation = FlockCore.create({
+      seed: 8080,
+      width,
+      height,
+      count: 500,
+    });
+
+    // Covers the whole viewport, so it cannot be avoided. The flock should
+    // stay on-canvas rather than being pushed past an edge trying to escape.
+    const zone = rect(-40, -40, width + 80, height + 80);
+    simulation.setKeepOut([zone]);
+    simulation.warmUp(2);
+
+    for (let frame = 0; frame < 600; frame++) {
+      simulation.step(1 / 60);
+      const cells = positions(simulation);
+      assert.strictEqual(cells.length, simulation.count);
+      for (const [x, y] of cells) {
+        assert.ok(
+          x >= -0.001 && x <= width + 0.001 && y >= -0.001 && y <= height + 0.001,
+          `A cell left the viewport on frame ${frame} at ${x},${y}`
+        );
+      }
+    }
+
+    // A zone covering one axis but not the other is still avoidable.
+    const halfZone = rect(-20, height * 0.2, width + 40, height * 0.3);
+    simulation.setKeepOut([halfZone]);
+    for (let frame = 0; frame < 300; frame++) {
+      simulation.step(1 / 60);
+      const cells = positions(simulation);
+      assert.deepStrictEqual(
+        cellsInside(cells, [halfZone]),
+        [],
+        `Cells left the viewport-spanning zone on frame ${frame}`
+      );
+    }
   });
 
   test("updated zones are respected after a resize", () => {
@@ -195,10 +241,6 @@ describe("Flock core - keep-out API", () => {
 });
 
 describe("Flock page - keep-out measuring wiring", () => {
-  function readAsset(file) {
-    return fs.readFileSync(path.join(siteDir, "assets", file), "utf-8");
-  }
-
   test("the page measures the name and the visible desktop navigation", () => {
     const script = readAsset("flock.js");
     assert.match(script, /setKeepOut\s*\(/, "The page should pass zones to the core");

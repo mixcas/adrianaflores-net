@@ -1,37 +1,13 @@
 const { test, describe } = require("node:test");
 const assert = require("node:assert");
-const fs = require("node:fs");
-const path = require("node:path");
-const { siteDir, readHtml, readCss, getSidebarContent } = require("./helpers");
-
-function declarationsFor(css, selector) {
-  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, "");
-  const rules = [...withoutComments.matchAll(/([^{}]+)\{([^}]*)\}/g)];
-  const declarations = [];
-  for (const [, selectorList, ruleDeclarations] of rules) {
-    const selectors = selectorList.split(",").map((s) => s.trim());
-    if (selectors.includes(selector)) declarations.push(ruleDeclarations);
-  }
-  return declarations.join("\n");
-}
-
-function mediaBlock(css, query) {
-  const blocks = [];
-  let cursor = 0;
-  while ((cursor = css.indexOf(query, cursor)) !== -1) {
-    const open = css.indexOf("{", cursor);
-    let depth = 1;
-    let end = open + 1;
-    while (end < css.length && depth > 0) {
-      if (css[end] === "{") depth++;
-      else if (css[end] === "}") depth--;
-      end++;
-    }
-    blocks.push(css.slice(open + 1, end - 1));
-    cursor = end;
-  }
-  return blocks;
-}
+const {
+  readHtml,
+  readCss,
+  getSidebarContent,
+  readAsset,
+  declarationsFor,
+  mediaBlock,
+} = require("./helpers");
 
 function switcherFor(file) {
   const sidebar = getSidebarContent(readHtml(file));
@@ -69,8 +45,8 @@ describe("Flock pause - homepage control", () => {
         `${file} should label the control in its own language`
       );
       assert.ok(
-        button[0].includes(`title="${label}"`),
-        `${file} should carry a title in its own language`
+        !button[0].includes("title="),
+        `${file} should not duplicate the accessible label as a tooltip title`
       );
     });
   }
@@ -116,21 +92,23 @@ describe("Flock pause - styles", () => {
 });
 
 describe("Flock pause - page wiring", () => {
-  function readAsset(file) {
-    return fs.readFileSync(path.join(siteDir, "assets", file), "utf-8");
-  }
-
   test("the page reveals the control only after the animation is running", () => {
     const script = readAsset("flock.js");
-    const reveal = script.indexOf(".hidden = false");
-    assert.ok(reveal !== -1, "The page should reveal the pause control");
+    assert.match(
+      script,
+      /pauseButton\.hidden\s*=\s*false/,
+      "The page should be able to reveal the pause control"
+    );
+    const warmUp = script.indexOf(".warmUp(");
+    const reveal = script.indexOf("syncPauseButton();", warmUp);
+    assert.ok(warmUp !== -1, "The page should warm the band");
     assert.ok(
-      reveal > script.indexOf("FlockCore.create("),
-      "The control should wait for the simulation to exist"
+      reveal !== -1,
+      "The control should be revealed only after the band is ready"
     );
     assert.ok(
-      reveal > script.indexOf(".warmUp("),
-      "The control should wait for the band to be ready"
+      script.indexOf("FlockCore.create(") < reveal,
+      "The control should wait for the simulation to exist"
     );
   });
 

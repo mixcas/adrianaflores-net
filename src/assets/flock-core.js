@@ -20,7 +20,7 @@
   // All tuning for the feel lives here. The page script reads the density,
   // size and warm-up values from this block so the flock can be adjusted in
   // one place without touching the simulation or the renderer.
-  var DEFAULTS = {
+  const DEFAULTS = {
     // Density: about ten thousand cells on desktop, fewer on small screens.
     countDesktop: 10000,
     countSmall: 3000,
@@ -64,6 +64,10 @@
     sizeMin: 0.5,
     alphaMin: 0.14,
 
+    // Feathering across the band: the ribbon's core stays fully opaque and
+    // the alpha falls off toward its edges, so the band has no hard border.
+    edgeFeather: 0.75,
+
     // Keep-out zones. The page measures rectangles around the name and the
     // visible desktop navigation in CSS pixels. Cells are eased away across
     // the margin and then held strictly outside the rectangle by an epsilon,
@@ -86,21 +90,24 @@
     governorDensity: 0.6,
   };
 
-  // Colour is not tuning: these are the two --color-ink token values from the
-  // stylesheet. The page reads the live token first and uses this mapping only
-  // as its normal fallback, so the stylesheet stays the runtime source of truth.
-  var INK_BY_THEME = { light: "#111", dark: "#e8e6e1" };
+  // Themes are a choice between two palette slots, never a palette itself.
+  // The page owns the live colours (from --color-ink); tests can inject
+  // fixture values and still exercise the mapping.
+  function isDarkTheme(theme) {
+    return theme === "dark";
+  }
 
-  function inkForTheme(theme) {
-    return theme === "dark" ? INK_BY_THEME.dark : INK_BY_THEME.light;
+  function inkForTheme(theme, palette) {
+    if (!palette) return null;
+    return isDarkTheme(theme) ? palette.dark : palette.light;
   }
 
   // Mulberry32: a tiny seeded generator, deterministic across runs.
   function createRandom(seed) {
-    var state = seed >>> 0;
+    let state = seed >>> 0;
     return function () {
       state = (state + 0x6d2b79f5) >>> 0;
-      var value = state;
+      let value = state;
       value = Math.imul(value ^ (value >>> 15), value | 1);
       value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
       return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
@@ -110,60 +117,81 @@
   function create(options) {
     options = options || {};
 
-    var random = createRandom(options.seed || 0);
-    var count = Math.max(1, Math.floor(options.count || DEFAULTS.countDesktop));
-    var width = Math.max(1, options.width || 1);
-    var height = Math.max(1, options.height || 1);
-    var depth =
-      options.depth != null ? Math.max(1, options.depth) : DEFAULTS.depth;
-    var perception2 = DEFAULTS.perception * DEFAULTS.perception;
-    var separation2 = DEFAULTS.separation * DEFAULTS.separation;
-    var maxSpeed2 = DEFAULTS.maxSpeed * DEFAULTS.maxSpeed;
-    var farthestPerspective = DEFAULTS.camera / (DEFAULTS.camera + depth);
+    const random = createRandom(options.seed || 0);
+    let count = Math.max(1, Math.floor(options.count || DEFAULTS.countDesktop));
+    // The initial count is also the maximum: the density governor only ever
+    // lowers it, so every state array is allocated once at this size.
+    const capacity = count;
+    let width = Math.max(1, options.width || 1);
+    let height = Math.max(1, options.height || 1);
+    const depth = DEFAULTS.depth;
+    const perception2 = DEFAULTS.perception * DEFAULTS.perception;
+    const separation2 = DEFAULTS.separation * DEFAULTS.separation;
+    const maxSpeed2 = DEFAULTS.maxSpeed * DEFAULTS.maxSpeed;
+    const farthestPerspective = DEFAULTS.camera / (DEFAULTS.camera + depth);
 
     // State. Flat typed arrays: no per-cell objects, no allocation per frame.
-    var x = new Float64Array(count);
-    var y = new Float64Array(count);
-    var z = new Float64Array(count);
-    var vx = new Float64Array(count);
-    var vy = new Float64Array(count);
-    var vz = new Float64Array(count);
+    const x = new Float64Array(capacity);
+    const y = new Float64Array(capacity);
+    const z = new Float64Array(capacity);
+    const vx = new Float64Array(capacity);
+    const vy = new Float64Array(capacity);
+    const vz = new Float64Array(capacity);
 
     // The cell's fixed place on the band: along it, across it, through it.
-    var slot = new Float64Array(count);
-    var across = new Float64Array(count);
-    var lane = new Float64Array(count);
-    var phase = new Float64Array(count);
+    const slot = new Float64Array(capacity);
+    const across = new Float64Array(capacity);
+    const lane = new Float64Array(capacity);
+    const phase = new Float64Array(capacity);
 
     // Uniform spatial grid over typed arrays. cellCounts doubles as the
     // insertion cursor during a rebuild; cellStarts holds each bucket's offset.
-    var cellX = new Int32Array(count);
-    var cellY = new Int32Array(count);
-    var cellItems = new Int32Array(count);
-    var cellCounts = null;
-    var cellStarts = null;
-    var gridCols = 0;
-    var gridRows = 0;
+    const cellX = new Int32Array(capacity);
+    const cellY = new Int32Array(capacity);
+    const cellItems = new Int32Array(capacity);
+    let cellCounts = null;
+    let cellStarts = null;
+    let gridCols = 0;
+    let gridRows = 0;
 
     // Keep-out rectangles in projected viewport pixels, normalised to edges.
-    var keepOuts = [];
-    var keepOutCount = 0;
+    let keepOuts = [];
+    let keepOutCount = 0;
 
-    var time = 0;
-    var paused = false;
-    var hidden = false;
-    var governorElapsed = 0;
-    var governorSlow = 0;
-    var governorSettled = false;
-    var anchorX = width * 0.5;
-    var anchorY = height * 0.5;
-    var headingX = 1;
-    var headingY = 0;
+    let time = 0;
+    let paused = false;
+    let hidden = false;
+    let governorElapsed = 0;
+    let governorSlow = 0;
+    let governorSettled = false;
+    let anchorX = width * 0.5;
+    let anchorY = height * 0.5;
+    let headingX = 1;
+    let headingY = 0;
+
+    // Scratch objects reused every frame and every projection. Nothing here is
+    // allocated inside the loop.
+    const projected = { x: 0, y: 0 };
+    const force = { x: 0, y: 0, z: 0 };
+    const frame = {
+      marginX: 0,
+      marginY: 0,
+      halfLength: 0,
+      halfWidth: 0,
+      waveAmplitude: 0,
+      depthMid: 0,
+      depthSpread: 0,
+      depthWave: 0,
+      centreX: 0,
+      centreY: 0,
+      keepOutMargin: 0,
+      keepOutMargin2: 0,
+    };
 
     function allocateGrid() {
-      var nextCols = Math.max(1, Math.ceil(width / DEFAULTS.perception));
-      var nextRows = Math.max(1, Math.ceil(height / DEFAULTS.perception));
-      var cells = nextCols * nextRows;
+      let nextCols = Math.max(1, Math.ceil(width / DEFAULTS.perception));
+      let nextRows = Math.max(1, Math.ceil(height / DEFAULTS.perception));
+      let cells = nextCols * nextRows;
       if (nextCols !== gridCols || nextRows !== gridRows || !cellCounts) {
         gridCols = nextCols;
         gridRows = nextRows;
@@ -174,36 +202,37 @@
     }
 
     function gridColumn(value, extent, columns) {
-      var column = Math.floor((value / extent) * columns);
+      let column = Math.floor((value / extent) * columns);
       if (column < 0) return 0;
       if (column >= columns) return columns - 1;
       return column;
     }
 
     function rebuildGrid() {
-      var columns = gridCols;
-      var rows = gridRows;
+      const columns = gridCols;
+      const rows = gridRows;
 
       // The counts double as the insertion cursor, so clear last frame's.
       cellCounts.fill(0);
 
-      for (var i = 0; i < count; i++) {
+      for (let i = 0; i < count; i++) {
         cellX[i] = gridColumn(x[i], width, columns);
         cellY[i] = gridColumn(y[i], height, rows);
         cellCounts[cellY[i] * columns + cellX[i]]++;
       }
 
-      var total = 0;
-      var cells = columns * rows;
-      for (var c = 0; c < cells; c++) {
+      let total = 0;
+      let cells = columns * rows;
+      let c = 0;
+      for (c = 0; c < cells; c++) {
         cellStarts[c] = total;
         total += cellCounts[c];
         cellCounts[c] = 0;
       }
       cellStarts[cells] = total;
 
-      for (var index = 0; index < count; index++) {
-        var cell = cellY[index] * columns + cellX[index];
+      for (let index = 0; index < count; index++) {
+        let cell = cellY[index] * columns + cellX[index];
         cellItems[cellStarts[cell] + cellCounts[cell]] = index;
         cellCounts[cell]++;
       }
@@ -224,49 +253,40 @@
       lane[index] = random() * 2 - 1;
       phase[index] = random() * Math.PI * 2;
 
-      var angle = random() * Math.PI * 2;
-      var speed = DEFAULTS.cruiseSpeed * (0.5 + 0.7 * random());
+      let angle = random() * Math.PI * 2;
+      let speed = DEFAULTS.cruiseSpeed * (0.5 + 0.7 * random());
       vx[index] = Math.cos(angle) * speed;
       vy[index] = Math.sin(angle) * speed;
       vz[index] = (random() * 2 - 1) * DEFAULTS.depthDrift;
     }
 
     // Thin the flock without losing the band. This runs at most once per
-    // visit, so the new arrays are not an allocation inside the frame loop.
+    // visit, so it compacts in place: no new typed arrays and no grid rebuild.
     function reduceDensity() {
-      var nextCount = Math.max(
+      let nextCount = Math.max(
         1,
         Math.floor(count * DEFAULTS.governorDensity)
       );
       if (nextCount >= count) return;
-      var previousCount = count;
+      let previousCount = count;
 
-      function resample(source) {
-        var target = new Float64Array(nextCount);
-        for (var i = 0; i < nextCount; i++) {
-          target[i] = source[Math.floor((i * previousCount) / nextCount)];
-        }
-        return target;
+      // Sources always sit at or after the destination, so writing forward
+      // never overwrites a cell that has not been read yet.
+      for (let i = 0; i < nextCount; i++) {
+        let source = Math.floor((i * previousCount) / nextCount);
+        x[i] = x[source];
+        y[i] = y[source];
+        z[i] = z[source];
+        vx[i] = vx[source];
+        vy[i] = vy[source];
+        vz[i] = vz[source];
+        slot[i] = slot[source];
+        across[i] = across[source];
+        lane[i] = lane[source];
+        phase[i] = phase[source];
       }
 
-      x = resample(x);
-      y = resample(y);
-      z = resample(z);
-      vx = resample(vx);
-      vy = resample(vy);
-      vz = resample(vz);
-      slot = resample(slot);
-      across = resample(across);
-      lane = resample(lane);
-      phase = resample(phase);
-
       count = nextCount;
-      cellX = new Int32Array(count);
-      cellY = new Int32Array(count);
-      cellItems = new Int32Array(count);
-      gridCols = 0;
-      gridRows = 0;
-      allocateGrid();
     }
 
     // Watch only the opening seconds. A tab-return clock is not a frame
@@ -287,30 +307,50 @@
 
     // Project a cell's depth into the same perspective eachPosition reports.
     function perspectiveFor(index) {
-      var perspective = DEFAULTS.camera / (DEFAULTS.camera + z[index]);
+      let perspective = DEFAULTS.camera / (DEFAULTS.camera + z[index]);
       if (perspective > 1) return 1;
       if (perspective < farthestPerspective) return farthestPerspective;
       return perspective;
     }
 
+    // Fill the shared projected scratch and return the cell's perspective.
+    // Used by the keep-out maths and by eachPosition so the projection lives
+    // in one place. The scratch object means no allocation per cell.
+    function project(index) {
+      let perspective = perspectiveFor(index);
+      let centreX = width * 0.5;
+      let centreY = height * 0.5;
+      projected.x = centreX + (x[index] - centreX) * perspective;
+      projected.y = centreY + (y[index] - centreY) * perspective;
+      return perspective;
+    }
+
+    function unproject(index, projectedX, projectedY, perspective) {
+      let centreX = width * 0.5;
+      let centreY = height * 0.5;
+      x[index] = centreX + (projectedX - centreX) / perspective;
+      y[index] = centreY + (projectedY - centreY) / perspective;
+    }
+
     // Hard guarantee for keep-out zones: if a projected cell falls inside a
     // rectangle, place it just outside the nearest edge that still lies within
-    // the viewport. Overlapping rectangles get a bounded number of passes.
+    // the viewport. A zone that cannot be escaped without leaving the viewport
+    // (it spans the whole view) is skipped: it cannot be avoided, and pushing
+    // cells off-canvas would trade one guarantee for a worse one.
     function escapeKeepOuts(index) {
       if (keepOutCount === 0) return;
 
-      var centreX = width * 0.5;
-      var centreY = height * 0.5;
-      var epsilon = DEFAULTS.keepOutEpsilon;
-      var perspective = perspectiveFor(index);
+      const epsilon = DEFAULTS.keepOutEpsilon;
+      let perspective = project(index);
+      let projectedX = projected.x;
+      let projectedY = projected.y;
+      let movedAny = false;
 
-      for (var pass = 0; pass <= keepOutCount; pass++) {
-        var projectedX = centreX + (x[index] - centreX) * perspective;
-        var projectedY = centreY + (y[index] - centreY) * perspective;
-        var moved = false;
+      for (let pass = 0; pass <= keepOutCount; pass++) {
+        let moved = false;
 
-        for (var zone = 0; zone < keepOutCount; zone++) {
-          var rect = keepOuts[zone];
+        for (let zone = 0; zone < keepOutCount; zone++) {
+          let rect = keepOuts[zone];
           if (
             projectedX <= rect.x1 ||
             projectedX >= rect.x2 ||
@@ -320,17 +360,16 @@
             continue;
           }
 
-          var toLeft = projectedX - rect.x1;
-          var toRight = rect.x2 - projectedX;
-          var toTop = projectedY - rect.y1;
-          var toBottom = rect.y2 - projectedY;
-          var bestDistance = Infinity;
-          var targetX = projectedX;
-          var targetY = projectedY;
+          let toLeft = projectedX - rect.x1;
+          let toRight = rect.x2 - projectedX;
+          let toTop = projectedY - rect.y1;
+          let toBottom = rect.y2 - projectedY;
+          let bestDistance = Infinity;
+          let targetX = projectedX;
+          let targetY = projectedY;
 
-          // Prefer an edge whose exit stays inside the viewport, so the
-          // boundary guarantee is not traded away for the keep-out one.
-          var candidate = rect.x1 - epsilon;
+          // Only an edge whose exit stays inside the viewport is a candidate.
+          let candidate = rect.x1 - epsilon;
           if (candidate >= 0 && toLeft < bestDistance) {
             bestDistance = toLeft;
             targetX = candidate;
@@ -356,29 +395,21 @@
           }
 
           if (bestDistance === Infinity) {
-            // The rectangle spans the viewport on every side; take the
-            // nearest edge anyway rather than leaving the cell inside.
-            if (toLeft <= toRight && toLeft <= toTop && toLeft <= toBottom) {
-              targetX = rect.x1 - epsilon;
-            } else if (toRight <= toTop && toRight <= toBottom) {
-              targetX = rect.x2 + epsilon;
-            } else if (toTop <= toBottom) {
-              targetY = rect.y1 - epsilon;
-            } else {
-              targetY = rect.y2 + epsilon;
-            }
+            // The rectangle spans the viewport on every side. It cannot be
+            // avoided without leaving the canvas, so leave the cell in place.
+            continue;
           }
 
           projectedX = targetX;
           projectedY = targetY;
           moved = true;
+          movedAny = true;
         }
 
-        if (!moved) return;
-
-        x[index] = centreX + (projectedX - centreX) / perspective;
-        y[index] = centreY + (projectedY - centreY) / perspective;
+        if (!moved) break;
       }
+
+      if (movedAny) unproject(index, projectedX, projectedY, perspective);
     }
 
     // Turn a cell back before it leaves the visible world. The soft boundary
@@ -412,18 +443,18 @@
     }
 
     // Replace the zones with rectangles measured from the live page. Callers
-    // may pass { x, y, width, height } or { left, top, width, height } in CSS
-    // pixels. Cells are moved out of the new zones immediately.
+    // pass { x, y, width, height } in CSS pixels. Cells are moved out of the
+    // new zones immediately.
     function setKeepOut(rects) {
       keepOuts = [];
       if (rects) {
-        for (var i = 0; i < rects.length; i++) {
-          var source = rects[i];
+        for (let i = 0; i < rects.length; i++) {
+          let source = rects[i];
           if (!source) continue;
-          var left = source.x != null ? source.x : source.left;
-          var top = source.y != null ? source.y : source.top;
-          var rectWidth = source.width;
-          var rectHeight = source.height;
+          let left = source.x;
+          let top = source.y;
+          let rectWidth = source.width;
+          let rectHeight = source.height;
           if (
             left == null ||
             top == null ||
@@ -441,12 +472,12 @@
         }
       }
       keepOutCount = keepOuts.length;
-      for (var index = 0; index < count; index++) contain(index);
+      for (let index = 0; index < count; index++) contain(index);
     }
 
     function updateGuidance(seconds) {
       time += seconds;
-      var t = time;
+      const t = time;
 
       // The anchor drifts in a slow figure-eight, crossing the middle of the
       // page without resting. The heading turns slower still, so the band
@@ -460,267 +491,280 @@
         Math.cos(t * 0.09 + 0.6) * height * 0.09 +
         Math.sin(t * 0.041) * height * 0.025;
 
-      var heading =
+      let heading =
         Math.sin(t * 0.09) * 1.15 + Math.cos(t * 0.033 + 0.8) * 0.55;
       headingX = Math.cos(heading);
       headingY = Math.sin(heading);
+    }
+
+    function addNeighbourForces(index) {
+      const columns = gridCols;
+      const rows = gridRows;
+
+      let gridX = cellX[index];
+      let gridY = cellY[index];
+      let minColumn = gridX > 0 ? gridX - 1 : 0;
+      let maxColumn = gridX < columns - 1 ? gridX + 1 : columns - 1;
+      let minRow = gridY > 0 ? gridY - 1 : 0;
+      let maxRow = gridY < rows - 1 ? gridY + 1 : rows - 1;
+
+      let sepX = 0;
+      let sepY = 0;
+      let sepZ = 0;
+      let aliX = 0;
+      let aliY = 0;
+      let aliZ = 0;
+      let cohX = 0;
+      let cohY = 0;
+      let cohZ = 0;
+      let neighbours = 0;
+
+      columns:
+      for (let row = minRow; row <= maxRow; row++) {
+        let rowStart = cellStarts[row * columns + minColumn];
+        let rowEnd = cellStarts[row * columns + maxColumn + 1];
+        for (let item = rowStart; item < rowEnd; item++) {
+          let j = cellItems[item];
+          if (j === index) continue;
+
+          let dx = x[j] - x[index];
+          let dy = y[j] - y[index];
+          let dz = z[j] - z[index];
+          let distance2 = dx * dx + dy * dy + dz * dz;
+          if (distance2 > perception2) continue;
+
+          if (distance2 < separation2) {
+            let inverse = 1 / (Math.sqrt(distance2) + 0.001);
+            sepX -= dx * inverse;
+            sepY -= dy * inverse;
+            sepZ -= dz * inverse;
+          }
+
+          aliX += vx[j];
+          aliY += vy[j];
+          aliZ += vz[j];
+          cohX += x[j];
+          cohY += y[j];
+          cohZ += z[j];
+          neighbours++;
+
+          if (neighbours >= DEFAULTS.maxNeighbours) break columns;
+        }
+      }
+
+      if (neighbours > 0) {
+        let inverseNeighbours = 1 / neighbours;
+
+        force.x += sepX * DEFAULTS.separationWeight;
+        force.y += sepY * DEFAULTS.separationWeight;
+        force.z += sepZ * DEFAULTS.separationWeight;
+
+        // Align with the neighbours' average velocity, at cruise speed.
+        let averageVX = aliX * inverseNeighbours;
+        let averageVY = aliY * inverseNeighbours;
+        let averageVZ = aliZ * inverseNeighbours;
+        let averageSpeed = Math.sqrt(
+          averageVX * averageVX + averageVY * averageVY + averageVZ * averageVZ
+        );
+        if (averageSpeed > 0.0001) {
+          let alignScale = DEFAULTS.cruiseSpeed / averageSpeed;
+          averageVX *= alignScale;
+          averageVY *= alignScale;
+          averageVZ *= alignScale;
+        }
+        force.x += (averageVX - vx[index]) * DEFAULTS.alignmentWeight;
+        force.y += (averageVY - vy[index]) * DEFAULTS.alignmentWeight;
+        force.z += (averageVZ - vz[index]) * DEFAULTS.alignmentWeight;
+
+        // Cohere toward the neighbours' average position.
+        let cohesionX = cohX * inverseNeighbours - x[index];
+        let cohesionY = cohY * inverseNeighbours - y[index];
+        let cohesionZ = cohZ * inverseNeighbours - z[index];
+        let cohesionLength = Math.sqrt(
+          cohesionX * cohesionX + cohesionY * cohesionY + cohesionZ * cohesionZ
+        );
+        if (cohesionLength > 0.0001) {
+          let cohesionScale = DEFAULTS.cruiseSpeed / cohesionLength;
+          cohesionX *= cohesionScale;
+          cohesionY *= cohesionScale;
+          cohesionZ *= cohesionScale;
+        }
+        force.x += (cohesionX - vx[index]) * DEFAULTS.cohesionWeight;
+        force.y += (cohesionY - vy[index]) * DEFAULTS.cohesionWeight;
+        force.z += (cohesionZ - vz[index]) * DEFAULTS.cohesionWeight;
+      }
+    }
+
+    function addBandHomeForces(index) {
+      // Each cell has a fixed slot along the ribbon and a small offset across
+      // it. The slot follows the wandering anchor and turning heading; a slow
+      // wave travels along the ribbon so the band folds instead of sliding.
+      let along = slot[index] * frame.halfLength;
+      let acrossTarget =
+        across[index] * frame.halfWidth +
+        Math.sin(slot[index] * 5.2 + time * DEFAULTS.bandWaveSpeed + phase[index] * 0.15) *
+          frame.waveAmplitude +
+        Math.sin(time * 0.9 + phase[index]) * DEFAULTS.shimmer;
+
+      let targetX = anchorX + headingX * along - headingY * acrossTarget;
+      let targetY = anchorY + headingY * along + headingX * acrossTarget;
+
+      force.x += (targetX - x[index]) * DEFAULTS.homeSpring;
+      force.y += (targetY - y[index]) * DEFAULTS.homeSpring;
+
+      // A gentle shared drift gives the ribbon a sense of travel; the home
+      // spring keeps it on its slot.
+      force.x +=
+        (headingX * DEFAULTS.cruiseSpeed - vx[index]) * DEFAULTS.migrationWeight;
+      force.y +=
+        (headingY * DEFAULTS.cruiseSpeed - vy[index]) * DEFAULTS.migrationWeight;
+    }
+
+    function addDepthForce(index) {
+      // Each cell keeps a preferred depth lane, so the band has real
+      // thickness and the projection never flattens to one plane.
+      let targetZ =
+        frame.depthMid +
+        lane[index] * frame.depthSpread +
+        Math.sin(time * 0.3 + phase[index]) * frame.depthWave;
+      force.z += (targetZ - z[index]) * DEFAULTS.depthPull;
+    }
+
+    function addKeepOutForces(index) {
+      if (keepOutCount === 0) return;
+
+      // Ease cells away from the measured rectangles in projected space,
+      // converting the screen-space push back into world units. The hard
+      // clamp in contain() is what guarantees the rectangle stays clear.
+      let perspective = project(index);
+      let projectedX = projected.x;
+      let projectedY = projected.y;
+
+      for (let zone = 0; zone < keepOutCount; zone++) {
+        let rect = keepOuts[zone];
+        let closestX =
+          projectedX < rect.x1
+            ? rect.x1
+            : projectedX > rect.x2
+              ? rect.x2
+              : projectedX;
+        let closestY =
+          projectedY < rect.y1
+            ? rect.y1
+            : projectedY > rect.y2
+              ? rect.y2
+              : projectedY;
+        let offsetX = projectedX - closestX;
+        let offsetY = projectedY - closestY;
+        let zoneDistance2 = offsetX * offsetX + offsetY * offsetY;
+
+        if (zoneDistance2 === 0) {
+          // Inside: push toward the nearest edge.
+          let toLeft = projectedX - rect.x1;
+          let toRight = rect.x2 - projectedX;
+          let toTop = projectedY - rect.y1;
+          let toBottom = rect.y2 - projectedY;
+          let pushX = -1;
+          let pushY = 0;
+          let inside = toLeft;
+          if (toRight < inside) {
+            inside = toRight;
+            pushX = 1;
+            pushY = 0;
+          }
+          if (toTop < inside) {
+            inside = toTop;
+            pushX = 0;
+            pushY = -1;
+          }
+          if (toBottom < inside) {
+            inside = toBottom;
+            pushX = 0;
+            pushY = 1;
+          }
+          let insideStrength =
+            DEFAULTS.keepOutSpring * (frame.keepOutMargin + inside);
+          force.x += (pushX * insideStrength) / perspective;
+          force.y += (pushY * insideStrength) / perspective;
+        } else if (zoneDistance2 < frame.keepOutMargin2) {
+          let distance = Math.sqrt(zoneDistance2);
+          let falloff =
+            DEFAULTS.keepOutSpring * (frame.keepOutMargin - distance);
+          force.x += ((offsetX / distance) * falloff) / perspective;
+          force.y += ((offsetY / distance) * falloff) / perspective;
+        }
+      }
+    }
+
+    function addContainmentForces(index) {
+      if (x[index] < frame.marginX)
+        force.x += (frame.marginX - x[index]) * DEFAULTS.boundarySpring;
+      else if (x[index] > width - frame.marginX)
+        force.x -= (x[index] - (width - frame.marginX)) * DEFAULTS.boundarySpring;
+
+      if (y[index] < frame.marginY)
+        force.y += (frame.marginY - y[index]) * DEFAULTS.boundarySpring;
+      else if (y[index] > height - frame.marginY)
+        force.y -= (y[index] - (height - frame.marginY)) * DEFAULTS.boundarySpring;
+    }
+
+    function integrate(index, seconds) {
+      let force2 = force.x * force.x + force.y * force.y + force.z * force.z;
+      if (force2 > DEFAULTS.maxForce * DEFAULTS.maxForce) {
+        let forceScale = DEFAULTS.maxForce / Math.sqrt(force2);
+        force.x *= forceScale;
+        force.y *= forceScale;
+        force.z *= forceScale;
+      }
+
+      vx[index] += force.x * seconds;
+      vy[index] += force.y * seconds;
+      vz[index] += force.z * seconds;
+
+      let speed2 =
+        vx[index] * vx[index] +
+        vy[index] * vy[index] +
+        vz[index] * vz[index];
+      if (speed2 > maxSpeed2) {
+        let speedScale = DEFAULTS.maxSpeed / Math.sqrt(speed2);
+        vx[index] *= speedScale;
+        vy[index] *= speedScale;
+        vz[index] *= speedScale;
+      }
+
+      x[index] += vx[index] * seconds;
+      y[index] += vy[index] * seconds;
+      z[index] += vz[index] * seconds;
     }
 
     function advance(seconds, withNeighbours) {
       updateGuidance(seconds);
       if (withNeighbours) rebuildGrid();
 
-      var columns = gridCols;
-      var rows = gridRows;
-      var marginX = width * DEFAULTS.boundaryMargin;
-      var marginY = height * DEFAULTS.boundaryMargin;
-      var halfLength = Math.min(width, height) * DEFAULTS.bandHalfLength;
-      var halfWidth = Math.min(width, height) * DEFAULTS.bandWidth;
-      var waveAmplitude = Math.min(width, height) * DEFAULTS.bandWave;
-      var waveSpeed = DEFAULTS.bandWaveSpeed;
-      var shimmer = DEFAULTS.shimmer;
-      var homeSpring = DEFAULTS.homeSpring;
-      var maxForce = DEFAULTS.maxForce;
-      var depthMid = depth * 0.5;
-      var depthSpread = depth * DEFAULTS.depthSpread * 0.5;
-      var depthWave = depth * 0.04;
-      var centreX = width * 0.5;
-      var centreY = height * 0.5;
-      var keepOutMargin = DEFAULTS.keepOutMargin;
-      var keepOutMargin2 = keepOutMargin * keepOutMargin;
-      var keepOutSpring = DEFAULTS.keepOutSpring;
+      frame.marginX = width * DEFAULTS.boundaryMargin;
+      frame.marginY = height * DEFAULTS.boundaryMargin;
+      frame.halfLength = Math.min(width, height) * DEFAULTS.bandHalfLength;
+      frame.halfWidth = Math.min(width, height) * DEFAULTS.bandWidth;
+      frame.waveAmplitude = Math.min(width, height) * DEFAULTS.bandWave;
+      frame.depthMid = depth * 0.5;
+      frame.depthSpread = depth * DEFAULTS.depthSpread * 0.5;
+      frame.depthWave = depth * 0.04;
+      frame.centreX = width * 0.5;
+      frame.centreY = height * 0.5;
+      frame.keepOutMargin = DEFAULTS.keepOutMargin;
+      frame.keepOutMargin2 = DEFAULTS.keepOutMargin * DEFAULTS.keepOutMargin;
 
-      for (var i = 0; i < count; i++) {
-        var fx = 0;
-        var fy = 0;
-        var fz = 0;
+      for (let i = 0; i < count; i++) {
+        force.x = 0;
+        force.y = 0;
+        force.z = 0;
 
-        if (withNeighbours) {
-          // --- Neighbourhood -------------------------------------------------
-          var gridX = cellX[i];
-          var gridY = cellY[i];
-          var minColumn = gridX > 0 ? gridX - 1 : 0;
-          var maxColumn = gridX < columns - 1 ? gridX + 1 : columns - 1;
-          var minRow = gridY > 0 ? gridY - 1 : 0;
-          var maxRow = gridY < rows - 1 ? gridY + 1 : rows - 1;
-
-          var sepX = 0;
-          var sepY = 0;
-          var sepZ = 0;
-          var aliX = 0;
-          var aliY = 0;
-          var aliZ = 0;
-          var cohX = 0;
-          var cohY = 0;
-          var cohZ = 0;
-          var neighbours = 0;
-
-          columns:
-          for (var row = minRow; row <= maxRow; row++) {
-            var rowStart = cellStarts[row * columns + minColumn];
-            var rowEnd = cellStarts[row * columns + maxColumn + 1];
-            for (var item = rowStart; item < rowEnd; item++) {
-              var j = cellItems[item];
-              if (j === i) continue;
-
-              var dx = x[j] - x[i];
-              var dy = y[j] - y[i];
-              var dz = z[j] - z[i];
-              var distance2 = dx * dx + dy * dy + dz * dz;
-              if (distance2 > perception2) continue;
-
-              if (distance2 < separation2) {
-                var inverse = 1 / (Math.sqrt(distance2) + 0.001);
-                sepX -= dx * inverse;
-                sepY -= dy * inverse;
-                sepZ -= dz * inverse;
-              }
-
-              aliX += vx[j];
-              aliY += vy[j];
-              aliZ += vz[j];
-              cohX += x[j];
-              cohY += y[j];
-              cohZ += z[j];
-              neighbours++;
-
-              if (neighbours >= DEFAULTS.maxNeighbours) break columns;
-            }
-          }
-
-          if (neighbours > 0) {
-            var inverseNeighbours = 1 / neighbours;
-
-            fx += sepX * DEFAULTS.separationWeight;
-            fy += sepY * DEFAULTS.separationWeight;
-            fz += sepZ * DEFAULTS.separationWeight;
-
-            // Align with the neighbours' average velocity, at cruise speed.
-            var averageVX = aliX * inverseNeighbours;
-            var averageVY = aliY * inverseNeighbours;
-            var averageVZ = aliZ * inverseNeighbours;
-            var averageSpeed = Math.sqrt(
-              averageVX * averageVX + averageVY * averageVY + averageVZ * averageVZ
-            );
-            if (averageSpeed > 0.0001) {
-              var alignScale = DEFAULTS.cruiseSpeed / averageSpeed;
-              averageVX *= alignScale;
-              averageVY *= alignScale;
-              averageVZ *= alignScale;
-            }
-            fx += (averageVX - vx[i]) * DEFAULTS.alignmentWeight;
-            fy += (averageVY - vy[i]) * DEFAULTS.alignmentWeight;
-            fz += (averageVZ - vz[i]) * DEFAULTS.alignmentWeight;
-
-            // Cohere toward the neighbours' average position.
-            var cohesionX = cohX * inverseNeighbours - x[i];
-            var cohesionY = cohY * inverseNeighbours - y[i];
-            var cohesionZ = cohZ * inverseNeighbours - z[i];
-            var cohesionLength = Math.sqrt(
-              cohesionX * cohesionX +
-                cohesionY * cohesionY +
-                cohesionZ * cohesionZ
-            );
-            if (cohesionLength > 0.0001) {
-              var cohesionScale = DEFAULTS.cruiseSpeed / cohesionLength;
-              cohesionX *= cohesionScale;
-              cohesionY *= cohesionScale;
-              cohesionZ *= cohesionScale;
-            }
-            fx += (cohesionX - vx[i]) * DEFAULTS.cohesionWeight;
-            fy += (cohesionY - vy[i]) * DEFAULTS.cohesionWeight;
-            fz += (cohesionZ - vz[i]) * DEFAULTS.cohesionWeight;
-          }
-        }
-
-        // --- Band home -----------------------------------------------------
-        // Each cell has a fixed slot along the ribbon and a small offset across
-        // it. The slot follows the wandering anchor and turning heading; a slow
-        // wave travels along the ribbon so the band folds instead of sliding.
-        var along = slot[i] * halfLength;
-        var acrossTarget =
-          across[i] * halfWidth +
-          Math.sin(slot[i] * 5.2 + time * waveSpeed + phase[i] * 0.15) *
-            waveAmplitude +
-          Math.sin(time * 0.9 + phase[i]) * shimmer;
-
-        var targetX = anchorX + headingX * along - headingY * acrossTarget;
-        var targetY = anchorY + headingY * along + headingX * acrossTarget;
-
-        fx += (targetX - x[i]) * homeSpring;
-        fy += (targetY - y[i]) * homeSpring;
-
-        // A gentle shared drift gives the ribbon a sense of travel; the home
-        // spring keeps it on its slot.
-        fx += (headingX * DEFAULTS.cruiseSpeed - vx[i]) * DEFAULTS.migrationWeight;
-        fy += (headingY * DEFAULTS.cruiseSpeed - vy[i]) * DEFAULTS.migrationWeight;
-
-        // --- Depth ---------------------------------------------------------
-        // Each cell keeps a preferred depth lane, so the band has real
-        // thickness and the projection never flattens to one plane.
-        var targetZ =
-          depthMid +
-          lane[i] * depthSpread +
-          Math.sin(time * 0.3 + phase[i]) * depthWave;
-        fz += (targetZ - z[i]) * DEFAULTS.depthPull;
-
-        // --- Keep-out zones -----------------------------------------------
-        // Ease cells away from the measured rectangles in projected space,
-        // converting the screen-space push back into world units. The hard
-        // clamp in contain() is what guarantees the rectangle stays clear.
-        if (keepOutCount > 0) {
-          var perspective = perspectiveFor(i);
-          var projectedX = centreX + (x[i] - centreX) * perspective;
-          var projectedY = centreY + (y[i] - centreY) * perspective;
-
-          for (var zone = 0; zone < keepOutCount; zone++) {
-            var rect = keepOuts[zone];
-            var closestX =
-              projectedX < rect.x1
-                ? rect.x1
-                : projectedX > rect.x2
-                  ? rect.x2
-                  : projectedX;
-            var closestY =
-              projectedY < rect.y1
-                ? rect.y1
-                : projectedY > rect.y2
-                  ? rect.y2
-                  : projectedY;
-            var offsetX = projectedX - closestX;
-            var offsetY = projectedY - closestY;
-            var distance2 = offsetX * offsetX + offsetY * offsetY;
-
-            if (distance2 === 0) {
-              // Inside: push toward the nearest edge.
-              var toLeft = projectedX - rect.x1;
-              var toRight = rect.x2 - projectedX;
-              var toTop = projectedY - rect.y1;
-              var toBottom = rect.y2 - projectedY;
-              var pushX = -1;
-              var pushY = 0;
-              var inside = toLeft;
-              if (toRight < inside) {
-                inside = toRight;
-                pushX = 1;
-                pushY = 0;
-              }
-              if (toTop < inside) {
-                inside = toTop;
-                pushX = 0;
-                pushY = -1;
-              }
-              if (toBottom < inside) {
-                inside = toBottom;
-                pushX = 0;
-                pushY = 1;
-              }
-              var insideStrength =
-                keepOutSpring * (keepOutMargin + inside);
-              fx += (pushX * insideStrength) / perspective;
-              fy += (pushY * insideStrength) / perspective;
-            } else if (distance2 < keepOutMargin2) {
-              var distance = Math.sqrt(distance2);
-              var falloff = keepOutSpring * (keepOutMargin - distance);
-              fx += ((offsetX / distance) * falloff) / perspective;
-              fy += ((offsetY / distance) * falloff) / perspective;
-            }
-          }
-        }
-
-        // --- Soft containment ---------------------------------------------
-        if (x[i] < marginX) fx += (marginX - x[i]) * DEFAULTS.boundarySpring;
-        else if (x[i] > width - marginX)
-          fx -= (x[i] - (width - marginX)) * DEFAULTS.boundarySpring;
-
-        if (y[i] < marginY) fy += (marginY - y[i]) * DEFAULTS.boundarySpring;
-        else if (y[i] > height - marginY)
-          fy -= (y[i] - (height - marginY)) * DEFAULTS.boundarySpring;
-
-        // --- Integrate -----------------------------------------------------
-        var force2 = fx * fx + fy * fy + fz * fz;
-        if (force2 > maxForce * maxForce) {
-          var forceScale = maxForce / Math.sqrt(force2);
-          fx *= forceScale;
-          fy *= forceScale;
-          fz *= forceScale;
-        }
-
-        vx[i] += fx * seconds;
-        vy[i] += fy * seconds;
-        vz[i] += fz * seconds;
-
-        var speed2 = vx[i] * vx[i] + vy[i] * vy[i] + vz[i] * vz[i];
-        if (speed2 > maxSpeed2) {
-          var speedScale = DEFAULTS.maxSpeed / Math.sqrt(speed2);
-          vx[i] *= speedScale;
-          vy[i] *= speedScale;
-          vz[i] *= speedScale;
-        }
-
-        x[i] += vx[i] * seconds;
-        y[i] += vy[i] * seconds;
-        z[i] += vz[i] * seconds;
+        if (withNeighbours) addNeighbourForces(i);
+        addBandHomeForces(i);
+        addDepthForce(i);
+        if (keepOutCount > 0) addKeepOutForces(i);
+        addContainmentForces(i);
+        integrate(i, seconds);
         contain(i);
       }
     }
@@ -731,7 +775,7 @@
       if (paused || hidden) return;
       sampleFrame(dt);
       // Guard against tab-return jumps and malformed clocks.
-      var seconds = dt > 0 && dt < 0.1 ? dt : dt >= 0.1 ? 0.1 : 0;
+      let seconds = dt > 0 && dt < 0.1 ? dt : dt >= 0.1 ? 0.1 : 0;
       if (seconds > 0) advance(seconds, true);
     }
 
@@ -752,50 +796,47 @@
       // alone can gather the cells, so the warm-up skips the neighbour grid
       // and stays cheap even at full density. The number of steps is bounded
       // so a large density cannot stall the page for long.
-      var remaining = seconds > 0 ? seconds : 0;
-      var steps = 0;
+      let remaining = seconds > 0 ? seconds : 0;
+      let steps = 0;
       while (remaining > 0 && steps < DEFAULTS.maxWarmUpSteps) {
-        var slice =
+        let slice =
           remaining < DEFAULTS.warmUpStep ? remaining : DEFAULTS.warmUpStep;
         advance(slice, false);
         remaining -= slice;
         steps++;
       }
-      return steps;
     }
 
     function resize(nextWidth, nextHeight) {
       width = Math.max(1, nextWidth || 1);
       height = Math.max(1, nextHeight || 1);
       allocateGrid();
-      for (var i = 0; i < count; i++) contain(i);
+      for (let i = 0; i < count; i++) contain(i);
     }
 
     function eachPosition(callback) {
-      var centreX = width * 0.5;
-      var centreY = height * 0.5;
-      var span = 1 - farthestPerspective;
+      const span = 1 - farthestPerspective;
 
-      for (var i = 0; i < count; i++) {
-        var perspective = perspectiveFor(i);
+      for (let i = 0; i < count; i++) {
+        let perspective = project(i);
 
-        var nearness =
+        let nearness =
           span > 0.0001 ? (perspective - farthestPerspective) / span : 1;
-        var scale = DEFAULTS.sizeMin + (1 - DEFAULTS.sizeMin) * nearness;
-        var alpha = DEFAULTS.alphaMin + (1 - DEFAULTS.alphaMin) * nearness;
+        let scale = DEFAULTS.sizeMin + (1 - DEFAULTS.sizeMin) * nearness;
+        // Fold the distance across the ribbon into the opacity: core cells
+        // stay dark and the edges fade out, without any texture asset.
+        let feather = 1 - DEFAULTS.edgeFeather * Math.abs(across[i]);
+        let alpha =
+          (DEFAULTS.alphaMin + (1 - DEFAULTS.alphaMin) * nearness) * feather;
 
-        callback(
-          centreX + (x[i] - centreX) * perspective,
-          centreY + (y[i] - centreY) * perspective,
-          i,
-          scale,
-          alpha
-        );
+        // Five positional arguments are deliberate: a record per cell would
+        // allocate inside the frame loop, which the spec forbids.
+        callback(projected.x, projected.y, i, scale, alpha);
       }
     }
 
     allocateGrid();
-    for (var index = 0; index < count; index++) place(index);
+    for (let index = 0; index < count; index++) place(index);
 
     return {
       get count() {
@@ -812,5 +853,10 @@
     };
   }
 
-  return { create: create, defaults: DEFAULTS, inkForTheme: inkForTheme };
+  return {
+    create: create,
+    defaults: DEFAULTS,
+    isDarkTheme: isDarkTheme,
+    inkForTheme: inkForTheme,
+  };
 });

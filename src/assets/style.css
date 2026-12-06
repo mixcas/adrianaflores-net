@@ -400,6 +400,34 @@ samp {
   outline-offset: 2px;
 }
 
+/* Shared quiet icon-button treatment for the theme and flock controls. */
+.theme-toggle,
+.flock-pause {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--space-6);
+  height: var(--space-6);
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-ink-soft);
+  cursor: pointer;
+}
+
+.theme-toggle:hover,
+.flock-pause:hover {
+  color: var(--color-ink-strong);
+}
+
+.theme-toggle:focus-visible,
+.flock-pause:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
 :root[data-theme="dark"] .theme-toggle svg {
   transform: rotate(180deg);
 }
@@ -789,24 +817,9 @@ samp {
   }
 }
 
-/* Quiet pause control beside the theme toggle. Same 32px target, round shape
-   and focus ring as the toggle; it starts hidden in the markup and the page
-   script reveals it only when the flock can actually run. */
-.flock-pause {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--space-6);
-  height: var(--space-6);
-  flex-shrink: 0;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: none;
-  color: var(--color-ink-soft);
-  cursor: pointer;
-}
-
+/* Quiet pause control beside the theme toggle. Its target, hover and focus
+   treatment are shared with the toggle above; it starts hidden in the markup
+   and the page script reveals it only when the flock can actually run. */
 .flock-pause[hidden] {
   display: none;
 }
@@ -815,15 +828,6 @@ samp {
   display: block;
   width: 1.25rem;
   height: 1.25rem;
-}
-
-.flock-pause:hover {
-  color: var(--color-ink-strong);
-}
-
-.flock-pause:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 2px;
 }
 
 @media (prefers-reduced-motion: reduce) {
