@@ -62,7 +62,7 @@ describe("Theme - switcher", () => {
     const button = sidebar.match(/<button[^>]*class="theme-toggle"[^>]*>/);
     assert.ok(button, "Theme toggle button should exist");
     assert.ok(/type="button"/.test(button[0]), "Toggle should not submit a form");
-    assert.ok(/aria-pressed="false"/.test(button[0]), "Toggle should start unpressed");
+    assert.ok(/aria-pressed="true"/.test(button[0]), "Toggle should start pressed in the dark default");
   });
 
   test("theme is applied before the stylesheet loads", () => {
@@ -75,16 +75,16 @@ describe("Theme - switcher", () => {
       "First visit should not follow the system preference"
     );
     assert.ok(
-      head.includes("theme = 'light'"),
-      "First visit should default to the light theme"
+      head.includes("theme = 'dark'"),
+      "First visit should default to the dark theme"
     );
     assert.ok(
       head.indexOf("localStorage.getItem('theme')") < head.indexOf("/assets/style.css"),
       "Theme script should run before the stylesheet so nothing flashes"
     );
     assert.ok(
-      head.includes('<meta name="theme-color" content="#ffffff">'),
-      "Browser chrome should have a theme colour"
+      head.includes('<meta name="theme-color" content="#141414">'),
+      "Browser chrome should start with the dark theme colour"
     );
   });
 
