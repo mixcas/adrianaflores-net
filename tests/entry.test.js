@@ -19,8 +19,8 @@ describe("Entry page structure", () => {
 
   test("entry page displays body content rendered from markdown", () => {
     const html = readHtml("proyectos/corteza-liquida/index.html");
-    assert.ok(html.includes("LaNao"), "Entry page should contain the body content");
-    assert.ok(html.includes("Mexico City"), "Entry page should contain location from body");
+    assert.ok(html.includes("Sonia Bandura"), "Entry page should contain the body content");
+    assert.ok(html.includes("Ciudad de México"), "Entry page should contain the venue and dates");
   });
 
   test("entry page has entry semantic structure", () => {
@@ -89,8 +89,44 @@ describe("Entry page with images", () => {
   });
 
   test("entry without images does not render images section", () => {
-    const html = readHtml("proyectos/corteza-liquida/index.html");
+    const html = readHtml("proyectos/y-la-tierra-se-levanta/index.html");
     assert.ok(!html.includes("entry-images"), "Entry without images should not have images section");
+  });
+});
+
+describe("Entry page with video", () => {
+  test("video shortcode renders a controlled video with a poster", () => {
+    const html = readHtml("proyectos/mineralia-indisciplinada/index.html");
+    assert.ok(html.includes('<figure class="entry-video">'), "Should render the video figure");
+    assert.ok(html.includes("<video controls playsinline"), "Should render a controlled video");
+    assert.ok(
+      html.includes('preload="metadata"'),
+      "Video should not preload the whole file"
+    );
+    assert.ok(
+      html.includes('poster="/uploads/proyectos/mineralia-indisciplinada/'),
+      "Video should use its poster image"
+    );
+    assert.ok(
+      html.includes('src="/uploads/proyectos/mineralia-indisciplinada/Reel_chopo_audio.mp4"'),
+      "Video should point at its source file"
+    );
+    assert.ok(!/<video[^>]*autoplay/.test(html), "Mineralia's video should not autoplay");
+  });
+
+  test("video flags turn on autoplay, loop and muted", () => {
+    const html = readHtml("proyectos/y-las-entranas-gritaron/index.html");
+    assert.ok(
+      /<video[^>]*autoplay[^>]*loop[^>]*muted[^>]*>/.test(html),
+      "Video should autoplay, loop and be muted"
+    );
+  });
+
+  test("English entry pages render their videos too", () => {
+    const mineralia = readHtml("en/projects/mineralia-indisciplinada/index.html");
+    const entranas = readHtml("en/projects/y-las-entranas-gritaron/index.html");
+    assert.ok(mineralia.includes('<figure class="entry-video">'), "English Mineralia should render video");
+    assert.ok(entranas.includes('<figure class="entry-video">'), "English Y las entrañas should render video");
   });
 });
 

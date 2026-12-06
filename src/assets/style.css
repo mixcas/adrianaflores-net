@@ -567,7 +567,8 @@ samp {
   margin: var(--space-6) 0 var(--space-6) calc(var(--text-inset) * -1);
 }
 
-.entry-body figure img {
+.entry-body figure img,
+.entry-body figure video {
   max-width: 100%;
   height: auto;
   display: block;
