@@ -18,8 +18,9 @@
   var context = canvas.getContext("2d");
   if (!context) return;
 
+  var settings = window.FlockCore.defaults;
   var SPRITE_SIZE = 32; // offscreen soft-edged disc
-  var CELL_SIZE = 8; // drawn size in CSS pixels
+  var CELL_SIZE = settings.cellSize;
 
   var width = 0;
   var height = 0;
@@ -28,7 +29,7 @@
   var lastFrame = 0;
 
   // Read the active theme's ink token. Theme changes are picked up in a later
-  // ticket; the walking skeleton only needs the colour it mounted with.
+  // ticket; this ticket only needs the colour it mounted with.
   function inkColour() {
     var value = window
       .getComputedStyle(document.documentElement)
@@ -85,17 +86,19 @@
     if (simulation) simulation.resize(width, height);
   }
 
+  // Defined once so the frame loop passes the same function every frame and
+  // allocates nothing while drawing.
+  function drawCell(x, y, index, scale, alpha) {
+    var size = CELL_SIZE * scale;
+    if (size < 0.4) return;
+    context.globalAlpha = alpha;
+    context.drawImage(sprite, x - size / 2, y - size / 2, size, size);
+  }
+
   function draw() {
     context.clearRect(0, 0, width, height);
-    simulation.eachPosition(function (x, y) {
-      context.drawImage(
-        sprite,
-        x - CELL_SIZE / 2,
-        y - CELL_SIZE / 2,
-        CELL_SIZE,
-        CELL_SIZE
-      );
-    });
+    simulation.eachPosition(drawCell);
+    context.globalAlpha = 1;
   }
 
   function tick(now) {
@@ -106,15 +109,29 @@
     window.requestAnimationFrame(tick);
   }
 
+  // The band is formed synchronously before the first paint. Restart the
+  // stylesheet's fade afterwards, so the visitor never sees the cells gather.
+  function restartFade() {
+    if (typeof layer.getAnimations !== "function") return;
+    var animations = layer.getAnimations();
+    for (var i = 0; i < animations.length; i++) {
+      animations[i].currentTime = 0;
+    }
+  }
+
   measure();
   sprite = buildSprite();
+
+  var smallScreen = window.matchMedia("(max-width: 768px)").matches;
   simulation = window.FlockCore.create({
     seed: Date.now(),
     width: width,
     height: height,
-    count: 1,
+    count: smallScreen ? settings.countSmall : settings.countDesktop,
   });
+  simulation.warmUp(settings.warmUpSeconds);
 
+  restartFade();
   window.addEventListener("resize", measure);
   window.requestAnimationFrame(tick);
 })();
