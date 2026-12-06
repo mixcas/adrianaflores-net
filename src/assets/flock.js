@@ -27,6 +27,24 @@
   var sprite = null;
   var simulation = null;
   var lastFrame = 0;
+  var paused = false;
+  var pauseButton = document.querySelector(".flock-pause");
+
+  // The pause choice follows the theme preference: the same try/catch around
+  // local storage, under its own key, so a saved pause survives a visit.
+  function storedPause() {
+    try {
+      return localStorage.getItem("flock-paused") === "true";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function storePause(value) {
+    try {
+      localStorage.setItem("flock-paused", value ? "true" : "false");
+    } catch (e) {}
+  }
 
   function currentTheme() {
     return document.documentElement.getAttribute("data-theme") === "dark"
@@ -108,11 +126,22 @@
   }
 
   function tick(now) {
+    // Keep the clock current while paused too, so resuming continues from the
+    // held frame without a jump.
     var elapsed = lastFrame ? (now - lastFrame) / 1000 : 0;
     lastFrame = now;
-    simulation.step(elapsed);
-    draw();
+    if (!paused) {
+      simulation.step(elapsed);
+      draw();
+    }
     window.requestAnimationFrame(tick);
+  }
+
+  function setPaused(value) {
+    paused = value;
+    if (paused) simulation.pause();
+    else simulation.resume();
+    if (pauseButton) pauseButton.setAttribute("aria-pressed", String(paused));
   }
 
   // The band is formed synchronously before the first paint. Restart the
@@ -137,7 +166,24 @@
   });
   simulation.warmUp(settings.warmUpSeconds);
 
+  // Draw the held frame before revealing anything, so a remembered pause
+  // opens on a formed flock rather than an empty layer.
+  paused = storedPause();
+  if (paused) simulation.pause();
+  draw();
+
   restartFade();
+
+  // The control is revealed only once the animation can actually run.
+  if (pauseButton) {
+    pauseButton.setAttribute("aria-pressed", String(paused));
+    pauseButton.addEventListener("click", function () {
+      setPaused(!paused);
+      storePause(paused);
+    });
+    pauseButton.hidden = false;
+  }
+
   window.addEventListener("resize", measure);
 
   // The theme toggle changes data-theme but emits no event. The sprite bakes

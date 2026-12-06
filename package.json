@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "eleventy --serve",
     "build": "rm -rf _site && ELEVENTY_ENV=production eleventy",
-    "test": "rm -rf _site && eleventy && node --test tests/entry.test.js tests/category-list.test.js tests/mobile-nav.test.js tests/bilingual.test.js tests/layout.test.js tests/about-contact.test.js tests/draft.test.js tests/typography.test.js tests/theme.test.js tests/semantics.test.js tests/flock.test.js tests/flock-core.test.js tests/flock-murmuration.test.js tests/flock-theme.test.js",
+    "test": "rm -rf _site && eleventy && node --test tests/entry.test.js tests/category-list.test.js tests/mobile-nav.test.js tests/bilingual.test.js tests/layout.test.js tests/about-contact.test.js tests/draft.test.js tests/typography.test.js tests/theme.test.js tests/semantics.test.js tests/flock.test.js tests/flock-core.test.js tests/flock-murmuration.test.js tests/flock-theme.test.js tests/flock-pause.test.js tests/flock-pause-core.test.js",
     "test:prod": "rm -rf _site && ELEVENTY_ENV=production eleventy && node --test tests/draft-prod.test.js",
     "test:all": "npm test && npm run test:prod"
   },
