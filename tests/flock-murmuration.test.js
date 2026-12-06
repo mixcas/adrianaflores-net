@@ -186,10 +186,19 @@ describe("Flock core - perspective depth", () => {
     });
     simulation.warmUp(2);
 
+    // The shipped defaults may deliberately flatten cell size (sizeMin: 1).
+    // Exercise the perspective sizing with a temporary spread so the
+    // mechanism stays covered independently of the current tuning.
     const samples = [];
-    simulation.eachPosition((x, y, index, scale, alpha) => {
-      samples.push({ scale, alpha });
-    });
+    const originalSizeMin = FlockCore.defaults.sizeMin;
+    FlockCore.defaults.sizeMin = 0.5;
+    try {
+      simulation.eachPosition((x, y, index, scale, alpha) => {
+        samples.push({ scale, alpha });
+      });
+    } finally {
+      FlockCore.defaults.sizeMin = originalSizeMin;
+    }
 
     let minScale = Infinity;
     let maxScale = -Infinity;
@@ -264,9 +273,18 @@ describe("Flock core - cloud feathering", () => {
     const cells = positions(simulation);
     const offsets = radialOffsets(cells);
     const samples = [];
-    simulation.eachPosition((x, y, index, scale, alpha) => {
-      samples.push({ index, scale, alpha, offset: offsets[index] });
-    });
+    const originalSizeMin = FlockCore.defaults.sizeMin;
+    const originalFeather = FlockCore.defaults.edgeFeather;
+    FlockCore.defaults.sizeMin = 0.5;
+    FlockCore.defaults.edgeFeather = 0.75;
+    try {
+      simulation.eachPosition((x, y, index, scale, alpha) => {
+        samples.push({ index, scale, alpha, offset: offsets[index] });
+      });
+    } finally {
+      FlockCore.defaults.sizeMin = originalSizeMin;
+      FlockCore.defaults.edgeFeather = originalFeather;
+    }
 
     // Compare core and edge cells at the same depth, so the depth falloff
     // cannot account for the difference.
@@ -325,9 +343,9 @@ describe("Flock core - determinism", () => {
   test("the defaults carry the desktop and small-screen densities", () => {
     assert.ok(FlockCore.defaults, "The tuning block should be reachable from the page script");
     assert.ok(
-      FlockCore.defaults.countDesktop >= 8000 &&
-        FlockCore.defaults.countDesktop <= 12000,
-      "Desktop should carry roughly ten thousand cells"
+      FlockCore.defaults.countDesktop >= 12000 &&
+        FlockCore.defaults.countDesktop <= 16000,
+      "Desktop should carry a dense flock of more than ten thousand cells"
     );
     assert.ok(
       FlockCore.defaults.countSmall < FlockCore.defaults.countDesktop,

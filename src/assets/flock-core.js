@@ -21,57 +21,57 @@
   // size and warm-up values from this block so the flock can be adjusted in
   // one place without touching the simulation or the renderer.
   const DEFAULTS = {
-    // Density: about ten thousand cells on desktop, fewer on small screens.
-    countDesktop: 10000,
+    // Density: a dense desktop flock, fewer cells on small screens.
+    countDesktop: 13500,
     countSmall: 3000,
 
     // Rendering size of the nearest cell, in CSS pixels.
-    cellSize: 2.6,
+    cellSize: 2.2,
 
     // Local flocking, in world pixels and seconds.
-    perception: 32,
-    separation: 9,
-    maxSpeed: 62,
-    cruiseSpeed: 34,
-    maxForce: 130,
-    maxNeighbours: 8,
-    separationWeight: 1.5,
-    alignmentWeight: 0.7,
-    cohesionWeight: 0.18,
+    perception: 25,
+    separation: 27,
+    maxSpeed: 28,
+    cruiseSpeed: 0,
+    maxForce: 355,
+    maxNeighbours: 24,
+    separationWeight: 2.65,
+    alignmentWeight: 0.05,
+    cohesionWeight: 1.05,
 
     // The flock home: a loose cloud around a slowly wandering anchor. The
     // radius and depth are fractions; cells are only pushed back when they
     // leave the cloud, so they stay free to churn inside it.
-    cloudRadius: 0.2,
-    cloudDepth: 0.45,
-    cloudSpring: 0.8,
-    cloudSwirl: 0.06,
-    anchorWanderX: 0.18,
-    anchorWanderY: 0.14,
-    migrationWeight: 0.08,
+    cloudRadius: 0.43,
+    cloudDepth: 0.23,
+    cloudSpring: 1.95,
+    cloudSwirl: 0.13,
+    anchorWanderX: 0.33,
+    anchorWanderY: 0.175,
+    migrationWeight: 0.84,
 
     // Turbulence: a slow, spatial curl that keeps the cloud churning. Raise
     // the amplitude or lower scale for a wilder flock.
-    turbulence: 8,
-    turbulenceScale: 0.012,
-    turbulenceSpeed: 0.55,
+    turbulence: 21.5,
+    turbulenceScale: 0.042,
+    turbulenceSpeed: 1.57,
 
     // Soft containment volume, as a fraction of each viewport axis.
-    boundaryMargin: 0.06,
-    boundarySpring: 2,
+    boundaryMargin: 0.005,
+    boundarySpring: 1.3,
 
     // Depth volume and perspective. z runs from 0 (nearest) to depth.
     depth: 620,
-    camera: 1250,
+    camera: 3000,
     depthDrift: 12,
 
     // Size and opacity falloff for far cells.
-    sizeMin: 0.5,
-    alphaMin: 0.14,
+    sizeMin: 1,
+    alphaMin: 0.09,
 
     // Feathering across the cloud: the core stays fully opaque and the alpha
     // falls off toward the edges, so the flock has no hard border.
-    edgeFeather: 0.75,
+    edgeFeather: 0.23,
 
     // The cloud is formed before the first paint, then the CSS fade starts.
     warmUpSeconds: 3,
@@ -169,6 +169,8 @@
       depthMid: 0,
       centreX: 0,
       centreY: 0,
+      centroidX: 0,
+      centroidY: 0,
       separation2: 0,
       maxSpeed2: 0,
     };
@@ -555,6 +557,8 @@
       frame.separation2 = DEFAULTS.separation * DEFAULTS.separation;
       frame.maxSpeed2 = DEFAULTS.maxSpeed * DEFAULTS.maxSpeed;
 
+      let centroidX = 0;
+      let centroidY = 0;
       for (let i = 0; i < count; i++) {
         force.x = 0;
         force.y = 0;
@@ -566,7 +570,11 @@
         addContainmentForces(i);
         integrate(i, seconds);
         contain(i);
+        centroidX += x[i];
+        centroidY += y[i];
       }
+      frame.centroidX = centroidX / count;
+      frame.centroidY = centroidY / count;
     }
 
     function step(dt) {
@@ -617,6 +625,8 @@
     function eachPosition(callback) {
       const span = 1 - farthestPerspective;
       const radius = Math.min(width, height) * DEFAULTS.cloudRadius;
+      const centreX = frame.centroidX || width * 0.5;
+      const centreY = frame.centroidY || height * 0.5;
 
       for (let i = 0; i < count; i++) {
         let perspective = project(i);
@@ -626,8 +636,8 @@
         let scale = DEFAULTS.sizeMin + (1 - DEFAULTS.sizeMin) * nearness;
         // Fold the distance from the cloud's centre into the opacity: core
         // cells stay dark and the edges fade out, without any texture asset.
-        let dx = x[i] - anchorX;
-        let dy = y[i] - anchorY;
+        let dx = x[i] - centreX;
+        let dy = y[i] - centreY;
         let radial = Math.min(1, Math.sqrt(dx * dx + dy * dy) / radius);
         let feather = 1 - DEFAULTS.edgeFeather * radial;
         let alpha =
