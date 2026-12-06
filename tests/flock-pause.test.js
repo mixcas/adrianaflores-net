@@ -91,6 +91,11 @@ describe("Flock pause - styles", () => {
       /filter:\s*drop-shadow\(/,
       "The pause glyph should take the same glow as the theme glyph"
     );
+    assert.match(
+      icon,
+      /color:\s*var\(--color-glow-ink\)/,
+      "The pause glyph should use the display glow ink"
+    );
 
     const focus = declarationsFor(css, ".flock-pause:focus-visible");
     assert.match(focus, /outline:\s*2px solid currentColor/, "Focus should mirror the toggle");
