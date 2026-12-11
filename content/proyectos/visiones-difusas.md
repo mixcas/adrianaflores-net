@@ -1,9 +1,10 @@
 ---
 title: Visiones difusas
-layout: entry
 date: 2026-03-07
+draft: false
 images:
   - src: /uploads/_21A8201.jpg
+    alt: "Foto: Ramiro Chávez "
   - src: /uploads/Visiones difusas/_21A8216.jpg
   - src: /uploads/Visiones difusas/_21A8114 (1).jpg
   - src: /uploads/Visiones difusas/_21A8106.jpg
