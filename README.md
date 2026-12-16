@@ -16,6 +16,7 @@ npm run build   # one-off production build into _site/
 
 ```
 content/
+├── content.json                Default `layout: entry` for content templates
 ├── index.njk                   Home (template only)            → /
 ├── sobre-mi.md                 About (Spanish)                 → /sobre-mi/
 ├── contacto.md                 Contact (Spanish)               → /contacto/
@@ -41,6 +42,8 @@ GLOSSARY.md                     Canonical terminology
 
 - Spanish is the default language at `/`; English lives under `/en/`.
 - Posts have `title`, `date`, optional `draft`, optional `externalUrl`, `images` (each with `src` and `alt`), and `body` (rich text stored below the front matter). About and Contact have `title`, `images`, and `body`.
+- Entry pages get their `layout: entry` from `content/content.json` (template front matter can still override it). Don't rely on per-file `layout` fields: Pages CMS rewrites frontmatter from the fields declared in `.pages.yml` and drops undeclared keys.
+- Pages CMS's rich-text editor escapes Markdown punctuation such as underscores in body text (`Reel\_chopo\_audio.mp4`). The Markdown preprocessor in `eleventy.config.js` strips those escapes inside Liquid tags (`{% ... %}`) before parsing, so shortcodes like `{% video ... %}` keep working after a CMS save.
 - Translation pairs use the same filename stem in both language folders. The section slugs are translated (`/conferencias-talleres/` ↔ `/en/talks-workshops/`).
 - `prensa` / `press` holds external articles and interviews *about* Adriana.
 - Both home pages are template-only and list every item in the four collections. They also carry the site's only motion, the decorative homepage flock described below; interior pages stay still.

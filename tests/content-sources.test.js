@@ -2,9 +2,11 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const { readHtml } = require("./helpers");
+const { readHtml, getSidebar, getTopBar, getContentArea } = require("./helpers");
 
-const contentDir = path.join(__dirname, "..", "content");
+const rootDir = path.join(__dirname, "..");
+const contentDir = path.join(rootDir, "content");
+const uploadsDir = path.join(rootDir, "src", "uploads");
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -33,6 +35,20 @@ describe("Content source safety", () => {
       `Liquid tags contain backslash-escaped punctuation (Pages CMS does this):\n${broken.join("\n")}`
     );
   });
+
+  test("video shortcode sources resolve to uploaded files", () => {
+    const missing = [];
+    for (const file of markdownFiles) {
+      const text = fs.readFileSync(file, "utf-8");
+      for (const match of text.matchAll(/\{%\s*video\s+"([^"]+)"/g)) {
+        const src = match[1];
+        if (!fs.existsSync(path.join(uploadsDir, src.replace(/^\/uploads\//, "")))) {
+          missing.push(`${path.relative(contentDir, file)}: ${src}`);
+        }
+      }
+    }
+    assert.deepStrictEqual(missing, [], `Missing video uploads:\n${missing.join("\n")}`);
+  });
 });
 
 describe("Markdown entries render inside the site layout", () => {
@@ -48,24 +64,11 @@ describe("Markdown entries render inside the site layout", () => {
         missing.push(`${output} was not built`);
         continue;
       }
-      if (
-        !html.includes('<nav class="sidebar"') ||
-        !html.includes('<header class="top-bar"') ||
-        !html.includes('<main class="content-area"')
-      ) {
-        missing.push(`${output} is missing the base layout`);
+      const contentArea = getContentArea(html);
+      if (!getSidebar(html) || !getTopBar(html) || !contentArea.includes('<article class="entry"')) {
+        missing.push(`${output} is missing the base or entry layout`);
       }
     }
     assert.deepStrictEqual(missing, [], missing.join("\n"));
-  });
-
-  test("mineralia indisciplinada renders its video with the real filename", () => {
-    const html = readHtml("proyectos/mineralia-indisciplinada/index.html");
-    assert.ok(
-      html.includes(
-        '<source src="/uploads/proyectos/mineralia-indisciplinada/Reel_chopo_audio.mp4" type="video/mp4">'
-      ),
-      "Video shortcode should point at Reel_chopo_audio.mp4 without escapes"
-    );
   });
 });

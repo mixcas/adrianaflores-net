@@ -55,8 +55,12 @@ describe("Textos category page", () => {
     const contentArea = extractBetween(html, '<main class="content-area">', "</main>");
     
     // Extract all entry titles in order. Draft entries append a draft-label
-    // span inside the heading, so match only the title text.
-    const titleMatches = [...contentArea.matchAll(/<h2 class="entry-title">(?:<a[^>]*>)?([^<]+)/g)];
+    // span inside the heading, so allow for that before the closing tag.
+    const titleMatches = [
+      ...contentArea.matchAll(
+        /<h2 class="entry-title">(?:<a[^>]*>)?([^<]+)(?:<\/a>)?(?: <span class="draft-label">[^<]*<\/span>)?<\/h2>/g
+      ),
+    ];
     const titles = titleMatches.map(m => m[1]);
     
     // Find indices of specific entries

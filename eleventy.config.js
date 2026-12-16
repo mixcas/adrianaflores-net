@@ -32,7 +32,7 @@ module.exports = function (eleventyConfig) {
   // removed, the tag argument fails Liquid's lexer and the build aborts.)
   eleventyConfig.addPreprocessor("unescape-liquid-arguments", "md", function (data, content) {
     const unescape = (text) => text.replace(/\\([!-/:-@[-`{-~])/g, "$1");
-    return content.replace(/\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}/g, unescape);
+    return content.replace(/\{%[\s\S]*?%\}/g, unescape);
   });
 
   // Video shortcode for entries that need a video inside their body:
