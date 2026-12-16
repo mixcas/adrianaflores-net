@@ -25,4 +25,4 @@ Fotografias:
 Museo Universitario del Chopo (UNAM)
 Asistencia Artistica
 
-{% video "/uploads/proyectos/mineralia-indisciplinada/Reel\_chopo\_audio.mp4", "/uploads/proyectos/mineralia-indisciplinada/Mineraliaindisciplinada-0143-B2766344.webp", "" %}
+{% video "/uploads/proyectos/mineralia-indisciplinada/Reel_chopo_audio.mp4", "/uploads/proyectos/mineralia-indisciplinada/Mineraliaindisciplinada-0143-B2766344.webp", "" %}

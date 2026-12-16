@@ -25,6 +25,16 @@ module.exports = function (eleventyConfig) {
   // Expose isProd to templates for conditional rendering
   eleventyConfig.addGlobalData("isProd", isProd);
 
+  // Pages CMS's rich-text editor re-serializes Markdown bodies and escapes
+  // punctuation such as underscores (e.g. `Reel\_chopo\_audio.mp4`). That is
+  // valid Markdown but Liquid rejects backslash escapes inside tag arguments,
+  // so undo the escaping inside Liquid tags before parsing. (If the escape is
+  // removed, the tag argument fails Liquid's lexer and the build aborts.)
+  eleventyConfig.addPreprocessor("unescape-liquid-arguments", "md", function (data, content) {
+    const unescape = (text) => text.replace(/\\([!-/:-@[-`{-~])/g, "$1");
+    return content.replace(/\{%[\s\S]*?%\}|\{\{[\s\S]*?\}\}/g, unescape);
+  });
+
   // Video shortcode for entries that need a video inside their body:
   //   {% video "src", "poster", "autoplay loop muted" %}
   // Controls, playsinline and a metadata preload are always emitted; the
