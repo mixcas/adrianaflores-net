@@ -4,7 +4,7 @@ date: 2026-01-01
 draft: false
 externalUrl: https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v
 ---
-> Texto para la exposición Gateway: Raúl Silva organizada por el Museo Jumex, 2026. [https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v](https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v)
+> Texto para la exposición *Raúl Silva: Gateway*, Museo Jumex, 2026. [https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v](https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v)
 
 **“Uno siempre cruza el horizonte, aunque el horizonte siempre permanece distante.**  
 **En esa línea donde el cielo se encuentra con la tierra, los objetos cesan de existir”.**
