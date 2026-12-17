@@ -540,6 +540,7 @@ samp {
   border-left: 3px solid var(--color-ink-muted);
   color: var(--color-ink-muted);
   font-style: italic;
+  text-indent: 0;
 }
 
 /* Right-aligned pull quote inserted from the Pages CMS slash menu. */
