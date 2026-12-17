@@ -22,10 +22,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Cita a la derecha
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Texto de la cita</p>
                   </blockquote>
@@ -60,10 +62,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Cita a la derecha
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Texto de la cita</p>
                   </blockquote>
@@ -98,10 +102,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Cita a la derecha
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Texto de la cita</p>
                   </blockquote>
@@ -136,10 +142,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Cita a la derecha
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Texto de la cita</p>
                   </blockquote>
@@ -174,10 +182,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Right quote
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Quote text</p>
                   </blockquote>
@@ -212,10 +222,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Right quote
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Quote text</p>
                   </blockquote>
@@ -250,10 +262,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Right quote
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Quote text</p>
                   </blockquote>
@@ -288,10 +302,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Right quote
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Quote text</p>
                   </blockquote>
@@ -329,10 +345,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Cita a la derecha
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Texto de la cita</p>
                   </blockquote>
@@ -360,10 +378,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Cita a la derecha
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Texto de la cita</p>
                   </blockquote>
@@ -391,10 +411,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Right quote
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Quote text</p>
                   </blockquote>
@@ -422,10 +444,12 @@ content:
           html:
             keep:
               - div.quote-right
+            attributes:
+              - align
           snippets:
             - label: Right quote
               source: |
-                <div class="quote-right">
+                <div class="quote-right" align="right">
                   <blockquote>
                     <p>Quote text</p>
                   </blockquote>

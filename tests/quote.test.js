@@ -34,12 +34,16 @@ describe("Right quote in Pages CMS", () => {
       assert.ok(snippet, `${label} should include a right-quote snippet`);
       assert.match(
         snippet.source,
-        /<div class="quote-right">\s*<blockquote>[\s\S]*<\/blockquote>\s*<\/div>/,
-        `${label} snippet should insert a semantic blockquote inside the quote-right wrapper`
+        /<div class="quote-right" align="right">\s*<blockquote>[\s\S]*<\/blockquote>\s*<\/div>/,
+        `${label} snippet should align the semantic blockquote wrapper to the right for the editor preview`
       );
       assert.ok(
         (options.html && options.html.keep || []).includes("div.quote-right"),
         `${label} should keep the quote-right wrapper editable in the visual editor`
+      );
+      assert.ok(
+        (options.html && options.html.attributes || []).includes("align"),
+        `${label} should preserve the align attribute in the visual editor`
       );
     }
   });
