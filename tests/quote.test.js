@@ -48,20 +48,12 @@ describe("Right quote in Pages CMS", () => {
     }
   });
 
-  test("quotes do not inherit the prose first-line indent", () => {
-    const base = declarationsFor(readCss(), ".entry-body blockquote");
-    assert.ok(/text-indent:\s*0/.test(base), "Quotes should drop the prose indent");
-  });
-
   test("right quote keeps the quote styling with right alignment and mirrored border", () => {
     const css = readCss();
     const base = declarationsFor(css, ".entry-body blockquote");
     assert.ok(/border-left:\s*3px solid var\(--color-ink-muted\)/.test(base), "Normal quotes keep their left border");
     assert.ok(/color:\s*var\(--color-ink-muted\)/.test(base), "Normal quotes keep their muted ink");
     assert.ok(/font-style:\s*italic/.test(base), "Normal quotes keep their italic style");
-
-    const wrapper = declarationsFor(css, ".entry-body .quote-right");
-    assert.ok(/text-indent:\s*0/.test(wrapper), "Right quote wrapper should drop the prose indent");
 
     const quote = declarationsFor(css, ".entry-body .quote-right blockquote");
     assert.ok(/text-align:\s*right/.test(quote), "Right quotes should align text to the right");

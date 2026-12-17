@@ -120,6 +120,19 @@ describe("Design tokens", () => {
     );
   });
 
+  test("body copy has no first-line indent", () => {
+    const css = readCss();
+    const entryBody = declarationsFor(css, ".entry-body > :not(figure)");
+    assert.ok(
+      !/text-indent/.test(entryBody),
+      "Entry body prose should not indent its first line"
+    );
+    assert.ok(
+      !/text-indent/.test(css),
+      "Stylesheet should not apply text-indent anywhere"
+    );
+  });
+
   test("headings balance and running text uses pretty wrapping", () => {
     const css = readCss();
     assert.ok(
