@@ -1,7 +1,7 @@
 ---
 title: La tierra se levanta
 date: 2027-01-01
-draft: false
+draft: true
 ---
 Artistas: José Luis Arroyo-Robles, Tania Bello, Brenda Virginia Castro, Miguel Cinta Robles, Perla Mata Chairez y Guadalupe Alonso Vidal. Museo Jumex, Ciudad de Mexico - 31 Mar, 30 May 2027
 
