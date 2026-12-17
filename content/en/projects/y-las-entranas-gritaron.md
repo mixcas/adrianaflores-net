@@ -1,27 +1,23 @@
 ---
-title: "Y las entrañas gritaron"
-layout: entry
+title: Y las entrañas gritaron
 date: 2025-03-29
+draft: false
 images:
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.20.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.22.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.21.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.19.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.01.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.08.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.02.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.06.webp"
-  - src: "/uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.09.webp"
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.20.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.22.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.21.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.19.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.01.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.08.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.02.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.06.webp
+  - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.09.webp
 ---
-*guadalajara90210* — March 29 — April 26, 2025. Mexico City.
+Artists: Sofía Acosta (ECU), Amauta García y David Camargo (MEX), André Magaña (EE.UU.), Lorena Mal (MEX), Carly Mandel (EE.UU.), Perla Mata Chairez (MEX), Theo Michael (GRC/UK), Mariana Ledesma (MEX), Rodrigo Red Sandoval (MEX). guadalajara90210, Mexico City - 2025
 
-***Y las entrañas gritaron…*** is a group show that delves into the alteration of Earth's natural and mineral compounds, a phenomenon exacerbated by the technological boom of the last century. The exhibition offers a critical reflection on the extractive practices of the 'Anthropobscence,' which perpetuate cycles of environmental violence with effects on both human and non-human life.
+*Y las entrañas gritaron…* is a group show that delves into the alteration of Earth's natural and mineral compounds, a phenomenon exacerbated by the technological boom of the last century. The exhibition offers a critical reflection on the extractive practices of the 'Anthropobscence,' which perpetuate cycles of environmental violence with effects on both human and non-human life.
 
 The selection of works spans different temporal scales, from geological traces to the immediate impacts of landscape exploitation. By drilling into the Earth, sedimented layers of accumulated destruction emerge, an archive of consequences from human intervention. Through videos, sculptures, and actions, the show exposes this devastation and presents alternate narratives about the care of ecosystems and their vital dynamism.
-
-Artistas / Artists:
-
-Sofía Acosta (ECU), Amauta García y David Camargo (MEX), André Magaña (EE.UU.), Lorena Mal (MEX), Carly Mandel (EE.UU.), Perla Mata Chairez (MEX), Theo Michael (GRC/UK), Mariana Ledesma (MEX), Rodrigo Red Sandoval (MEX).
 
 Curated by Lava:
 fernanda ramos mena
