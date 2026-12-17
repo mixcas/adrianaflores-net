@@ -1,5 +1,5 @@
 ---
-title: Y la tierra se levanta
+title: La tierra se levanta
 date: 2027-01-01
 draft: false
 ---
