@@ -1,5 +1,5 @@
 ---
-title: "Undersea Horizon: On Media Infrastructure."
+title: "Horizonte Submarino: sobre la infraestructura de los medios"
 date: 2026-01-01
 draft: false
 externalUrl: https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v
