@@ -15,7 +15,7 @@ images:
   - src: /uploads/proyectos/mineralia-indisciplinada/Mineraliaindisciplinada-7.webp
   - src: /uploads/proyectos/mineralia-indisciplinada/Mineraliaindisciplinada-4.webp
 ---
-*Artists: Mariana Dussel and* Daniel Robles Lizano. Museo Universitario del Chopo, Mexico City. — October 2025 , March 2026
+Artists: Mariana Dussel and Daniel Robles Lizano. Museo Universitario del Chopo, Mexico City. — October 2025 , March 2026
 
 *Mineralia indisciplinada* is a curatorial project developed in collaboration with artists Mariana Dussel (Mexico City, 1998) and Daniel Robles Lizano (Mexico City, 1994), who transform El Gabinete at the Museo Universitario del Chopo into a rocky organism that gives rise to the emergence of new mineral bodies.
 
