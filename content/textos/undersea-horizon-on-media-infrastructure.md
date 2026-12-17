@@ -6,10 +6,8 @@ externalUrl: https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v
 ---
 Curatorial text for Raúl Silva’s solo exhibition, Museo Jumex, 2026. [https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v](https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v)  
   
-**“Uno siempre cruza el horizonte,**  
-**aunque el horizonte siempre permanece distante.**  
-**En esa línea donde el cielo se encuentra con la tierra,**  
-**los objetos cesan de existir”.**
+**“Uno siempre cruza el horizonte, aunque el horizonte siempre permanece distante.**  
+**En esa línea donde el cielo se encuentra con la tierra, los objetos cesan de existir”.**
 
 **Robert Smithson, Incidents of Mirror-Travel in the Yucatan**
 
