@@ -12,4 +12,7 @@ images:
   - src: /uploads/proyectos/infernal-natures/20240629-13-roam-BLAM-doku.webp
   - src: /uploads/proyectos/infernal-natures/20240629-06-roam-BLAM-doku.webp
 ---
-Artists: Javier Barrios, Cosa Rapozo, Daniel Robles Lizano, Dulce Chacón, Valentina Guerrero. Roam Projects, Berlin, Germany - 2024
+Artists  
+Lava, México: Javier Barrios, Daniel Robles Lizano, Dulce Chacón, Valentina Guerrero, Cosa Rapozo. Roam projects, Berlín. Kelli Gedvil , Alexei Gordin ,Kristi Kongi, Kennet Lekko, Kristen Rästas. WÖNZIMER, Los Angeles: Cheyann Washington, Gary Brewer, John Greer, Liz Miller.
+
+Co curated by B-LA-M. Roam Space + Wonzimer + Lava, Berlin, Germany — 2024
