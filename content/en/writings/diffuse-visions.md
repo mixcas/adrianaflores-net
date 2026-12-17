@@ -4,14 +4,10 @@ date: 2026-01-01
 draft: false
 externalUrl: https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw
 ---
-> Published originally in Booklet from for *Diffuse Visions,* group show from artworks of Colección Jumex, Museo Jumex, 2026.   
+> Published originally in Booklet from for *Diffuse Visions,* group show from artworks of Colección Jumex, Museo Jumex, 2026.  
 > [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)  
->
 
-“…all my hummingbirds have alibis,  
-and a hundred profound virtues cover my body.”  
-—Marceline-Marie coming out of the anthropophagus tree.  
-Max Ernst, A Little Girl Dreams Of Taking The Veil
+<div class="quote-right"><blockquote><p>“…all my hummingbirds have alibis,<br>and a hundred profound virtues cover my body.”<br>—Marceline-Marie coming out of the anthropophagus tree.<br>Max Ernst, A Little Girl Dreams Of Taking The Veil</p></blockquote></div>
 
 In 1930, Max Ernst, a central figure of the Dada movement and poet of the Surrealist imaginary published A Little Girl Dreams of Taking the Veil, his second illustrated novel.¹ In this work, Ernst arranges a repertoire of oneiric scenes via the juxtaposition of clippings from popular novels about criminal adventures and supernatural presences. The result is a repository of Victorian prints transformed into a satirical collage that subvert their original reading in order to tell a story that springs from the depths of the subconscious.
 
