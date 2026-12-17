@@ -12,7 +12,10 @@ images:
   - src: /uploads/proyectos/infernal-natures/20240629-13-roam-BLAM-doku.webp
   - src: /uploads/proyectos/infernal-natures/20240629-06-roam-BLAM-doku.webp
 ---
-Artistas: Lava, México. Javier Barrios, Daniel Robles Lizano, Dulce Chacón, Valentina Guerrero, Cosa Rapozo. Roam projects, Berlín. Kelli Gedvil , Alexei Gordin ,Kristi Kongi, Kennet Lekko, Kristen Rästas. WÖNZIMER, Los Angeles. Cheyann Washington, Gary Brewer, John Greer, Liz Miller.B-LA-M. Roam Space + Wonzimer + Lava, Berlín — 2024
+Artistas  
+Lava, México: Javier Barrios, Daniel Robles Lizano, Dulce Chacón, Valentina Guerrero, Cosa Rapozo. Roam projects, Berlín. Kelli Gedvil , Alexei Gordin ,Kristi Kongi, Kennet Lekko, Kristen Rästas. WÖNZIMER, Los Angeles: Cheyann Washington, Gary Brewer, John Greer, Liz Miller.
+
+Co curaduria por B-LA-M. Roam Space + Wonzimer + Lava, Berlín — 2024
 
 B-L-A-M es un intercambio de tres años que busca fortalecer las relaciones entre la escena artística independiente de Berlín, Los Ángeles y Ciudad de México.
 
