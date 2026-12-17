@@ -596,15 +596,9 @@ samp {
   margin: var(--space-6) 0 var(--space-6) calc(var(--text-inset) * -1);
 }
 
-.entry-body figure img,
+/* All body images, including inline prose images and figure media, fit the column. */
+.entry-body img,
 .entry-body figure video {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Any body image outside a figure (e.g. inline in prose) still fits the column. */
-.entry-body img {
   max-width: 100%;
   height: auto;
   display: block;

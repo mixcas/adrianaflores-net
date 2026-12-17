@@ -224,5 +224,6 @@ describe("Entry CSS structure", () => {
     const bodyImg = declarationsFor(readCss(), ".entry-body img");
     assert.ok(/max-width:\s*100%/.test(bodyImg), "Body images should shrink to fit their container");
     assert.ok(/height:\s*auto/.test(bodyImg), "Body images should keep their aspect ratio");
+    assert.ok(/display:\s*block/.test(bodyImg), "Body images should be block-level media");
   });
 });
