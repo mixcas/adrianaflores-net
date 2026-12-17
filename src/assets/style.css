@@ -530,7 +530,6 @@ samp {
    matching the images gallery. */
 .entry-body > :not(figure) {
   max-width: 60ch; /* ~70 characters in Nunito Sans: inside the 45–75 range */
-  text-align: justify;
   text-indent: var(--space-5);
 }
 
