@@ -1,20 +1,20 @@
 ---
-title: "Corteza líquida"
-layout: entry
+title: Corteza líquida
 date: 2025-02-01
+draft: false
 images:
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_019.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_030.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_022.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_048.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_043.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_041.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_045.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_023.webp"
-  - src: "/uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_027.webp"
-  - src: "/uploads/proyectos/corteza-liquida/Corteza-Liquida-x-Lava.-jpg.webp"
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_019.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_030.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_022.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_048.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_043.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_041.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_045.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_023.webp
+  - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_027.webp
+  - src: /uploads/proyectos/corteza-liquida/Corteza-Liquida-x-Lava.-jpg.webp
 ---
-*laNao Galería* — February 1 — April 1, 2025. Mexico City.
+*Artist: Sonia Bandura. LaNao Galería*, Mexico City - 2025
 
 Born from a long-term artistic research, *Corteza Líquida* is a solo exhibition by artist Sonia Bandura that explores the symbiotic relationships between bacterial microorganisms and their influence on geological processes. From the inhospitable and damp depths of the Earth, these tiny and silent organisms emerge as imposing architects of life.
 
