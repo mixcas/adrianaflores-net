@@ -13,9 +13,9 @@ images:
   - src: /uploads/proyectos/piel-de-proxy/T007_723.webp
   - src: /uploads/proyectos/piel-de-proxy/T007_724.webp
 ---
-**Artistas:** Sara Martínez (MX) · Laura García (MX) · Kikyz1313 (MX) · Gonzalo Tow Bautista (MX) - *Trámite Buró de Coleccionistas, Querétaro* — 2023
+Artistas: Sara Martínez (MX) · Laura García (MX) · Kikyz1313 (MX) · Gonzalo Tow Bautista (MX). Trámite Buró de Coleccionistas, Querétaro, México. — 2023
 
-***Piel de proxy*** es el acontecer de un mundo pospretérito, si acaso futuro, en el que conviven piezas que fragmentan la realidad física y refieren a sucesos de un otro tiempo.
+*Piel de proxy* es el acontecer de un mundo pospretérito, si acaso futuro, en el que conviven piezas que fragmentan la realidad física y refieren a sucesos de un otro tiempo.
 
 ¿Cuál es el primer indicio de la virtualidad en los cuerpos?
 
