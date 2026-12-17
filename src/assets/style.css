@@ -603,6 +603,13 @@ samp {
   display: block;
 }
 
+/* Any body image outside a figure (e.g. inline in prose) still fits the column. */
+.entry-body img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
 .entry-body figure video {
   background: var(--color-ink);
 }

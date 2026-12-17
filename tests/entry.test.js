@@ -2,7 +2,7 @@ const { test, describe } = require("node:test");
 const assert = require("node:assert");
 const fs = require("node:fs");
 const path = require("node:path");
-const { siteDir, readHtml, extractBetween, readCss } = require("./helpers");
+const { siteDir, readHtml, extractBetween, readCss, declarationsFor } = require("./helpers");
 
 describe("Entry page structure", () => {
   test("entry page uses base layout with sidebar and content area", () => {
@@ -91,6 +91,21 @@ describe("Entry page with images", () => {
   test("entry without images does not render images section", () => {
     const html = readHtml("proyectos/y-la-tierra-se-levanta/index.html");
     assert.ok(!html.includes("entry-images"), "Entry without images should not have images section");
+  });
+});
+
+describe("Inline body images", () => {
+  test("standalone markdown image renders as a figure, not inside a paragraph", () => {
+    const html = readHtml("en/writings/diffuse-visions/index.html");
+    const body = extractBetween(html, '<div class="entry-body">', "</div>");
+    assert.ok(
+      /<figure[^>]*>\s*<img src="\/uploads\/Captura/.test(body),
+      "Standalone markdown image should be wrapped in a figure inside the entry body"
+    );
+    assert.ok(
+      !/<p[^>]*>\s*<img/.test(body),
+      "Standalone markdown image should not stay inside a prose paragraph"
+    );
   });
 });
 
@@ -203,5 +218,11 @@ describe("Entry CSS structure", () => {
   test("entry images are responsive", () => {
     const css = readCss();
     assert.ok(css.includes("max-width: 100%"), "Images should be responsive");
+  });
+
+  test("body images never exceed the content column", () => {
+    const bodyImg = declarationsFor(readCss(), ".entry-body img");
+    assert.ok(/max-width:\s*100%/.test(bodyImg), "Body images should shrink to fit their container");
+    assert.ok(/height:\s*auto/.test(bodyImg), "Body images should keep their aspect ratio");
   });
 });

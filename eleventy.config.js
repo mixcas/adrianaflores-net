@@ -35,6 +35,44 @@ module.exports = function (eleventyConfig) {
     return content.replace(/\{%[\s\S]*?%\}/g, unescape);
   });
 
+  // A markdown image alone in its paragraph is media, not prose: promote the
+  // paragraph to a <figure> so the entry stylesheet gives it the full media
+  // width without the prose indent. A linked image counts as standalone too.
+  eleventyConfig.amendLibrary("md", (mdLib) => {
+    mdLib.core.ruler.after("inline", "standalone-image-figure", (state) => {
+      const tokens = state.tokens;
+      const holdsOnlyImage = (inline) => {
+        const children = inline.children || [];
+        if (children.length === 1 && children[0].type === "image") return true;
+        return (
+          children.length === 3 &&
+          children[0].type === "link_open" &&
+          children[1].type === "image" &&
+          children[2].type === "link_close"
+        );
+      };
+
+      for (let i = 0; i + 2 < tokens.length; i++) {
+        const open = tokens[i];
+        const inline = tokens[i + 1];
+        const close = tokens[i + 2];
+        if (
+          open.type === "paragraph_open" &&
+          !open.hidden &&
+          inline.type === "inline" &&
+          close.type === "paragraph_close" &&
+          !close.hidden &&
+          holdsOnlyImage(inline)
+        ) {
+          open.tag = "figure";
+          open.type = "figure_open";
+          close.tag = "figure";
+          close.type = "figure_close";
+        }
+      }
+    });
+  });
+
   // Video shortcode for entries that need a video inside their body:
   //   {% video "src", "poster", "autoplay loop muted" %}
   // Controls, playsinline and a metadata preload are always emitted; the
