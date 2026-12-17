@@ -542,6 +542,17 @@ samp {
   font-style: italic;
 }
 
+/* Right-aligned pull quote inserted from the Pages CMS slash menu. */
+.entry-body .quote-right {
+  text-indent: 0;
+}
+
+.entry-body .quote-right blockquote {
+  text-align: right;
+  border-left: 0;
+  border-right: 3px solid var(--color-ink-muted);
+}
+
 /* Contact information is marked up as <address>; keep the body face upright. */
 .entry-body address {
   font-style: normal;
