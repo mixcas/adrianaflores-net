@@ -27,8 +27,8 @@ Lava: Adriana Flores Suárez
 Museo Universitario del Chopo:
 [C. Dr. Enrique González Martínez 10-P. B, Sta María la Ribera, Cuauhtémoc, 06400 Ciudad de México, CDMX](https://maps.app.goo.gl/TfipiS9fq7Zwmxwa8)
 
-Fotografias:
-Museo Universitario del Chopo (UNAM)
+Fotografia:  
+Museo Universitario del Chopo (UNAM)  
 Asistencia Artistica
 
 {% video "/uploads/proyectos/mineralia-indisciplinada/Reel\_chopo\_audio.mp4", "/uploads/proyectos/mineralia-indisciplinada/Mineraliaindisciplinada-0143-B2766344.webp", "" %}
