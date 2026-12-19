@@ -4,7 +4,7 @@ date: 2026-01-01
 draft: false
 externalUrl: https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw
 ---
-Textos curatorial para las piezas de la Colección Jumex, Museo Jumex, 2026. [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)
+Texto curatorial para las piezas de la Colección Jumex, Museo Jumex, 2026. [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)
 
 > …todos mis colibríes tienen coartadas y cien virtudes profundas cubren mi cuerpo. —Marceline-Marie saliendo del árbol antropófago. Max Ernst, *A Little Girl Dreams Of Taking The Veil.*
 
