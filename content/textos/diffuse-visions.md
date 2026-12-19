@@ -4,6 +4,8 @@ date: 2026-01-01
 draft: false
 externalUrl: https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw
 ---
+Textos curatorial para las piezas de la Colección Jumex, Museo Jumex, 2026. [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)
+
 > …todos mis colibríes tienen coartadas y cien virtudes profundas cubren mi cuerpo. —Marceline-Marie saliendo del árbol antropófago. Max Ernst, *A Little Girl Dreams Of Taking The Veil.*
 
  Max Ernst, figura cardinal del movimiento Dadá y poeta del imaginario surrealista, publicó en 1930 su segunda novela ilustrada, *A Little Girl Dreams of Taking the Veil* \[Una niña sueña con tomar el velo\]¹ En ella, Ernst dispone de un repertorio de escenarios oníricos mediante la yuxtaposición de recortes provenientes de novelas populares de aventuras criminales y presencias sobrenaturales. El resultado es un repositorio de grabados victorianos transformados en collages satíricos que subvierten su lectura original, para narrar una historia que brota de los confines del subconsciente. 
