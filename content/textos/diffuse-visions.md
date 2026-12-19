@@ -51,5 +51,3 @@ En esta espiral de visiones difusas donde quien observa es al mismo tiempo obser
 5\. En español: *Tengo hambre de tenerte cerca.* *Quiero encontrar las palabras para resistir, pero al final hay una esfera cerrada. Lo curioso es que no estás aquí, nada está.* 
 
 6\. Louisiana Channel, “Pipilotti Rist Interview: Color is Dangerous”, 16 de marzo de 2016. Video de YouTube, 8:43, [https://www.youtube.com/watch?v=NdLuwX2uRTM](https://www.youtube.com/watch?v=NdLuwX2uRTM).
-
-Curatorial text for artworks from the Colección Jumex, Museo Jumex, 2026. [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)
