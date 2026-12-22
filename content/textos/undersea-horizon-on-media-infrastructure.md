@@ -2,13 +2,6 @@
 title: "Horizonte Submarino: sobre la infraestructura de los medios"
 date: 2026-01-01
 draft: false
-images:
-  - src: /uploads/_21A2954.jpg
-    alt: Cortesía del artista
-  - src: /uploads/_21A2998.jpg
-    alt: Fotografía Ramiro Chaves
-  - src: /uploads/_21A2989.jpg
-    alt: Fotografía Ramiro Chaves
 ---
 > Texto para la exposición *Raúl Silva: Gateway*, Museo Jumex, 2026. [https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v](https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v)
 
@@ -18,7 +11,9 @@ Cuando pensamos en el encuentro entre dos personas, imaginamos un impulso que de
 
 Desde esta perspectiva, la ciudad se constituye como un espacio de comunión, donde la arquitectura y las vialidades articulan la infraestructura que permite al capital movilizar los recursos necesarios para sostener relaciones económicas, políticas y culturales. A través de estos flujos también se desdibujan las fronteras entre lo público y lo privado. Sin embargo, las mismas infraestructuras que sostienen nuestra vida cotidiana responden a modelos de urbanización basados en el despojo de comunidades originarias y la explotación de suelos, recursos minerales, cuerpos de agua y hábitats de diversas especies. Bajo una lógica de planificación tecnocrática, estos modelos instrumentalizan el paisaje y lo transforman en una imagen de paraíso.
 
-Cancún, ciudad ubicada en el Caribe mexicano, constituye una expresión clara de este paradigma espacial. Desde este litoral, entre el mar Caribe y el océano Atlántico, el artista Raúl Silva observa la extrañeza de un territorio atravesado por múltiples capas de significado: vestigios de la civilización maya, complejos hoteleros destinados al ocio, extensiones de selva tropical e infraestructuras de telecomunicación que recorren el fondo marino.
+Cancún, ciudad ubicada en el Caribe mexicano, constituye una expresión clara de este paradigma espacial. Desde este litoral, entre el mar Caribe y el océano Atlántico, el artista Raúl Silva observa la extrañeza de un territorio atravesado por múltiples capas de significado: vestigios de la civilización maya, complejos hoteleros destinados al ocio, extensiones de selva tropical e infraestructuras de telecomunicación que recorren el fondo marino.  
+  
+![](/uploads/_21A2954.jpg)
 
 El filósofo checo-brasileño Vilém Flusser propuso que, para comprender las ciudades y las dinámicas que articulan los vínculos entre sus habitantes, debemos aprender a pensar topográficamente en lugar de geográficamente.² Desde esta perspectiva, la ciudad deja de ser una superficie delimitada para convertirse en un campo de fuerzas y relaciones, donde las materialidades visibles se entrelazan con aquello que permanece oculto bajo nuestros pies. Al dirigir la mirada hacia las infraestructuras que escapan a nuestra percepción cotidiana, el origen de una ciudad deja de explicarse únicamente a través de su trazado urbano y revela también las capas materiales que hacen posible su existencia.
 
@@ -27,6 +22,8 @@ Tras el colapso de la civilización maya, la selva recuperó el territorio y res
 Hacia finales del siglo XIX, los proyectos de telecomunicaciones comenzaron a funcionar como estrategias de ingeniería territorial. La construcción de carreteras, ciudades, puertos y, posteriormente, satélites conformó el soporte material para establecer vínculos entre cuerpos, instituciones y naciones. La transmisión de señales electromagnéticas, inaugurada por las redes telegráficas, marcó uno de los primeros momentos en que una infraestructura tecnológica transformó radicalmente las formas de enviar y recibir información. Con ello, no solo se modificaron las nociones de espacio y tiempo, sino que también comenzaron a reconfigurarse las fronteras geopolíticas.
 
 Las primeras redes telegráficas submarinas dependían de puntos estratégicos donde los cables emergían del océano y se conectaban con estaciones destinadas a su operación y mantenimiento. En sus alrededores se establecieron asentamientos para alojar a los operadores encargados de supervisar su funcionamiento. Así surgieron las llamadas «colonias del cable»: enclaves administrados por las potencias imperiales que hicieron de los sistemas de comunicación a distancia una extensión de los proyectos de expansión colonial.
+
+![](/uploads/_21A2989.jpg)
 
 En México, la primera red telegráfica conectó el puerto de Veracruz con la Ciudad de México, reforzando la concentración de las relaciones políticas y económicas en la capital, en un contexto de crecimiento demográfico y expansión urbana. La investigación de Raúl Silva recorre estos antecedentes históricos de las telecomunicaciones hasta llegar al periodo en que el país emprendió una profunda reconfiguración de su infraestructura de comunicaciones a raíz de las reformas neoliberales, particularmente con la privatización de Telmex (1990) y la entrada en vigor del Tratado de Libre Comercio de América del Norte (TLCAN, 1994). En este contexto de transformación política y económica, la expansión de las redes de comunicación y los proyectos tecnológicos fueron fundamentales para integrar el Caribe mexicano a los circuitos del capital transnacional, posicionándolo como un enclave estratégico para la industria turística y un nodo de conectividad transatlántica.
 
@@ -41,6 +38,8 @@ Con la llegada de la *World Wide Web*, el uso de internet se extendió a escala 
 Con la llegada del nuevo milenio, las redes inalámbricas parecieron desvincular nuestros cuerpos del territorio para proyectarlos hacia una nube digital que nos mantiene permanentemente conectados y en la que almacenamos cada vez más aspectos de nuestra intimidad. La inmediatez de los vínculos entre distintos husos horarios adquirió un nuevo sentido: internet se convirtió en un repositorio virtual de nuestras experiencias, de nuestra relación con los otros y de nuestra interacción con el mundo. Las fantasías de la ciencia ficción parecían quedar atrás ante la posibilidad de imaginar e incluso diseñar otras versiones de nosotros mismos.
 
 En su videoinstalación *Gateway* (2026), Silva hace visible la fricción entre esta aceleración tecnológica y los ritmos dilatados del tiempo profundo. Las escenas alternan el horizonte cristalino del mar Caribe con recorridos por mercados y otros espacios de la vida cotidiana de Cancún, creando una atmósfera casi liminal. Más adelante, la atención se desplaza hacia las manos de un técnico que repara minuciosamente cables de fibra óptica en el interior de una habitación. Mientras realiza su trabajo, su voz en off comparte anécdotas sobre este oficio en una ciudad cuya economía depende de la industria turística y de la imagen paradisíaca de Quintana Roo. A través de esta aproximación a la arqueología de los medios, Silva revela los cables de fibra óptica como una red capilar que permite reconstruir una historia alternativa de Cancún desde las profundidades del Caribe mexicano.
+
+![](/uploads/_21A2998.jpg)
 
 Como señala Siegfried Zielinski: «bajo la línea horizontal que representa la superficie terrestre, los estratos de roca metamórfica se hunden en las profundidades y se extienden mucho más allá de las capas visibles del subsuelo».⁷ Algo similar ocurre con estas materialidades tecnológicas. En la superficie, la región se presenta como una extensión selvática atravesada por contradicciones, cuyos límites urbanos se han expandido hasta transformar su riqueza cultural bajo las lógicas neoliberales. En el fondo marino, una infraestructura hace posible nuevas formas de extracción y explotación: afecta santuarios marinos, hábitats de especies nativas y cuerpos de agua, al tiempo que sostiene la explotación de los cuerpos humanos que trabajan para satisfacer las demandas del capitalismo global.
 
