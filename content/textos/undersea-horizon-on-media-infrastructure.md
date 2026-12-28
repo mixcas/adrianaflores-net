@@ -2,8 +2,11 @@
 title: "Horizonte Submarino: sobre la infraestructura de los medios"
 date: 2026-01-01
 draft: false
+externalUrl: >-
+  Revisar publicación completa:
+  https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v
 ---
-> Texto para la exposición *Raúl Silva: Gateway*, Museo Jumex, 2026. [https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v](https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v)
+> Texto para la exposición *Raúl Silva: Gateway*, Museo Jumex, 2026. 
 
 <div class="quote-right" align="right"><blockquote><p>"Uno siempre cruza el horizonte, aunque el horizonte siempre permanece distante.<br>En esa línea donde el cielo se encuentra con la tierra, los objetos cesan de existir.” <br>Robert Smithson, Incidents of Mirror-Travel in the Yucatan</p></blockquote></div>
 
@@ -12,7 +15,7 @@ Cuando pensamos en el encuentro entre dos personas, imaginamos un impulso que de
 Desde esta perspectiva, la ciudad se constituye como un espacio de comunión, donde la arquitectura y las vialidades articulan la infraestructura que permite al capital movilizar los recursos necesarios para sostener relaciones económicas, políticas y culturales. A través de estos flujos también se desdibujan las fronteras entre lo público y lo privado. Sin embargo, las mismas infraestructuras que sostienen nuestra vida cotidiana responden a modelos de urbanización basados en el despojo de comunidades originarias y la explotación de suelos, recursos minerales, cuerpos de agua y hábitats de diversas especies. Bajo una lógica de planificación tecnocrática, estos modelos instrumentalizan el paisaje y lo transforman en una imagen de paraíso.
 
 Cancún, ciudad ubicada en el Caribe mexicano, constituye una expresión clara de este paradigma espacial. Desde este litoral, entre el mar Caribe y el océano Atlántico, el artista Raúl Silva observa la extrañeza de un territorio atravesado por múltiples capas de significado: vestigios de la civilización maya, complejos hoteleros destinados al ocio, extensiones de selva tropical e infraestructuras de telecomunicación que recorren el fondo marino.  
-  
+
 ![](/uploads/_21A2954.jpg)
 
 El filósofo checo-brasileño Vilém Flusser propuso que, para comprender las ciudades y las dinámicas que articulan los vínculos entre sus habitantes, debemos aprender a pensar topográficamente en lugar de geográficamente.² Desde esta perspectiva, la ciudad deja de ser una superficie delimitada para convertirse en un campo de fuerzas y relaciones, donde las materialidades visibles se entrelazan con aquello que permanece oculto bajo nuestros pies. Al dirigir la mirada hacia las infraestructuras que escapan a nuestra percepción cotidiana, el origen de una ciudad deja de explicarse únicamente a través de su trazado urbano y revela también las capas materiales que hacen posible su existencia.
