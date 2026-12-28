@@ -15,7 +15,7 @@ images:
   - src: /uploads/proyectos/sangre-y-savia/_MG_1795-300dpi.webp
 ---
 Artistas: Umico Niwa, Miguel Cinta Robles, Carlos Iván, Luis Campos, Daniela Ramírez, Manuel La Rosa, Soft circuit babe, Diana Sofía Lozano, Ramiro Ávila, Joshua Merchan, Regina Hoyos, Sebastián Terrones.  
-—Studio Croma, Ciudad de México — 2023
+— Studio Croma, Ciudad de México — 2023
 
 En este ejercicio de ficción especulativa, suceden vínculos interespecie entre reminiscencias de cuerpos animales, vegetales y materiales de manufactura humana. Al verse desplazadas de su entorno natural, las especies vegetales que resistieron, ejercieron su silenciosa voluntad hospedándose en objetos industriales, que fungen como membranas, para lentamente cumplir su misión: fagocitar la polimérica máquina del capitalismo.
 
@@ -23,7 +23,7 @@ En el paisaje postnatural de *Sangre y Savia* habitan criaturas que resolvieron 
 
 —
 
-<div class="quote-right" align="right"><blockquote><p>Texto de la cita¿Cómo es posible construir proliferaciones de relaciones que como capilares sanguíneos, irriguen multiplicidades e intercambios entre entidades humanas y no humanas? <br>—Omar Felipe Giraldo</p><p></p></blockquote></div>
+<div class="quote-right" align="right"><blockquote><p>¿Cómo es posible construir proliferaciones de relaciones que como capilares sanguíneos, irriguen multiplicidades e intercambios entre entidades humanas y no humanas? <br>—Omar Felipe Giraldo</p><p></p></blockquote></div>
 
 Bien entrada la era del Capitaloceno la especie humana tuvo que sobrellevar la inminente realidad de que la vida en la Tierra duraría tanto como durasen los cuerpos de agua y quedara el suficiente oxígeno para los cuerpos vivientes. Ante ello, las agendas políticas de la escena mundial se llenaron de propuestas ecológicas, los estudios ecocríticos tomaron relevancia e inclusive el trabajo interdisciplinario de científicos y artistas se fundía bajo el mismo crisol: dar cuenta de las formas de vida que alguna vez existieron en este planeta.
 
