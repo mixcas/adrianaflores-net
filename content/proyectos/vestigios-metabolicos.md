@@ -13,7 +13,8 @@ images:
   - src: /uploads/proyectos/vestigios-metabolicos/_DSC9861.webp
   - src: /uploads/proyectos/vestigios-metabolicos/_DSC9933.webp
 ---
-Artistas: Pamela Abad (ECU) · Sonia Bandura (ARG) · Raffaella Descalzi (ECU) · Ma. Fernanda García (ECU) · Aileen Gavonel (PER) · Gabriela Lobato (MX) · Liz Mevill (MX) · Fernanda Murray (ECU) · Mariana Paniagua (MX) · Daniel Robles Lizano (MX) · Lucía Taibo (MX) · Daniela Terroba (MX) · Sebastián Terrones (MX) · Brenda Vega (ECU). Más Arte Galería, Quito, Ecuador — 2023
+Artistas: Pamela Abad, Raffaella Descalzi, Ma. Fernanda García, Sonia Bandura, Aileen Gavonel, Gabriela Lobato, Liz Mevill, Fernanda Murray, Mariana Paniagua, Daniel Robles Lizano, Lucía Taibo, Daniela Terroba, Sebastián Terrones, Brenda Vega.   
+— Más Arte Galería, Quito, Ecuador — 2023
 
 *Vestigios Metabólicos* es el espacio donde se muestran piezas o vestigios de corporalidades indistintas, develando el momento transitorio de un tiempo incierto a otro, de un estado de la materia hasta el momento final donde se convierten seres fantásticos, paisajes místicos y composiciones simbólicas de una mitología desconocida.
 
