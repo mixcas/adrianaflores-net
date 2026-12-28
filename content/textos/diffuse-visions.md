@@ -3,7 +3,7 @@ title: Visiones Difusas
 date: 2026-01-01
 draft: false
 ---
-Publicado originalmente como texto curatorial en el cuadernillo de la exposición *Colección Jumex: Visiones difusas*, Museo Jumex, 2026.
+> Publicado originalmente como texto curatorial en el cuadernillo de la exposición *Colección Jumex: Visiones difusas*, Museo Jumex, 2026
 
 <div class="quote-right" align="right"><blockquote><p>…todos mis colibríes tienen coartadas y cien virtudes profundas cubren mi cuerpo. —Marceline-Marie saliendo del árbol antropófago. <br>— Max Ernst, <em>A Little Girl Dreams Of Taking The Veil.</em></p></blockquote></div>
 
