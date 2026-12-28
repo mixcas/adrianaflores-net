@@ -13,4 +13,5 @@ images:
   - src: /uploads/proyectos/tramas-de-lo-indomito/T008_061.webp
   - src: /uploads/proyectos/tramas-de-lo-indomito/JL5A3888.webp
 ---
-Artists: Cosa Rapozo, Daniel Godínez Nivón, Lucrezia de Fazio, Christian Wedel, Marian Roma, Dulce Chacón, Adolfo Riestra, Daniela Terroba, Fernando Zarur, Adela Casacuberta, Fernanda Almanza, Roger Muñoz, Valeria Michelle. Galeria Municipal, Querétaro, México - 2024
+Artists: Cosa Rapozo, Daniel Godínez Nivón, Lucrezia de Fazio, Christian Wedel, Marian Roma, Dulce Chacón, Adolfo Riestra, Daniela Terroba, Fernando Zarur, Adela Casacuberta, Fernanda Almanza, Roger Muñoz, Valeria Michelle.  
+—Galeria Municipal, Querétaro, México — 2024
