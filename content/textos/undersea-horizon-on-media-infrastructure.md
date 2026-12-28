@@ -2,9 +2,6 @@
 title: "Horizonte Submarino: sobre la infraestructura de los medios"
 date: 2026-01-01
 draft: false
-externalUrl: >-
-  Revisar publicación completa:
-  https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v
 ---
 > Texto para la exposición *Raúl Silva: Gateway*, Museo Jumex, 2026. 
 
@@ -49,3 +46,21 @@ Como señala Siegfried Zielinski: «bajo la línea horizontal que representa la 
 Al volver la mirada hacia aquello que permanece oculto bajo el horizonte, podemos reconocer las infraestructuras que sostienen nuestras relaciones a distancia y la inmediatez de nuestras comunicaciones. Quienes crecimos con internet como una extensión de nuestra capacidad expresiva y como un espacio para explorar nuevos lenguajes afectivos también heredamos una contradicción: nuestra dependencia de estas tecnologías y los impactos ecológicos que producen.
 
 Si las tecnologías han facilitado nuestros encuentros y nuevas formas de comunión a escala planetaria, la pregunta ya no es únicamente cómo nos mantienen conectados, sino qué otras formas de acción colectiva pueden hacer posibles y cómo pueden estimular nuestra imaginación política. Esto implica reconocer que toda tecnología y las infraestructuras que la sostienen forman parte de una ecología material, cuyas consecuencias geopolíticas y ambientales, aunque a menudo imperceptibles, permanecen inscritas en las capas del tiempo profundo.
+
+—
+
+1\. Lewis Mumford, The Culture of Cities (New York: Harcourt, Brace and Company, 1938), 6.
+
+2\. Vilém Flusser, “The City as Wave-Trough in the Image-Flood,” translated by Phil Gochenour, Critical Inquiry 31, no. 2, 2005: 322.
+
+3\. For detailed discussion: Sean Cubitt, Finite Media: Environmental Implications of Digital Technologies, Durham (NC: Duke University Press, 2017), 7.
+
+4\. Motherboard, “Inside the Beach House Connecting the World’s Internet,” YouTube video, 8:38. Posted May 31, 2018. [https://www.youtube.com/watch?v=2mJChhilYNM](https://www.youtube.com/watch?v=2mJChhilYNM).
+
+5\. TeleGeography, “Submarine Cable Map,” Submarine Cable Map, accessed July 9, 2026, [https://www.submarinecablemap.com](https://www.submarinecablemap.com).
+
+6\. World Wide Web Foundation, “World Wide Web Foundation,” accessed July 6, 2026, [https://webfoundation.org](https://webfoundation.org).
+
+7\. Siegfried Zielinski, Deep Time of the Media: Toward an Archaeology of Hearing and Seeing by Technical Means, translated by Gloria Custance (Cambridge, MA: MIT Press, 2006), 5.
+
+Publicación completa: [https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v](https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v)
