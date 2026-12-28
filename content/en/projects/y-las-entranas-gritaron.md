@@ -14,12 +14,12 @@ images:
   - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.09.webp
 ---
 Artists: Sofía Acosta, Amauta García y David Camargo, André Magaña, Lorena Mal, Carly Mandel, Perla Mata Chairez, Theo Michael, Mariana Ledesma, Rodrigo Red Sandoval.  
-—guadalajara90210, Mexico City — 2025
+— guadalajara90210, Mexico City — 2025
 
 *Y las entrañas gritaron…* is a group show that delves into the alteration of Earth's natural and mineral compounds, a phenomenon exacerbated by the technological boom of the last century. The exhibition offers a critical reflection on the extractive practices of the 'Anthropobscence,' which perpetuate cycles of environmental violence with effects on both human and non-human life.
 
 The selection of works spans different temporal scales, from geological traces to the immediate impacts of landscape exploitation. By drilling into the Earth, sedimented layers of accumulated destruction emerge, an archive of consequences from human intervention. Through videos, sculptures, and actions, the show exposes this devastation and presents alternate narratives about the care of ecosystems and their vital dynamism.  
-  
+
 — 
 
 The terrestrial strokes stratify in underground spaces, a memory of geophysical transformations where the agency of the non-human shapes fluctuates temporalities within matter. These places, seemingly inhospitable—traces of the forces the Earth exerts upon itself—reveal mineral, organic, and energetic rhythms that pulse between invisible layers. *And the Entrails Screamed...* is an artistic exercise in speculative paleontology that aims to feel, with the fibers of our bodies, the other worlds of gases, lava, and minerals that lie beneath our feet and to understand that the dust and sand extracted are part of the vital flows of past-present realities beyond the human.
