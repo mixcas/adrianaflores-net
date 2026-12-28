@@ -19,5 +19,5 @@ Artists: Cosa Rapozo, Daniel Godínez Nivón, Lucrezia de Fazio, Christian Wedel
 *Tramas de lo indómito* delves into notions of queer ecologies and poetics, exploring the intricate connections between identities and nature’s sensuous and voracious expressions. Through a selection of works across diverse media, the exhibition brings the wild, the untamed, and the nonnormative into convergence, offering perspectives that challenge conventional understandings of natural ecosystems and their complexities.
 
 Curated by Lava:  
-Adriana Flores Suárez  
-Fernanda Ramos
+Adriana Flores  
+Fernanda Ramos Mena
