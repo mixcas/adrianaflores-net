@@ -55,11 +55,11 @@ Si las tecnologías han facilitado nuestros encuentros y nuevas formas de comuni
 
 3\. For detailed discussion: Sean Cubitt, Finite Media: Environmental Implications of Digital Technologies, Durham (NC: Duke University Press, 2017), 7.
 
-4\. Motherboard, “Inside the Beach House Connecting the World’s Internet,” YouTube video, 8:38. Posted May 31, 2018. [https://www.youtube.com/watch?v=2mJChhilYNM](https://www.youtube.com/watch?v=2mJChhilYNM).
+4\. Motherboard, “Inside the Beach House Connecting the World’s Internet,” YouTube video, 8:38. Publicado Mayo 31, 2018. [https://www.youtube.com/watch?v=2mJChhilYNM](https://www.youtube.com/watch?v=2mJChhilYNM).
 
-5\. TeleGeography, “Submarine Cable Map,” Submarine Cable Map, accessed July 9, 2026, [https://www.submarinecablemap.com](https://www.submarinecablemap.com).
+5\. TeleGeography, “Submarine Cable Map,” Submarine Cable Map, consultado Julio 9, 2026, [https://www.submarinecablemap.com](https://www.submarinecablemap.com).
 
-6\. World Wide Web Foundation, “World Wide Web Foundation,” accessed July 6, 2026, [https://webfoundation.org](https://webfoundation.org).
+6\. World Wide Web Foundation, “World Wide Web Foundation,” consultado Julio 6, 2026, [https://webfoundation.org](https://webfoundation.org).
 
 7\. Siegfried Zielinski, Deep Time of the Media: Toward an Archaeology of Hearing and Seeing by Technical Means, translated by Gloria Custance (Cambridge, MA: MIT Press, 2006), 5.
 
