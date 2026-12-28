@@ -1,20 +1,13 @@
 ---
-title: "Azul Quantum."
-layout: entry
+title: Azul Quantum
 date: 2023-01-01
-externalUrl: https://guadalajara90210.com/project/espacio-cdmx/2023-joshua-merchan-rodriguez
-images: []
+draft: false
 ---
-<blockquote class="source-note">
-  Publicado originalmente en <a href="https://guadalajara90210.com/project/espacio-cdmx/2023-joshua-merchan-rodriguez">guadalajara90210</a> en enero de 2023.
-</blockquote>
+> Publicado originalmente en [guadalajara90210](https://guadalajara90210.com/project/espacio-cdmx/2023-joshua-merchan-rodriguez) en enero de 2023
 
-<figure>
-  <img src="/uploads/textos/azul-quantum/lead.jpg" alt="Flyer de la exposición Azul Quantum de Joshua Merchan Rodriguez" loading="lazy" decoding="async">
-  <figcaption>Flyer de la exposición Azul Quantum, guadalajara90210, Ciudad de México, 2023.</figcaption>
-</figure>
+![Flyer de la exposición Azul Quantum de Joshua Merchan Rodriguez](/uploads/textos/azul-quantum/lead.jpg)
 
-*Texto por Adriana Flores*
+Flyer de la exposición Azul Quantum, guadalajara90210, Ciudad de México, 2023.
 
 ## I
 
