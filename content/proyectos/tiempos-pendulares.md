@@ -20,6 +20,8 @@ Artistas: Natalia Mejía y Lucía Hinojosa.
 
 *Tiempos Pendulares* es una una propuesta expositiva entre dos artistas cuyo trabajo gira en torno a las variables categóricas del tiempo, las convenciones que se han usado histórica y culturalmente para definirlo y contenerlo. En una búsqueda por cuestionar la rigidez de la magnitud física del tiempo, se valen de la observación e interpretación del movimiento de los cuerpos celestes, para hacer una relectura —mediante el uso de la ficción y la poesía— de la construcción de mitologías astronómicas, según nuestro lugar en la Tierra y el universo.
 
+—
+
 Vemos nuestro cuerpo cambiar, sentimos la piel envejecer. Todo es parte de los ciclos de vida: regeneración de la Tierra. También es una evidencia de cómo el tiempo se mueve en el espacio que ocupamos. ¿Cuándo el humano se dio cuenta que el tiempo era tiempo?
 
 Aunque no hay un consenso exacto del momento en que se utilizaron los primeros relojes y calendarios, probablemente la observación de los cuerpos celestes despertó el deseo de dar sentido a nuestra breve existencia.
@@ -35,6 +37,10 @@ En su obsesión por mirar el observatorio digital de galaxias de la NASA, Natali
 De forma simultánea Variaciones Lunares de Lucía Hinojosa, nos atrae a sentir el tiempo profundo de un planeta convertido en Luna. Esto nos recuerda a una teoría que especula que el nacimiento de la Luna sucedió hace millones de años del impacto de un planeta primigenio llamado Tea con la Tierra, al encontrarse en la misma órbita. Al capturar fotografías de larga exposición, Lucía nos lleva por el recorrido sensible que la Luna deja a su paso. Asimismo, activa el lenguaje fosilizado de la luna a través del sonido, revelando su memoria interna y su vibrátil influencia sobre los cambios de estaciones en la Tierra, más allá de su concepción como un satélite estático.
 
 Esta inquietud mutua de Natalia y Lucía, devela desde sus prácticas artísticas el comportamiento caótico y delicado del cosmos, la Luna y la Tierra, para configurar una danza celeste que evidencia la inextricable relación entre cada cuerpo donde lo humano no es el centro, sino parte de la vastedad de los cuerpos celestes en este espacio-tiempo.
+
+Curaduría y texto por Lava:  
+Adriana Flores  
+Fernanda Ramos Mena
 
 [Dossier](/uploads/proyectos/tiempos-pendulares/Dossier_Tiempos-Pendulares-x-Lava.pdf)
 
