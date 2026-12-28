@@ -19,4 +19,4 @@ Hay en este despliegue una invitación a abandonar el estado contemplativo de la
 
 Esta especie, crece desenfadadamente en biomas tropicales y de la fuerza geomagnética obtiene equilibrio para permanecer flotante, como esculpiendo el aire. Las sutiles composiciones de la artista, refieren a expresiones vegetales, si acaso a su aleatorio comportamiento que resulta una suerte de danza sigilosa, un gesto escultórico que performan una danza imperceptible.  
 
-Fotografia: Aimee Suarez
+Fotografia: Aimee Suárez
