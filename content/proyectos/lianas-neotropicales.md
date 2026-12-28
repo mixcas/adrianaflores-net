@@ -10,7 +10,8 @@ images:
   - src: /uploads/proyectos/lianas-neotropicales/_MG_1174-copy.webp
   - src: /uploads/proyectos/lianas-neotropicales/_MG_1180-copy.webp
 ---
-Artista: Fabiana Mapel. Compás 88, Ciudad de México — 2023
+Artista: Fabiana Mapel.  
+—Compás 88, Ciudad de México — 2023
 
 ***L**ianas Neotropicales* es un despliegue de la investigación de la artista Fabiana Mapel, en torno a su inherente relación con la naturaleza y situaciones cotidianas que le resultan esculturas performáticas. ¿Cómo se desborda la escultura?
 
