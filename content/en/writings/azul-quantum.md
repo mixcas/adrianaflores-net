@@ -2,7 +2,6 @@
 title: Azul Quantum
 date: 2023-01-01
 draft: false
-externalUrl: https://www.artsy.net/show/guadalajara90210-joshua-merchan-rodriguez-azul-quantum/info
 ---
 <blockquote class="source-note">
   Originally published on <a href="https://www.artsy.net/show/guadalajara90210-joshua-merchan-rodriguez-azul-quantum/info">Artsy</a> in 2023.
