@@ -27,4 +27,6 @@ En las entrañas rocosas del planeta, donde el tiempo se curva y los bordes del 
 
 Así, sus dibujos se convierten en un ejercicio especulativo que no solo observa la vida microscópica, sino que desedimenta estratos de 3.500 millones de años de existencia, excavando entre los estromatolitos, donde se conserva la memoria de las primeras dinámicas asociativas de la vida. Como parte de su investigación artística, Bandura desarrolló una relación de cuidado con un SCOBY (Symbiotic Culture of Bacteria and Yeast), una colonia de levaduras y bacterias en fermentación, nutrida y observada durante dos años. Este gesto afectivo de resguardo, presente en la instalación Holobionte Fig. 7, revela los pliegues de membranas celulosas suspendidas en tanques de agua interconectados, como un organismo en continuo devenir que metaboliza estratos de tiempo profundo. En un contexto global lleno de incertidumbre, la propuesta de Bandura ofrece una visión transformadora: la posibilidad de imaginar un futuro donde coexistimos en una red interdependiente con otras especies. En una tierra radicalmente compartida, organizada en acoplamientos interespecie que sostengan nuestra militancia.
 
+Curaduría Lava: Adriana Flores
+
 [Dossier](/uploads/proyectos/corteza-liquida/Dossier_Corteza-Liquida-xLava.pdf)
