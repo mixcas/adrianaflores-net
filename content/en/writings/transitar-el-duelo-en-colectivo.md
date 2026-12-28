@@ -1,8 +1,6 @@
 ---
-title: "Transitar el duelo en colectivo"
-layout: entry
+title: Transitar el duelo en colectivo
 date: 2024-01-01
-externalUrl: https://artishockrevista.com/2024/05/22/transitar-el-duelo-en-colectivo-un-archivo-de-finales-siempre-cambiantes/
-images: []
+draft: false
 ---
-(Moving Through Grief Together). Exhibition review of the archive project *Último día de verano*, *Artishock*, 2024. [https://artishockrevista.com/2024/05/22/transitar-el-duelo-en-colectivo-un-archivo-de-finales-siempre-cambiantes/](https://artishockrevista.com/2024/05/22/transitar-el-duelo-en-colectivo-un-archivo-de-finales-siempre-cambiantes/)
+> Originally published on [Artishock](https://artishockrevista.com/2024/05/22/transitar-el-duelo-en-colectivo-un-archivo-de-finales-siempre-cambiantes/) May 22th 2024
