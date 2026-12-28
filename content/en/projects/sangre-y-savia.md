@@ -30,3 +30,5 @@ In the post-natural landscape of *Sangre y Savia*, creatures inhabit a world in 
 In this speculative fiction exercise, interspecies connections emerge between remnants of animal and vegetal bodies and materials manufactured by humans. Displaced from their natural environment, the plant species that survived exerted their silent will by taking shelter in industrial objects, which serve as membranes, slowly fulfilling their mission: to phagocytize the polymeric machinery of capitalism.
 
 We are not looking at a taxonomic display of fossils from another time, but rather at creatures that, through symbiogenetic mechanisms, have fused their vital fluids, making the existence of “other-than-human species” possible. There is a clear invitation to become other, to let sap flow through our blood capillaries, to exude colonial pus, and to bring forth an ecosystem devoted to the care of other living bodies on a planetary scale.
+
+Curated by Lava: Adriana Flores
