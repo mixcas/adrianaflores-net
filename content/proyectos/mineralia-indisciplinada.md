@@ -24,7 +24,7 @@ La trama se desarrolla en tres actos performativos que dialogan con metodología
 
 —
 
-<div class="quote-right" align="right"><blockquote><p>Texto de la citaLo que oímos y llamamos silencio&nbsp;es la respiración continua del mundo.<br>— Lucrecia Dalt</p></blockquote></div>
+<div class="quote-right" align="right"><blockquote><p>Lo que oímos y llamamos silencio&nbsp;es la respiración continua del mundo.<br>— Lucrecia Dalt</p></blockquote></div>
 
 En las cosmogonías ancestrales aparecen toda clase de relatos sobre cristales, gemas y piedras preciosas, a los que se les atribuyen propiedades mágicas, curativas y protectoras, como expresión del asombro ante lo que la naturaleza engendra en sus profundidades. Al acercarnos a estos cuerpos majestuosos —cristalizados por la acción de fuerzas atmosféricas y la lenta manufactura del tiempo— emergen narrativas geológicas que trascienden nuestra percepción. Relatos planetarios que desafían la temporalidad humana.
 
