@@ -23,7 +23,7 @@ In the post-natural landscape of *Sangre y Savia*, creatures inhabit a world in 
 
 —
 
-<div class="quote-right" align="right"><blockquote><p>How is it possible to construct proliferations of relationships that, like blood capillaries, irrigate multiplicities and exchanges between human and nonhuman entities? <br>—Omar Felipe Giraldo</p></blockquote></div>
+<div class="quote-right" align="right"><blockquote><p>How is it possible to construct proliferations of relationships that, like blood capillaries, irrigate multiplicities and exchanges between human and nonhuman entities? <br>— Omar Felipe Giraldo</p></blockquote></div>
 
 Well into the era of the Capitalocene, the human species had to come to terms with the imminent reality that life on Earth would last only as long as its bodies of water endured and enough oxygen remained for living organisms. In response, the political agendas of the global stage became saturated with ecological proposals, ecocritical studies gained prominence, and the interdisciplinary work of scientists and artists converged in a shared endeavor: to account for the forms of life that once existed on this planet.
 
