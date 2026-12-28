@@ -7,8 +7,6 @@ draft: false
 
 ![Flyer de la exposición Azul Quantum de Joshua Merchan Rodriguez](/uploads/textos/azul-quantum/lead.jpg)
 
-Flyer de la exposición Azul Quantum, guadalajara90210, Ciudad de México, 2023.
-
 ## I
 
 Antes de la industrialización de los recursos naturales, los ciclos naturales de la tierra marcaban las temporadas de suelo fecundo y el desplazamiento periódico de las aves. El flujo de la vida hasta el Antropoceno, ha sido determinado por dinámicas que perciben el entorno natural en beneficio humano, bajo el influjo de sistemas de control sobre lxs cuerpxs, el territorio y cada ser vivo del planeta, si no es ya lo mismo. La memoria de la Tierra se conserva en el interior calizo de las piedras. Sin embargo, ¿dónde habita la memoria del suelo erosionado, los pueblos sometidos y los seres vivos cautivos? La relación distante de lxs cuerpxs con el medio ambiente, es resultado de lo que Frederic Jameson advierte, «parece que hoy día nos resulta más fácil imaginar el total deterioro de la Tierra y de la naturaleza que el derrumbe del capitalismo».
