@@ -1,9 +1,9 @@
 ---
-title: "Rozar con la punta de los dedos sus bordes tiernos: Javier Barrios en Pequod Co."
-layout: entry
+title: >-
+  Rozar con la punta de los dedos sus bordes tiernos: Javier Barrios en Pequod
+  Co.
 date: 2023-01-01
-externalUrl: https://ondamx.art/es/escrito/rozar-con-la-punta-de-los-dedos-sus-bordes-tiernos-javier-barrios-en-pequod-co
-images: []
+draft: false
 ---
 <blockquote class="source-note">
   Publicado originalmente en <a href="https://ondamx.art/es/escrito/rozar-con-la-punta-de-los-dedos-sus-bordes-tiernos-javier-barrios-en-pequod-co">OndaMx</a> el 12 de enero de 2023.
