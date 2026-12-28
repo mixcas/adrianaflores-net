@@ -15,11 +15,44 @@ images:
 ---
 Artists: Sara Martínez, Laura García, Kikyz, Gonzalo Tow Bautista.  
 —Trámite Buró de Coleccionistas, Querétaro, México — 2023  
+
+*Piel de Proxy* brings together five artists from the city of Querétaro, whose practices explore, through different contemporary languages, the particularities of both geographical and imagined territories.
+
+What is the first sign of virtuality in bodies? *Piel de proxy* configures an environment in which techno-biological bodies are shaped according to a different logic. In this temporality, the codes of language and technoscience completely dominate the simulated landscape, in search of some form of living being, of wetlands, fertile fields, or coral reefs. The human species knows itself to be minimal, but not extinct. It is said that these symbiotic beings, programmed to move across the world, virtually sense a territory transformed by a decisive cataclysm.
+
+Could these devices be sensitive ways of recreating worlds? There is no intention of unveiling answers, but rather of renewing our perception through a vibrant mode of thought, through a porous and permeable body that might add a proxy skin to the contemporary social body, opening up the possibility of sensing worlds yet to come.  
   
-*Piel de Proxy* unfolds in a world beyond the past—perhaps a future one—where works that fragment physical reality and evoke events from another time coexist.
+—
 
-What is the first indication of virtuality within bodies?
+The collision of catatonic rays  
+expanded the porosity of bodies,  
+disassembled every torso, every extremity,  
+while the Earth grew deaf,  
+and the colors of the reefs overtook the screens.
 
-In a future world where the codes of technoscientific language dominate the simulated landscape, symbiotic species persist with a vital mission: to search for water, fertile grounds, and, above all, a living human being. Humanity is understood to have dwindled, but not disappeared. These symbiotic beings, programmed to move through the world, are said to experience virtually a territory marked by a cataclysmic event.
+Suddenly,  
+dis-organized bodies emerged,  
+programmed to be immune  
+to the fruits of polyurethane,  
+to any malware,  
+and to hold fire in their hands.
 
-This selection brings together five artists from the city of Querétaro who, through diverse contemporary practices, explore the particularities of territories that are at once geographical and imaginary.
+Their edges were no longer smooth,  
+heat was barely a sensation  
+at the tip of the tongue.
+
+Their bubbling sensors  
+observe, search  
+for planetary gold.
+
+They move,  
+ruminant like mine sweepers,  
+until perhaps they find  
+some remnant of moisture,  
+a tender core  
+from which might emerge  
+a skin that is skin,  
+to feel,  
+beyond the proxy.
+
+Curated by Lava: Adriana Flores
