@@ -2,10 +2,8 @@
 title: Diffuse Visions
 date: 2026-01-01
 draft: false
-externalUrl: https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw
 ---
-> Published originally in Booklet from for *Diffuse Visions,* group show from artworks of Colección Jumex, Museo Jumex, 2026.  
-> [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)
+> Originally published as a curatorial text in the exhibition booklet *Jumex Collection: Diffuse Visions*, Museo Jumex, 2026
 
 <div class="quote-right" align="right"><blockquote><p>“…all my hummingbirds have alibis,<br>and a hundred profound virtues cover my body.”<br>—Marceline-Marie coming out of the anthropophagus tree.<br>Max Ernst, A Little Girl Dreams Of Taking The Veil</p></blockquote></div>
 
@@ -51,4 +49,6 @@ Within this spiral of blurred visions, where the one who observes is at the same
 
 5\. En español: *Tengo hambre de tenerte cerca. Quiero encontrar las palabras para resistir, pero al final hay una esfera cerrada. Lo curioso es que no estás aquí, nada está.* 
 
-6\. Louisiana Channel, “Pipilotti Rist Interview: Color is Dangerous”, 16 de marzo de 2016. Video de YouTube, 8:43, [https://www.youtube.com/watch?v=NdLuwX2uRTM](https://www.youtube.com/watch?v=NdLuwX2uRTM).
+6\. Louisiana Channel, “Pipilotti Rist Interview: Color is Dangerous”, 16 de marzo de 2016. Video de YouTube, 8:43, [https://www.youtube.com/watch?v=NdLuwX2uRTM](https://www.youtube.com/watch?v=NdLuwX2uRTM).  
+
+Complete booklet: [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)
