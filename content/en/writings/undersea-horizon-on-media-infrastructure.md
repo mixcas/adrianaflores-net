@@ -3,7 +3,7 @@ title: "Undersea Horizon: On Media Infrastructure"
 date: 2026-01-01
 draft: false
 ---
-> Published originally in exhibition booklet for Raúl Silva’s solo exhibition, Museo Jumex, 2026
+> Originally published in exhibition booklet in exhibition booklet for Raúl Silva’s solo exhibition, Museo Jumex, 2026
 
 <div class="quote-right" align="right"><blockquote><p>One is always crossing the horizon, yet it always remains distant.<br>In this line where sky meets earth, objects cease to exist.</p><p>Robert Smithson, Incidents of Mirror-Travel in the Yucatane</p></blockquote></div>
 
