@@ -14,8 +14,8 @@ images:
   - src: /uploads/proyectos/corteza-liquida/La-Nao-febrero-2025_027.webp
   - src: /uploads/proyectos/corteza-liquida/Corteza-Liquida-x-Lava.-jpg.webp
 ---
-Artista: Sonia Bandura.  
-LaNao Galería, Ciudad de México — 2025
+Artista: Sonia Bandura  
+— LaNao Galería, Ciudad de México — 2025
 
 Fruto de una investigación artística de largo aliento *Corteza líquida* es una exposición individual de la artista Sonia Bandura que explora las relaciones simbióticas entre microorganismos bacterianos y su influencia en los procesos geológicos. Desde las profundidades inhóspitas y húmedas de la Tierra, estos minúsculos y silenciosos organismos emergen como imponentes artífices de la vida.
 
