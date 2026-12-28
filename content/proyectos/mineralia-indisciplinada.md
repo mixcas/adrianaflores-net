@@ -15,8 +15,8 @@ images:
   - src: /uploads/proyectos/mineralia-indisciplinada/Mineraliaindisciplinada-7.webp
   - src: /uploads/proyectos/mineralia-indisciplinada/Mineraliaindisciplinada-4.webp
 ---
-Artistas: Mariana Dussel y Daniel Robles Lizano.    
-— Museo Universitario del Chopo, Ciudad de México —  octubre 2025- marzo 2026
+Artistas: Mariana Dussel y Daniel Robles Lizano.  
+— Museo Universitario del Chopo, Ciudad de México — 2026
 
 *Mineralia indisciplinada* es un proyecto curatorial realizado en conjunto con lxs artistas Mariana Dussel (CDMX,1998) y Daniel Robles Lizano (CDMX,1994) quienes transforman El gabinete del Museo Universitario del Chopo en un organismo rocoso que da lugar a la emergencia de nuevos cuerpos minerales.
 
