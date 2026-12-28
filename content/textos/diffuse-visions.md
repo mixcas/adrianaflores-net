@@ -2,11 +2,10 @@
 title: Visiones Difusas
 date: 2026-01-01
 draft: false
-externalUrl: https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw
 ---
-Texto curatorial para las piezas de la Colección Jumex, Museo Jumex, 2026. [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)
+Publicado originalmente como texto curatorial en el cuadernillo de la exposición *Colección Jumex: Visiones difusas*, Museo Jumex, 2026.
 
-> …todos mis colibríes tienen coartadas y cien virtudes profundas cubren mi cuerpo. —Marceline-Marie saliendo del árbol antropófago. Max Ernst, *A Little Girl Dreams Of Taking The Veil.*
+<div class="quote-right" align="right"><blockquote><p>…todos mis colibríes tienen coartadas y cien virtudes profundas cubren mi cuerpo. —Marceline-Marie saliendo del árbol antropófago. <br>— Max Ernst, <em>A Little Girl Dreams Of Taking The Veil.</em></p></blockquote></div>
 
  Max Ernst, figura cardinal del movimiento Dadá y poeta del imaginario surrealista, publicó en 1930 su segunda novela ilustrada, *A Little Girl Dreams of Taking the Veil* \[Una niña sueña con tomar el velo\]¹ En ella, Ernst dispone de un repertorio de escenarios oníricos mediante la yuxtaposición de recortes provenientes de novelas populares de aventuras criminales y presencias sobrenaturales. El resultado es un repositorio de grabados victorianos transformados en collages satíricos que subvierten su lectura original, para narrar una historia que brota de los confines del subconsciente. 
 
@@ -50,4 +49,8 @@ En esta espiral de visiones difusas donde quien observa es al mismo tiempo obser
 
 5\. En español: *Tengo hambre de tenerte cerca.* *Quiero encontrar las palabras para resistir, pero al final hay una esfera cerrada. Lo curioso es que no estás aquí, nada está.* 
 
-6\. Louisiana Channel, “Pipilotti Rist Interview: Color is Dangerous”, 16 de marzo de 2016. Video de YouTube, 8:43, [https://www.youtube.com/watch?v=NdLuwX2uRTM](https://www.youtube.com/watch?v=NdLuwX2uRTM).
+6\. Louisiana Channel, “Pipilotti Rist Interview: Color is Dangerous”, 16 de marzo de 2016. Video de YouTube, 8:43, [https://www.youtube.com/watch?v=NdLuwX2uRTM](https://www.youtube.com/watch?v=NdLuwX2uRTM).  
+  
+Cuadernillo completo: [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)  
+  
+Fotografia: Ramiro Chaves
