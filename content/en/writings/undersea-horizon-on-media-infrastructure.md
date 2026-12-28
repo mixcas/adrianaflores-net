@@ -1,5 +1,5 @@
 ---
-title: "Undersea Horizon: On Media Infrastructure."
+title: "Undersea Horizon: On Media Infrastructure"
 date: 2026-01-01
 draft: false
 ---
@@ -66,6 +66,6 @@ If technologies have facilitated our encounters and forms of communion on a plan
 6\. World Wide Web Foundation, “World Wide Web Foundation,” accessed July 6, 2026, [https://webfoundation.org](https://webfoundation.org).
 
 7\. Siegfried Zielinski, Deep Time of the Media: Toward an Archaeology of Hearing and Seeing by Technical Means, translated by Gloria Custance (Cambridge, MA: MIT Press, 2006), 5.  
-  
+
 Complete booklet: [https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v](https://www.filepicker.io/api/file/r9P28ln8TVutpWnNBp6v)  
 Photography by: Ramiro Chaves
