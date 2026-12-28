@@ -16,7 +16,7 @@ images:
   - src: /uploads/proyectos/tiempos-pendulares/TP_16_post.webp
 ---
 Artists: Natalia Mejia, Lucia Hinojosa.  
-—Islera, Mexico City — 2024
+— Islera, Mexico City — 2024
 
 *Tiempos Pendulares* brings together two artists whose practices engage with the categories through which time is understood and the conventions historically and culturally devised to define and contain it. Seeking to question the rigidity of time as a physical quantity, they draw on the observation and interpretation of celestial bodies in motion to revisit—through fiction and poetry—the ways in which astronomical mythologies are constructed in relation to our place on Earth and in the universe.
 
