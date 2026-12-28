@@ -35,3 +35,7 @@ This mutual curiosity of Natalia and Lucía reveals, from their artistic practic
 Curated by Lava:  
 Adriana Flores  
 Fernanda Ramos Mena
+
+[Dossier](/uploads/proyectos/tiempos-pendulares/Dossier_Tiempos-Pendulares-x-Lava.pdf)
+
+[Poster](/uploads/proyectos/tiempos-pendulares/PPD_LAVA_posterzine.pdf)
