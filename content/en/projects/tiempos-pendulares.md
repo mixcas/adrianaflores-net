@@ -15,4 +15,5 @@ images:
   - src: /uploads/proyectos/tiempos-pendulares/TP_19_post.webp
   - src: /uploads/proyectos/tiempos-pendulares/TP_16_post.webp
 ---
-Artists: Natalia Mejia, Lucia Hinojosa. Islera, Mexico City - 2024
+Artists: Natalia Mejia, Lucia Hinojosa.   
+—Islera, Mexico City — 2024
