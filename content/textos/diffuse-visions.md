@@ -67,4 +67,4 @@ En esta espiral de visiones difusas donde quien observa es al mismo tiempo obser
 
 Cuadernillo completo: [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)  
 
-Fotografia: Ramiro Chaves
+Fotografía: Ramiro Chaves
