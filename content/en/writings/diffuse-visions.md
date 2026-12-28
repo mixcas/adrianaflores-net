@@ -25,6 +25,8 @@ This descent through the tunnel of the subconscious materializes facing the nebu
 
 Through this nebula between the real and the fictional, a succession of signs unfolds rhythmically in the diptych *Ouroboros* (Fractal 3) (2023) by Emily Kraus. Guided by the rhythms of natural cycles, the artist employs a self-devised system of rollers set into continuous rotation within her studio to produce this series of paintings in which waves of oil paint are inscribed like hieroglyphs in endless repetition. The canvas, originally sewn as a single piece and subsequently divided into diptychs, functions as a graphic register of vital pulses. This inscription of lines and undulations evokes the cadence of the respiratory cycle, the tracings of an electrocardiogram, or the sensation of falling, again and again, into the vertigo of an endless loop.
 
+![](</uploads/Visiones difusas/_21A8114 (1).jpg>)
+
 The diffuse visions presented throughout the exhibition reaffirm the oneiric as a material of artifice in the hands of contemporary artists who, like the Surrealist Max Ernst, are drawn to the liminal space between sleep and wakefulness. In the essay *The Optical Unconscious*, theorist and art critic Rosalind Krauss examines works from different movements and by artists such as Marcel Duchamp, Pablo Picasso, and Eva Hesse, who conceived the field of the image through an opacity guided by unconscious automatisms, sexual impulses, and obsessive neuroses.
 
 The development of technological artifacts like the zoetrope, camera, and cinema throughout the twentieth century played a crucial role in the history of art by expanding the possibilities of the the image.
