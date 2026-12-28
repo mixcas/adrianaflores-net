@@ -3,7 +3,7 @@ title: Transitar el duelo en colectivo
 date: 2024-01-01
 draft: false
 ---
-> Publicado originalmente en [Artishock](https://artishockrevista.com/2024/05/22/transitar-el-duelo-en-colectivo-un-archivo-de-finales-siempre-cambiantes/) el 22 de mayo de 2024.
+> Publicado originalmente en [Artishock](https://artishockrevista.com/2024/05/22/transitar-el-duelo-en-colectivo-un-archivo-de-finales-siempre-cambiantes/) el 22 de mayo de 2024
 
 ![Taller de vinculación comunitaria de Último día del verano en Palacio Pereira](/uploads/textos/transitar-el-duelo-en-colectivo/lead.jpg)
 
