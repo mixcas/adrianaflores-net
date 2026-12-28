@@ -16,7 +16,7 @@ images:
   - src: /uploads/proyectos/penumbra/laylaevento24-1-30.webp
   - src: /uploads/proyectos/penumbra/laylaevento24-1-19.webp
 ---
-Artistas: Andrea Bores, Santiago Amaya, Paulina Silva Hauyon, Perla Mata, Christopher Steenson, Valentina Guerrero, Rodrigo Suárez, Julia Carrillo.   
+Artistas: Andrea Bores, Santiago Amaya, Paulina Silva Hauyon, Perla Mata, Christopher Steenson, Valentina Guerrero, Rodrigo Suárez, Julia Carrillo.  
 —Ciudad de México — 2024
 
 *Penumbra* es una exposición colectiva en la que se reúne la obra de siete artistas locales e internacionales, cuya práctica nos permite sumergirnos en paisajes que transcurren en el intervalo entre la luz y la sombra.
@@ -25,6 +25,4 @@ La palabra penumbra se refiere a aquello que es casi una sombra, es decir, una o
 
 Esta muestra es una colaboración entre Lava y Proyecto Eme, plataformas curatoriales que trabajan con artistas contemporáneos desde la Ciudad de México.
 
-Activación sonora por Layla Fassa y Guillermo Martínez de Velasco.
-
-[Descarga el dossier.](https://drive.google.com/file/d/1uja-vk-Yu_34pgQ3L9xdszhUBlia8P48/view?usp=sharing)
+[Dossier](https://drive.google.com/file/d/1uja-vk-Yu_34pgQ3L9xdszhUBlia8P48/view?usp=sharing)
