@@ -3,16 +3,9 @@ title: Azul Quantum
 date: 2023-01-01
 draft: false
 ---
-<blockquote class="source-note">
-  Originally published on <a href="https://www.artsy.net/show/guadalajara90210-joshua-merchan-rodriguez-azul-quantum/info">Artsy</a> in 2023.
-</blockquote>
+> Originally published on [Artsy](https://www.artsy.net/show/guadalajara90210-joshua-merchan-rodriguez-azul-quantum/info) in 2023.
 
-<figure>
-  <img src="/uploads/textos/azul-quantum/lead.jpg" alt="Flyer for the exhibition Azul Quantum by Joshua Merchan Rodriguez" loading="lazy" decoding="async">
-  <figcaption>Flyer for the exhibition Azul Quantum, guadalajara90210, Mexico City, 2023.</figcaption>
-</figure>
-
-*Text by Adriana Flores*
+![Flyer for the exhibition Azul Quantum by Joshua Merchan Rodriguez](/uploads/textos/azul-quantum/lead.jpg)
 
 ## I
 
