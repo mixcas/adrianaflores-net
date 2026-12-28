@@ -17,6 +17,10 @@ images:
 Artistas: Umico Niwa, Miguel Cinta Robles, Carlos Iván, Luis Campos, Daniela Ramírez, Manuel La Rosa, Soft circuit babe, Diana Sofía Lozano, Ramiro Ávila, Joshua Merchan, Regina Hoyos, Sebastián Terrones.  
 — Studio Croma, Ciudad de México — 2023
 
+In this exercise in speculative fiction, interspecies connections emerge between remnants of animal and vegetal bodies and materials manufactured by humans. Displaced from their natural environments, the plant species that survived exercised their silent will by taking shelter in industrial objects, which serve as membranes, gradually carrying out their mission: to phagocytize the polymeric machinery of capitalism.
+
+In the post-natural landscape of *Sangre y Savia*, creatures inhabit a world in which they have resolved the tension between culture and nature through a symbiotic pact: to remember the memory of the Earth, reconcile desire and instinct, and fuse bodies made of soft, synthetic, and metallic materials, thus configuring a heterogeneous ecosystem of other-than-human species in an attempt to crystallize and even preserve the flow of (bio)life in all its manifestations.
+
 —
 
 <div class="quote-right" align="right"><blockquote><p>How is it possible to construct proliferations of relationships that, like blood capillaries, irrigate multiplicities and exchanges between human and nonhuman entities? <br>—Omar Felipe Giraldo</p></blockquote></div>
