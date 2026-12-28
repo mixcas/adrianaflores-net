@@ -25,6 +25,8 @@ Este descenso por el túnel del subconsciente se materializa frente a la nebulos
 
 A través de esta nebulosa entre lo real y lo ficticio, una sucesión de signos se manifiesta de forma rítmica en el díptico Ouroboros (Fractal 3) \[Uróboros (Fractal 3)\] (2023), de Emily Kraus. Motivada por el ritmo de los ciclos naturales, la artista emplea un sistema de rodillos de su propia invención que pone en rotación continua dentro de su estudio para producir esta serie de pinturas, donde las ondas de óleo se trazan como jeroglíficos en perpetua repetición. El lienzo, originalmente cosido en una sola pieza y posteriormente fragmentado en dípticos, funciona como el registro gráfico de pulsos vitales. Esta escritura de líneas y ondulaciones evoca la cadencia del ciclo respiratorio, el lenguaje de un electrocardiograma o la sensación de caer, una y otra vez, en el vértigo de un bucle sin fin. 
 
+![](</uploads/Visiones difusas/_21A8114 (1).jpg>)
+
 Las visiones difusas de la exposición reafirman la sustancia onírica como materia de artificio en manos de artistas contemporáneos que, como el surrealista Max Ernst, son atraídos por el espacio liminal entre el sueño y la vigilia. En el ensayo “El inconsciente óptico”, la teórica y crítica de arte Rosalind Krauss analiza obras de distintos movimientos y artistas como Marcel Duchamp, Pablo Picasso y Eva Hesse, quienes concibieron el campo de la imagen desde una opacidad guiada por automatismos inconscientes, pulsiones sexuales y neurosis obsesivas. 
 
 El desarrollo de artefactos tecnológicos como el zootropo, la cámara y el cine a lo largo del siglo XX desempeñó un papel crucial en la historia del arte al expandir las posibilidades de la imagen. 
@@ -34,6 +36,8 @@ Los artistas del “inconsciente óptico” hicieron suya la temática de los ve
 En este procesamiento óptico del mundo que nos rodea sucede también una transferencia de información en la que incluso el lenguaje fonético retorna a un lenguaje primordial, en el cual los signos son meramente flujos visuales. Si el zootropo proponía una nueva forma de alterar la realidad mediante una ráfaga de imágenes en movimiento, las piezas de Jim Hodges y Petrit Halilaj sugieren una observación de la realidad desde una alteridad animal. 
 
 Jim Hodges recurre a la figura de la araña como protagonista de la narrativa de *Untitled* / (Daydream) \[Sin título / (Soñar despierto)\] (1994) en la que un velo de seda entrelazado con cadenas metálicas evoca una gramática animal que excede la función de refugio o trampa. La geometría orbicular de la tela de araña trasciende la visualidad para resguardar, entre sus hilos, una escritura suspendida, sutil y luminosa. 
+
+![](/uploads/_21A8160.jpg)
 
 Por su parte, el nido de ramas y lodo que conforma la instalación de Petrit Halilaj *I’m hungry to keep you close. I want to find the words to resist but in the end there is a locked sphere. The funny thing is that you’re not here, nothing is* (2014)**5** desencaja de la escala habitual hasta situarnos en un paraje onírico de escala monumental. Las esculturas e intervenciones de Halilaj retoman experiencias personales vinculadas a su condición de refugiado durante el conflicto político entre Albania y Kosovo a finales de los años noventa. A través de un repertorio de criaturas fantásticas surgidas de su propio imaginario, el artista construye una atmósfera de extrañeza en la que se entrecruzan las nociones de refugio, migración y libertad. En esta pieza, el ave aparece como metáfora de los desplazamientos forzados que afectan a cualquier ser vivo en contextos de profunda vulnerabilidad, mientras el traje amarillo suspendido entre las ramas funciona como única reminiscencia de otra presencia humana. 
 
@@ -60,7 +64,7 @@ En esta espiral de visiones difusas donde quien observa es al mismo tiempo obser
 5\. En español: *Tengo hambre de tenerte cerca.* *Quiero encontrar las palabras para resistir, pero al final hay una esfera cerrada. Lo curioso es que no estás aquí, nada está.* 
 
 6\. Louisiana Channel, “Pipilotti Rist Interview: Color is Dangerous”, 16 de marzo de 2016. Video de YouTube, 8:43, [https://www.youtube.com/watch?v=NdLuwX2uRTM](https://www.youtube.com/watch?v=NdLuwX2uRTM).  
-  
+
 Cuadernillo completo: [https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw](https://www.filepicker.io/api/file/asUXFxjZQ9GyIKHKHEjw)  
-  
+
 Fotografia: Ramiro Chaves
