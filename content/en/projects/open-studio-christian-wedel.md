@@ -17,4 +17,9 @@ images:
   - src: /uploads/proyectos/open-studio-christian-wedel/Copia-de-IMG_7172.webp
   - src: /uploads/proyectos/open-studio-christian-wedel/Copia-de-IMG_7135.webp
 ---
-Artists: Christian Wedel. Porvenir Residencias, Mexico City — Open studio by Christian Wedel, 2023.
+Artists: Christian Wedel  
+— Porvenir Residencias, Mexico City — Open studio by Christian Wedel, 2023
+
+Christian Wedel is an artist whose practice engages with the vastness and density of tropical ecosystems. Drawing on science fiction and mythology, his work explores possibilities for interspecies relationships through painting, ceramics, and sculpture incorporating found objects. Attentive to the forms of intimacy and entanglement between plants, humans, and matter, Wedel experiments with alternative worlds of intimacy and hospitality that challenge the anthropocentric paradigm.
+
+For this open studio, the artist will share aspects of his production process for his most recent project, *Vampirismo Tropical*, developed through his time between Mexico City and Costa Rica, where he lives and works.
