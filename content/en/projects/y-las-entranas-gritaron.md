@@ -13,7 +13,8 @@ images:
   - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.06.webp
   - src: /uploads/proyectos/y-las-entranas-gritaron/xLAVA_guadalajara90210.09.webp
 ---
-Artists: Sofía Acosta (ECU), Amauta García y David Camargo (MEX), André Magaña (EE.UU.), Lorena Mal (MEX), Carly Mandel (EE.UU.), Perla Mata Chairez (MEX), Theo Michael (GRC/UK), Mariana Ledesma (MEX), Rodrigo Red Sandoval (MEX). guadalajara90210, Mexico City - 2025
+Artists: Sofía Acosta, Amauta García y David Camargo, André Magaña, Lorena Mal, Carly Mandel, Perla Mata Chairez, Theo Michael, Mariana Ledesma, Rodrigo Red Sandoval.  
+— guadalajara90210, Mexico City — 2025
 
 *Y las entrañas gritaron…* is a group show that delves into the alteration of Earth's natural and mineral compounds, a phenomenon exacerbated by the technological boom of the last century. The exhibition offers a critical reflection on the extractive practices of the 'Anthropobscence,' which perpetuate cycles of environmental violence with effects on both human and non-human life.
 
