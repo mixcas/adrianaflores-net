@@ -45,7 +45,7 @@ En su videoinstalación *Gateway* (2026), Silva hace visible la fricción entre 
 
 Como señala Siegfried Zielinski: «bajo la línea horizontal que representa la superficie terrestre, los estratos de roca metamórfica se hunden en las profundidades y se extienden mucho más allá de las capas visibles del subsuelo».⁷ Algo similar ocurre con estas materialidades tecnológicas. En la superficie, la región se presenta como una extensión selvática atravesada por contradicciones, cuyos límites urbanos se han expandido hasta transformar su riqueza cultural bajo las lógicas neoliberales. En el fondo marino, una infraestructura hace posible nuevas formas de extracción y explotación: afecta santuarios marinos, hábitats de especies nativas y cuerpos de agua, al tiempo que sostiene la explotación de los cuerpos humanos que trabajan para satisfacer las demandas del capitalismo global.
 
-![](/uploads/_21A2989.jpg)
+![](/uploads/_21A2998.jpg)
 
 Al volver la mirada hacia aquello que permanece oculto bajo el horizonte, podemos reconocer las infraestructuras que sostienen nuestras relaciones a distancia y la inmediatez de nuestras comunicaciones. Quienes crecimos con internet como una extensión de nuestra capacidad expresiva y como un espacio para explorar nuevos lenguajes afectivos también heredamos una contradicción: nuestra dependencia de estas tecnologías y los impactos ecológicos que producen.
 
