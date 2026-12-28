@@ -4,7 +4,6 @@ date: 2023-10-05
 draft: false
 images:
   - src: /uploads/proyectos/piel-de-proxy/T007_458.webp
-  - src: /uploads/proyectos/piel-de-proxy/T007_461.webp
   - src: /uploads/proyectos/piel-de-proxy/T007_465.webp
   - src: /uploads/proyectos/piel-de-proxy/T007_471.webp
   - src: /uploads/proyectos/piel-de-proxy/T007_472.webp
