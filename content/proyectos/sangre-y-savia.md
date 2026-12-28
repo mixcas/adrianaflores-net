@@ -14,7 +14,7 @@ images:
   - src: /uploads/proyectos/sangre-y-savia/_MG_1770.webp
   - src: /uploads/proyectos/sangre-y-savia/_MG_1795-300dpi.webp
 ---
-Artistas: Umico Niwa, Miguel Cinta Robles, Carlos Iván, Luis Campos, Daniela Ramírez, Manuel La Rosa, Soft circuit babe, Diana Sofía Lozano (NY) · Ramiro Ávila, Joshua Merchan, Regina Hoyos, Sebastián Terrones.   
+Artistas: Umico Niwa, Miguel Cinta Robles, Carlos Iván, Luis Campos, Daniela Ramírez, Manuel La Rosa, Soft circuit babe, Diana Sofía Lozano, Ramiro Ávila, Joshua Merchan, Regina Hoyos, Sebastián Terrones.  
 —Studio Croma, Ciudad de México — 2023
 
 En este ejercicio de ficción especulativa, suceden vínculos interespecie entre reminiscencias de cuerpos animales, vegetales y materiales de manufactura humana. Al verse desplazadas de su entorno natural, las especies vegetales que resistieron, ejercieron su silenciosa voluntad hospedándose en objetos industriales, que fungen como membranas, para lentamente cumplir su misión: fagocitar la polimérica máquina del capitalismo.
