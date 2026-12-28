@@ -7,6 +7,8 @@ draft: false
 
 <div class="quote-right" align="right"><blockquote><p>“…all my hummingbirds have alibis,<br>and a hundred profound virtues cover my body.”<br>—Marceline-Marie coming out of the anthropophagus tree.<br>Max Ernst, A Little Girl Dreams Of Taking The Veil</p></blockquote></div>
 
+![](/uploads/MaxErnts.jpg)
+
 In 1930, Max Ernst, a central figure of the Dada movement and poet of the Surrealist imaginary published *A Little Girl Dreams of Taking the Veil*, his second illustrated novel.¹ In this work, Ernst arranges a repertoire of oneiric scenes via the juxtaposition of clippings from popular novels about criminal adventures and supernatural presences. The result is a repository of Victorian prints transformed into a satirical collage that subvert their original reading in order to tell a story that springs from the depths of the subconscious.
 
 One of the engravings shows the young protagonist, Marceline-Marie, caught in the vertigo of a cylindrical structure in ceaseless rotation, surrounded by a flock of birds. With one hand covering her face, she descends into her nightmares while her body remains suspended midair. This rotating device is in fact, an optical mechanism known as a zoetrope, whose stroboscopic effect²—produced by the rhythmic interruption of vision through narrow slits—made it possible for a sequence of still images to be condensed into an illusion of movement. This nineteenth-century technology, a precursor of cinema, inaugurated a field of graphic micro-narratives that enabled Ernst to project the visual language of the subconscious into the interstices of dreams and fantasy.
