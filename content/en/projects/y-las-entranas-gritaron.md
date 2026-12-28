@@ -21,8 +21,8 @@ Artists: Sofía Acosta, Amauta García y David Camargo, André Magaña, Lorena M
 The selection of works spans different temporal scales, from geological traces to the immediate impacts of landscape exploitation. By drilling into the Earth, sedimented layers of accumulated destruction emerge, an archive of consequences from human intervention. Through videos, sculptures, and actions, the show exposes this devastation and presents alternate narratives about the care of ecosystems and their vital dynamism.
 
 Curated by Lava:  
-fernanda ramos mena  
-adriana flores  
+Adriana Flores  
+Fernanda Ramos Mena  
 fatima payro
 
 [Dossier](https://privateviews.artlogic.net/2/5a5f7d3bf20c65867043a1/)
