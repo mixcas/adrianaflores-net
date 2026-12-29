@@ -21,6 +21,8 @@ As a provocation to abandon the waking order, the photograph Coudes \[Elbows\] (
 
 ![](/uploads/GaillardCyprienRealR004.jpg)
 
+ Cyprien Gaillard, *Real Remnants of Fictive Wars II*, 2004. Jumex Collection, México.
+
 This descent through the tunnel of the subconscious materializes facing the nebula of *Real Remnants of Fictive Wars II* (2004). Filmed on 35 mm film, this video work by the artist Cyprien Gaillard presents a close-up view of the mouth of a railway tunnel of uncertain destination, that slowly disappears amid a dense cloud of steam. This vapor—actually produced by fire extinguishers—acts as a seductive element that dissolves any reference to reality. Film theorist Christian Metz underscores a subtle yet decisive distinction between filmic and oneiric situations, emphasizing that though “we sometimes speak of the illusion of reality in one or the other,” “true illusion belongs to the dream and it alone. \[…\] The dreamer does not know that he is dreaming; the film spectator knows that he is at the movies.”³
 
 Through this nebula between the real and the fictional, a succession of signs unfolds rhythmically in the diptych *Ouroboros* (Fractal 3) (2023) by Emily Kraus. Guided by the rhythms of natural cycles, the artist employs a self-devised system of rollers set into continuous rotation within her studio to produce this series of paintings in which waves of oil paint are inscribed like hieroglyphs in endless repetition. The canvas, originally sewn as a single piece and subsequently divided into diptychs, functions as a graphic register of vital pulses. This inscription of lines and undulations evokes the cadence of the respiratory cycle, the tracings of an electrocardiogram, or the sensation of falling, again and again, into the vertigo of an endless loop.
@@ -49,7 +51,7 @@ Ernst’s novel deliberately using pre-photographic imagery, organized into chap
 
 ![](/uploads/PipilottiRist.jpg)
 
-Installation view *Jumex Collection: Diffuse Visions*, Museo Jumex, 2026
+Installation view *Jumex Collection: Diffuse Visions*, Museo Jumex, 2026. Pipilotti Rist, *Remake of the Weekend/Still Stills*, 1998
 
 The encounter with Rist’s work often leads to readings that situate her within the realm of pop culture, owing to the musical performativity and aesthetic of her filmic works since the 1980s. According to the artist, however, this ostentatious use of color—said to emanate from the subconscious—is in fact nourished by Dadaist practices and by references to Fluxus figures such as Joan Jonas, Hannah Wilke, and Nam June Paik. In *Remake of the Weekend/Still Stills* (1998), the artist reappropriates fragments from the film Weekend (1967), directed by Jean-Luc Godard which function as visions detached from dreams.
 
