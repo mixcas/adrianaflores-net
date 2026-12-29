@@ -2,6 +2,9 @@
 title: "Undersea Horizon: On Media Infrastructure"
 date: 2026-01-01
 draft: false
+images:
+  - src: /uploads/_21A2954.jpg
+    alt: "Installation view Gateway: Raúl Silva, Museo Jumex, 2025"
 ---
 > Originally published in exhibition booklet in exhibition booklet for Raúl Silva’s solo exhibition, Museo Jumex, 2026
 
