@@ -27,6 +27,8 @@ Through this nebula between the real and the fictional, a succession of signs un
 
 ![](</uploads/Visiones difusas/_21A8114 (1).jpg>)
 
+Installation view *Jumex Collection: Diffuse Visions*, Museo Jumex, 2026
+
 The diffuse visions presented throughout the exhibition reaffirm the oneiric as a material of artifice in the hands of contemporary artists who, like the Surrealist Max Ernst, are drawn to the liminal space between sleep and wakefulness. In the essay *The Optical Unconscious*, theorist and art critic Rosalind Krauss examines works from different movements and by artists such as Marcel Duchamp, Pablo Picasso, and Eva Hesse, who conceived the field of the image through an opacity guided by unconscious automatisms, sexual impulses, and obsessive neuroses.
 
 The development of technological artifacts like the zoetrope, camera, and cinema throughout the twentieth century played a crucial role in the history of art by expanding the possibilities of the the image.
@@ -39,11 +41,15 @@ Jim Hodges turns to the figure of the spider as the protagonist of the narrative
 
 ![](/uploads/Visiones%20difusas/_21A8160.jpg)
 
+Installation view, *Jumex Collection: Diffuse Visions*, Museo Jumex, 2026. Petrit Halilaj, *I'm hungry to keep you close. I want to find the words to resist but in the end there is a locked sphere. The funny thing is that you're not here, nothing is*, 2014.
+
 The nest of branches and mud that constitutes Petrit Halilaj’s installation *I’m hungry to keep you close. I want to find the words to resist but in the end there is a locked sphere. The funny thing is that you’re not here, nothing is* (2014)⁵ disrupts habitual scale, situating us within a dream landscape on a monumental scale. Halilaj’s sculptures and interventions draw upon personal experiences linked to his condition as a refugee during the political conflict between Albania and Kosovo in the late 1990s. Through a repertoire of fantastical creatures that emerge from his own imaginary, the artist creates an atmosphere of estrangement where ideas of refuge, migration, and freedom meet. In this work, the bird appears as a metaphor for the forced displacements that affect any living being in contexts of profound vulnerability, while the yellow suit suspended among the branches functions as the sole reminiscence of another human presence.
 
 Ernst’s novel deliberately using pre-photographic imagery, organized into chapters that operate as hallucinatory dreams, progressively reveals the tragic events from which Marceline-Marie attempts to free herself, in an effort to break with social norms and overcome her state of neurosis. Similarly, the Swiss artist Pipilotti Rist draws upon psychic drifts to recreate liminal scenarios in which the body is seduced by an atmosphere that is unsettling yet comforting, where the color-saturated pixels both envelop and disorient.
 
 ![](/uploads/PipilottiRist.jpg)
+
+Installation view *Jumex Collection: Diffuse Visions*, Museo Jumex, 2026
 
 The encounter with Rist’s work often leads to readings that situate her within the realm of pop culture, owing to the musical performativity and aesthetic of her filmic works since the 1980s. According to the artist, however, this ostentatious use of color—said to emanate from the subconscious—is in fact nourished by Dadaist practices and by references to Fluxus figures such as Joan Jonas, Hannah Wilke, and Nam June Paik. In *Remake of the Weekend/Still Stills* (1998), the artist reappropriates fragments from the film Weekend (1967), directed by Jean-Luc Godard which function as visions detached from dreams.
 
