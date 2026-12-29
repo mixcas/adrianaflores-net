@@ -5,7 +5,7 @@ draft: false
 ---
 > Originally published in exhibition booklet in exhibition booklet for Raúl Silva’s solo exhibition, Museo Jumex, 2026
 
-<div class="quote-right" align="right"><blockquote><p>One is always crossing the horizon, yet it always remains distant.<br>In this line where sky meets earth, objects cease to exist.</p><p>Robert Smithson, Incidents of Mirror-Travel in the Yucatane</p></blockquote></div>
+<div class="quote-right" align="right"><blockquote><p>One is always crossing the horizon, yet it always remains distant.<br>In this line where sky meets earth, objects cease to exist.</p><p>Robert Smithson, Incidents of Mirror-Travel in the Yucatan</p></blockquote></div>
 
 When we imagine the encounter between two people, we think of an impulse that sparks the desire to meet the other. This impulse responds to the instinct of communicatio or communication, what the urbanist Lewis Mumford described more aptly as the need for communion. What transformed the village’s relatively passive agricultural dynamics into the city’s active institution was, precisely, the emergence of a space for exchange: an area that gave rise to the need for collaboration and cooperation, for communication and communion.¹
 
