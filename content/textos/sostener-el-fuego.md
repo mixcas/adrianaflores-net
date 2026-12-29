@@ -3,13 +3,11 @@ title: "Sostener el fuego: Una práctica de cuidado desde el arte frente al cola
 date: 2025-01-01
 draft: false
 ---
-> Publicado originalmente en [Arteinformado](https://www.arteinformado.com/magazine/n/sostener-el-fuego-una-practica-de-cuidado-desde-el-arte-frente-al-colapso-7429) el 19 de febrero de 2025
+> Publicado originalmente en [Arteinformado](https://www.arteinformado.com/magazine/n/sostener-el-fuego-una-practica-de-cuidado-desde-el-arte-frente-al-colapso-7429) el 19 de febrero de 2025. Texto de opinión escrito en colaboración con Fernanda Ramos Mena
 
 ![Edgar Calel y Alexia Veytia durante la conferencia de Edgar Calel en CIMAM 2024](/uploads/textos/sostener-el-fuego/lead.jpg)
 
 Edgar Calel y la traductora Alexia Veytia durante la conferencia del artista en CIMAM 2024. Imagen cortesía de las autoras
-
-*Por LAVA x Fernanda Ramos Mena y Adriana Flores Suárez*
 
 En el panorama actual, la economía neocolonial evidencia su propia contradicción: su vigencia y su colapso ante la insostenible explotación de los ecosistemas esenciales de la Tierra. Esto nos lleva a plantearnos una pregunta que nos parece urgente: ¿podemos imaginar futuros sustentables en un sistema extractivo? La 56ª conferencia anual del [CIMAM (International Committee for Museum and Collections of Modern Art](https://www.arteinformado.com/guia/o/cimaminternational-committee-for-museums-and-collections-of-modern-art-9302) por sus siglas en inglés) fundado en 1962— titulada *Futuros sustentables: ¿Cómo? ¿Cuándo? ¿Para quién?*, se erigió como un espacio idóneo para cuestionar el concepto de sustentabilidad en un mundo atravesado por crisis climáticas y desigualdades sistémicas.
 
